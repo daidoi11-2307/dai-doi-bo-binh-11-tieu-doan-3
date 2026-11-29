@@ -5005,246 +5005,6 @@ fireButton.onclick = function (event) {
         </section>
     `;
 
-    function installArcade() {
-        if (typeof window.quizPage !== "function" ||
-            window.quizPage.__bbb11ArcadeWrapped) return;
-
-        var oldQuizPage = window.quizPage;
-
-        var newQuizPage = function () {
-            var html = oldQuizPage.apply(this, arguments);
-
-            if (typeof html !== "string" ||
-                html.indexOf("bbb11ExtraArena") !== -1) {
-                return html;
-            }
-
-            var marker = '<details class="game-panel game-management">';
-            var position = html.indexOf(marker);
-
-            if (position !== -1) {
-                return html.slice(0, position) +
-                    extraMarkup + html.slice(position);
-            }
-
-            var end = html.lastIndexOf("</div>");
-            if (end !== -1) {
-                return html.slice(0, end) + extraMarkup + html.slice(end);
-            }
-
-            return html;
-        };
-
-        newQuizPage.__bbb11ArcadeWrapped = true;
-        window.quizPage = newQuizPage;
-    }
-
-    window.bbb11StartExtra = function (type) {
-        currentGame = type;
-        var arena = getArena();
-        if (!arena) {
-            alert("Không tìm thấy khu vực game. Hãy mở lại Đấu trường tri thức.");
-            return;
-        }
-
-        if (type === "memory") startMemory();
-        else if (type === "crossword") startCrossword();
-        else if (type === "timeline") startTimeline();
-        else if (type === "situation") startSituation();
-        else if (type === "journey") startJourney();
-    };
-
-    /* 1. LẬT THẺ GHI NHỚ */
-    function startMemory() {
-        var bank = getBank().filter(function (q) {
-            return q && q.question && q.answers && q.answers[q.correct];
-        });
-
-        if (bank.length < 2) {
-            getArena().innerHTML =
-                "<h3>Chưa đủ câu hỏi!</h3><p>Hãy thêm ít nhất 2 câu trong Ngân hàng câu hỏi.</p>";
-            return;
-        }
-
-        var chosen = bank.slice().sort(function () {
-            return Math.random() - 0.5;
-        }).slice(0, Math.min(4, bank.length));
-
-        memoryCards = [];
-        chosen.forEach(function (q, i) {
-            memoryCards.push({ pair: i, kind: "CÂU HỎI", text: q.question });
-            memoryCards.push({ pair: i, kind: "ĐÁP ÁN", text: q.answers[q.correct] });
-        });
-
-        memoryCards.sort(function () { return Math.random() - 0.5; });
-        memoryOpen = [];
-        memoryMatched = [];
-
-        getArena().innerHTML =
-            '<h3>🃏 LẬT THẺ GHI NHỚ</h3>' +
-            '<p>Lật hai thẻ để ghép câu hỏi với đáp án đúng.</p>' +
-            '<div class="arcade-memory-grid">' +
-            memoryCards.map(function (c, i) {
-                return '<button class="arcade-memory-card" id="bbbMem' + i +
-                    '" onclick="bbb11FlipMemory(' + i + ')">' +
-                    '<span class="mem-back">?</span><span class="mem-face">' +
-                    '<small>' + c.kind + '</small>' + arcadeEscape(c.text) +
-                    '</span></button>';
-            }).join("") + '</div>' +
-            '<p id="bbbMemoryStatus">Đã ghép 0/' + chosen.length + ' cặp</p>';
-    }
-
-    window.bbb11FlipMemory = function (i) {
-        if (memoryOpen.length >= 2 || memoryMatched.indexOf(i) !== -1) return;
-
-        var el = document.getElementById("bbbMem" + i);
-        if (!el) return;
-
-        el.classList.add("is-flipped");
-        memoryOpen.push(i);
-
-        if (memoryOpen.length === 2) {
-            var a = memoryOpen[0];
-            var b = memoryOpen[1];
-
-            if (memoryCards[a].pair === memoryCards[b].pair &&
-                memoryCards[a].kind !== memoryCards[b].kind) {
-                memoryMatched.push(a, b);
-                memoryOpen = [];
-
-                var status = document.getElementById("bbbMemoryStatus");
-                if (status) status.textContent =
-                    "Đã ghép " + (memoryMatched.length / 2) +
-                    "/" + (memoryCards.length / 2) + " cặp";
-
-                if (memoryMatched.length === memoryCards.length) {
-                    finishGame("Bậc thầy ghi nhớ!", 80, "Bậc thầy ghi nhớ",
-                        "Bạn đã ghép chính xác tất cả các cặp thẻ.");
-                }
-            } else {
-                var first = a, second = b;
-                setTimeout(function () {
-                    [first, second].forEach(function (index) {
-                        var card = document.getElementById("bbbMem" + index);
-                        if (card && memoryMatched.indexOf(index) === -1) {
-                            card.classList.remove("is-flipped");
-                        }
-                    });
-                    memoryOpen = [];
-                }, 800);
-            }
-        }
-    };
-
-    /* 2. GIẢI MÃ Ô CHỮ */
-    function normalizeAnswer(s) {
-        return String(s || "").normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/đ/gi, "d")
-            .toUpperCase().replace(/[^A-Z0-9]/g, "");
-    }
-
-    function startCrossword() {
-        var bank = getBank().filter(function (q) {
-            return q && q.question && q.answers && q.answers[q.correct];
-        }).sort(function () {
-            return Math.random() - 0.5;
-        }).slice(0, 5);
-
-        if (!bank.length) {
-            getArena().innerHTML =
-                "<h3>Ngân hàng câu hỏi đang trống</h3><p>Thêm câu hỏi rồi chơi lại nhé.</p>";
-            return;
-        }
-
-        getArena().innerHTML =
-            '<h3>🔐 GIẢI MÃ Ô CHỮ</h3>' +
-            '<p>Nhập đáp án đúng cho từng gợi ý. Có thể nhập không dấu.</p>' +
-            '<form id="bbbCrossForm" onsubmit="event.preventDefault();bbb11CheckCrossword()">' +
-            bank.map(function (q, i) {
-                return '<label class="arcade-clue"><strong>GỢI Ý ' +
-                    (i + 1) + '</strong><span>' + arcadeEscape(q.question) +
-                    '</span><input class="game-input" id="bbbCross' + i +
-                    '" data-answer="' + arcadeEscape(q.answers[q.correct]) +
-                    '" placeholder="Nhập đáp án..."></label>';
-            }).join("") +
-            '<button class="game-primary-btn" type="submit">KIỂM TRA ĐÁP ÁN</button>' +
-            '</form><div id="bbbCrossResult"></div>';
-    }
-
-    window.bbb11CheckCrossword = function () {
-        var inputs = document.querySelectorAll("#bbbCrossForm input[data-answer]");
-        var correct = 0;
-
-        inputs.forEach(function (input) {
-            var ok = normalizeAnswer(input.value) ===
-                normalizeAnswer(input.getAttribute("data-answer"));
-            input.classList.toggle("arcade-input-correct", ok);
-            input.classList.toggle("arcade-input-wrong", !ok);
-            if (ok) correct++;
-        });
-
-        var result = document.getElementById("bbbCrossResult");
-        if (correct === inputs.length && inputs.length > 0) {
-            result.innerHTML = "<p class='arcade-success'>🎉 Giải mã thành công!</p>";
-            finishGame("Chuyên gia giải mã!", 70, "Chuyên gia giải mã",
-                "Bạn đã giải đúng tất cả gợi ý.");
-        } else {
-            result.innerHTML = "<p class='arcade-warning'>Bạn đúng " +
-                correct + "/" + inputs.length +
-                ". Hãy sửa đáp án chưa đúng rồi kiểm tra lại.</p>";
-        }
-    };
-
-    /* 3. DÒNG THỜI GIAN */
-    var events = [
-        {year:"1930", text:"Thành lập Đảng Cộng sản Việt Nam"},
-        {year:"1945", text:"Cách mạng Tháng Tám thành công"},
-        {year:"1954", text:"Chiến thắng Điện Biên Phủ"},
-        {year:"1975", text:"Giải phóng miền Nam, thống nhất đất nước"}
-    ];
-
-    function startTimeline() {
-        var shuffled = events.slice().sort(function () {
-            return Math.random() - 0.5;
-        });
-
-        getArena().innerHTML =
-            '<h3>⏳ SẮP XẾP DÒNG THỜI GIAN</h3>' +
-            '<p>Chọn năm đúng cho từng sự kiện.</p>' +
-            '<div id="bbbTimelineList">' +
-            shuffled.map(function (e, i) {
-                return '<div class="arcade-timeline-row"><span>' +
-                    (i + 1) + '</span><p>' + arcadeEscape(e.text) +
-                    '</p><select class="game-input" data-year="' + e.year +
-                    '"><option value="">Chọn năm...</option>' +
-                    events.map(function (y) {
-                        return '<option value="' + y.year + '">' + y.year + '</option>';
-                    }).join("") + '</select></div>';
-            }).join("") +
-            '</div><button class="game-primary-btn" onclick="bbb11CheckTimeline()">' +
-            'XÁC NHẬN</button><div id="bbbTimelineResult"></div>';
-    }
-
-    window.bbb11CheckTimeline = function () {
-        var selects = document.querySelectorAll("#bbbTimelineList select");
-        var ok = selects.length > 0;
-
-        selects.forEach(function (s) {
-            if (s.value !== s.getAttribute("data-year")) ok = false;
-        });
-
-        var result = document.getElementById("bbbTimelineResult");
-        if (ok) {
-            result.innerHTML = "<p class='arcade-success'>Chính xác tất cả các mốc!</p>";
-            finishGame("Nhà du hành thời gian!", 80, "Nhà du hành thời gian",
-                "Bạn đã xác định đúng các mốc lịch sử.");
-        } else {
-            result.innerHTML = "<p class='arcade-warning'>Chưa chính xác. Hãy kiểm tra lại các năm.</p>";
-        }
-    };
-
-    ```javascript
 /* 4. TÌNH HUỐNG CHIẾN SĨ BBB11 */
 var situations = [
     {
@@ -5566,7 +5326,348 @@ var situations = [
         explain: "Tổng kết và bàn giao giúp duy trì tính liên tục của công việc."
     }
 ];
-```
+
+    function installArcade() {
+        if (typeof window.quizPage !== "function" ||
+            window.quizPage.__bbb11ArcadeWrapped) return;
+
+        var oldQuizPage = window.quizPage;
+
+        var newQuizPage = function () {
+            var html = oldQuizPage.apply(this, arguments);
+
+            if (typeof html !== "string" ||
+                html.indexOf("bbb11ExtraArena") !== -1) {
+                return html;
+            }
+
+            var marker = '<details class="game-panel game-management">';
+            var position = html.indexOf(marker);
+
+            if (position !== -1) {
+                return html.slice(0, position) +
+                    extraMarkup + html.slice(position);
+            }
+
+            var end = html.lastIndexOf("</div>");
+            if (end !== -1) {
+                return html.slice(0, end) + extraMarkup + html.slice(end);
+            }
+
+            return html;
+        };
+
+        newQuizPage.__bbb11ArcadeWrapped = true;
+        window.quizPage = newQuizPage;
+    }
+
+    window.bbb11StartExtra = function (type) {
+        currentGame = type;
+        var arena = getArena();
+        if (!arena) {
+            alert("Không tìm thấy khu vực game. Hãy mở lại Đấu trường tri thức.");
+            return;
+        }
+
+        if (type === "memory") startMemory();
+        else if (type === "crossword") startCrossword();
+        else if (type === "timeline") startTimeline();
+        else if (type === "situation") startSituation();
+        else if (type === "journey") startJourney();
+    };
+
+    /* 1. LẬT THẺ GHI NHỚ */
+    function startMemory() {
+        var bank = getBank().filter(function (q) {
+            return q && q.question && q.answers && q.answers[q.correct];
+        });
+
+        if (bank.length < 2) {
+            getArena().innerHTML =
+                "<h3>Chưa đủ câu hỏi!</h3><p>Hãy thêm ít nhất 2 câu trong Ngân hàng câu hỏi.</p>";
+            return;
+        }
+
+        var chosen = bank.slice().sort(function () {
+            return Math.random() - 0.5;
+        }).slice(0, Math.min(4, bank.length));
+
+        memoryCards = [];
+        chosen.forEach(function (q, i) {
+            memoryCards.push({ pair: i, kind: "CÂU HỎI", text: q.question });
+            memoryCards.push({ pair: i, kind: "ĐÁP ÁN", text: q.answers[q.correct] });
+        });
+
+        memoryCards.sort(function () { return Math.random() - 0.5; });
+        memoryOpen = [];
+        memoryMatched = [];
+
+        getArena().innerHTML =
+            '<h3>🃏 LẬT THẺ GHI NHỚ</h3>' +
+            '<p>Lật hai thẻ để ghép câu hỏi với đáp án đúng.</p>' +
+            '<div class="arcade-memory-grid">' +
+            memoryCards.map(function (c, i) {
+                return '<button class="arcade-memory-card" id="bbbMem' + i +
+                    '" onclick="bbb11FlipMemory(' + i + ')">' +
+                    '<span class="mem-back">?</span><span class="mem-face">' +
+                    '<small>' + c.kind + '</small>' + arcadeEscape(c.text) +
+                    '</span></button>';
+            }).join("") + '</div>' +
+            '<p id="bbbMemoryStatus">Đã ghép 0/' + chosen.length + ' cặp</p>';
+    }
+
+    window.bbb11FlipMemory = function (i) {
+        if (memoryOpen.length >= 2 || memoryMatched.indexOf(i) !== -1) return;
+
+        var el = document.getElementById("bbbMem" + i);
+        if (!el) return;
+
+        el.classList.add("is-flipped");
+        memoryOpen.push(i);
+
+        if (memoryOpen.length === 2) {
+            var a = memoryOpen[0];
+            var b = memoryOpen[1];
+
+            if (memoryCards[a].pair === memoryCards[b].pair &&
+                memoryCards[a].kind !== memoryCards[b].kind) {
+                memoryMatched.push(a, b);
+                memoryOpen = [];
+
+                var status = document.getElementById("bbbMemoryStatus");
+                if (status) status.textContent =
+                    "Đã ghép " + (memoryMatched.length / 2) +
+                    "/" + (memoryCards.length / 2) + " cặp";
+
+                if (memoryMatched.length === memoryCards.length) {
+                    finishGame("Bậc thầy ghi nhớ!", 80, "Bậc thầy ghi nhớ",
+                        "Bạn đã ghép chính xác tất cả các cặp thẻ.");
+                }
+            } else {
+                var first = a, second = b;
+                setTimeout(function () {
+                    [first, second].forEach(function (index) {
+                        var card = document.getElementById("bbbMem" + index);
+                        if (card && memoryMatched.indexOf(index) === -1) {
+                            card.classList.remove("is-flipped");
+                        }
+                    });
+                    memoryOpen = [];
+                }, 800);
+            }
+        }
+    };
+
+    /* 2. GIẢI MÃ Ô CHỮ */
+    function normalizeAnswer(s) {
+        return String(s || "").normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/gi, "d")
+            .toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    function startCrossword() {
+        var bank = getBank().filter(function (q) {
+            return q && q.question && q.answers && q.answers[q.correct];
+        }).sort(function () {
+            return Math.random() - 0.5;
+        }).slice(0, 5);
+
+        if (!bank.length) {
+            getArena().innerHTML =
+                "<h3>Ngân hàng câu hỏi đang trống</h3><p>Thêm câu hỏi rồi chơi lại nhé.</p>";
+            return;
+        }
+
+        getArena().innerHTML =
+            '<h3>🔐 GIẢI MÃ Ô CHỮ</h3>' +
+            '<p>Nhập đáp án đúng cho từng gợi ý. Có thể nhập không dấu.</p>' +
+            '<form id="bbbCrossForm" onsubmit="event.preventDefault();bbb11CheckCrossword()">' +
+            bank.map(function (q, i) {
+                return '<label class="arcade-clue"><strong>GỢI Ý ' +
+                    (i + 1) + '</strong><span>' + arcadeEscape(q.question) +
+                    '</span><input class="game-input" id="bbbCross' + i +
+                    '" data-answer="' + arcadeEscape(q.answers[q.correct]) +
+                    '" placeholder="Nhập đáp án..."></label>';
+            }).join("") +
+            '<button class="game-primary-btn" type="submit">KIỂM TRA ĐÁP ÁN</button>' +
+            '</form><div id="bbbCrossResult"></div>';
+    }
+
+    window.bbb11CheckCrossword = function () {
+        var inputs = document.querySelectorAll("#bbbCrossForm input[data-answer]");
+        var correct = 0;
+
+        inputs.forEach(function (input) {
+            var ok = normalizeAnswer(input.value) ===
+                normalizeAnswer(input.getAttribute("data-answer"));
+            input.classList.toggle("arcade-input-correct", ok);
+            input.classList.toggle("arcade-input-wrong", !ok);
+            if (ok) correct++;
+        });
+
+        var result = document.getElementById("bbbCrossResult");
+        if (correct === inputs.length && inputs.length > 0) {
+            result.innerHTML = "<p class='arcade-success'>🎉 Giải mã thành công!</p>";
+            finishGame("Chuyên gia giải mã!", 70, "Chuyên gia giải mã",
+                "Bạn đã giải đúng tất cả gợi ý.");
+        } else {
+            result.innerHTML = "<p class='arcade-warning'>Bạn đúng " +
+                correct + "/" + inputs.length +
+                ". Hãy sửa đáp án chưa đúng rồi kiểm tra lại.</p>";
+        }
+    };
+
+    /* 3. DÒNG THỜI GIAN */
+    var events = [
+        {year:"1930", text:"Thành lập Đảng Cộng sản Việt Nam"},
+        {year:"1945", text:"Cách mạng Tháng Tám thành công"},
+        {year:"1954", text:"Chiến thắng Điện Biên Phủ"},
+        {year:"1975", text:"Giải phóng miền Nam, thống nhất đất nước"}
+    ];
+
+    function startTimeline() {
+        var shuffled = events.slice().sort(function () {
+            return Math.random() - 0.5;
+        });
+
+        getArena().innerHTML =
+            '<h3>⏳ SẮP XẾP DÒNG THỜI GIAN</h3>' +
+            '<p>Chọn năm đúng cho từng sự kiện.</p>' +
+            '<div id="bbbTimelineList">' +
+            shuffled.map(function (e, i) {
+                return '<div class="arcade-timeline-row"><span>' +
+                    (i + 1) + '</span><p>' + arcadeEscape(e.text) +
+                    '</p><select class="game-input" data-year="' + e.year +
+                    '"><option value="">Chọn năm...</option>' +
+                    events.map(function (y) {
+                        return '<option value="' + y.year + '">' + y.year + '</option>';
+                    }).join("") + '</select></div>';
+            }).join("") +
+            '</div><button class="game-primary-btn" onclick="bbb11CheckTimeline()">' +
+            'XÁC NHẬN</button><div id="bbbTimelineResult"></div>';
+    }
+
+    window.bbb11CheckTimeline = function () {
+        var selects = document.querySelectorAll("#bbbTimelineList select");
+        var ok = selects.length > 0;
+
+        selects.forEach(function (s) {
+            if (s.value !== s.getAttribute("data-year")) ok = false;
+        });
+
+        var result = document.getElementById("bbbTimelineResult");
+        if (ok) {
+            result.innerHTML = "<p class='arcade-success'>Chính xác tất cả các mốc!</p>";
+            finishGame("Nhà du hành thời gian!", 80, "Nhà du hành thời gian",
+                "Bạn đã xác định đúng các mốc lịch sử.");
+        } else {
+            result.innerHTML = "<p class='arcade-warning'>Chưa chính xác. Hãy kiểm tra lại các năm.</p>";
+        }
+    };
+
+
+/* ===== BBB11: BỔ SUNG CÂU HỎI CHO CÁC TRÒ CHƠI ===== */
+(function () {
+
+
+    var questions = [
+        ["Ngày thành lập Đảng Cộng sản Việt Nam?", ["3/2/1930", "2/9/1945", "22/12/1944", "30/4/1975"], 0],
+        ["Quốc khánh Việt Nam là ngày nào?", ["30/4", "2/9", "22/12", "27/7"], 1],
+        ["Ngày thành lập Quân đội nhân dân Việt Nam?", ["3/2/1930", "19/8/1945", "22/12/1944", "2/9/1945"], 2],
+        ["Chiến thắng Điện Biên Phủ diễn ra năm nào?", ["1945", "1950", "1954", "1975"], 2],
+        ["Ngày giải phóng miền Nam, thống nhất đất nước?", ["19/8", "2/9", "27/7", "30/4"], 3],
+        ["Ngày Thương binh - Liệt sĩ là ngày nào?", ["22/12", "27/7", "20/11", "1/5"], 1],
+        ["Cách mạng Tháng Tám thành công năm nào?", ["1930", "1941", "1945", "1954"], 2],
+        ["Ai đọc Tuyên ngôn Độc lập ngày 2/9/1945?", ["Hồ Chí Minh", "Võ Nguyên Giáp", "Phạm Văn Đồng", "Trường Chinh"], 0],
+        ["Đội Việt Nam Tuyên truyền Giải phóng quân thành lập năm nào?", ["1930", "1941", "1944", "1945"], 2],
+        ["Đại hội VI của Đảng diễn ra năm nào?", ["1975", "1980", "1986", "1991"], 2],
+
+        ["Khi nhận nhiệm vụ chưa rõ yêu cầu, nên làm gì?", ["Tự đoán", "Hỏi lại để xác nhận", "Trì hoãn", "Nhờ người khác làm thay"], 1],
+        ["Khi mắc lỗi trong công việc, nên làm gì?", ["Che giấu", "Đổ lỗi", "Nhận trách nhiệm và khắc phục", "Bỏ qua"], 2],
+        ["Khi đồng đội có ý kiến khác, nên làm gì?", ["Ngắt lời", "Lắng nghe và trao đổi bình tĩnh", "Tranh cãi", "Bỏ đi"], 1],
+        ["Khi phát hiện nguy cơ mất an toàn, nên làm gì?", ["Bỏ qua", "Quay video đăng mạng", "Cảnh báo và báo người phụ trách", "Chờ người khác"], 2],
+        ["Khi nhận tin chưa kiểm chứng, nên làm gì?", ["Chia sẻ ngay", "Thêm thắt", "Xác minh trước khi chia sẻ", "Gửi cho mọi người"], 2],
+        ["Khi sử dụng tài sản chung, cần làm gì?", ["Dùng tùy ý", "Bảo quản đúng mục đích", "Cho mượn tùy ý", "Không cần bàn giao"], 1],
+        ["Tinh thần đồng đội thể hiện qua việc nào?", ["Đùn đẩy trách nhiệm", "Hỗ trợ nhau hoàn thành nhiệm vụ", "Chỉ làm việc cá nhân", "Che giấu sai sót"], 1],
+        ["Khi được góp ý, thái độ phù hợp là gì?", ["Tức giận", "Không nghe", "Lắng nghe và sửa điều hợp lý", "Đổ lỗi"], 2],
+        ["Khi tham gia học tập chính trị, nên làm gì?", ["Tập trung nghe và ghi chép", "Nói chuyện riêng", "Dùng điện thoại liên tục", "Tự ý rời đi"], 0],
+        ["Khi thấy đồng đội bị thương, nên làm gì?", ["Bỏ đi", "Báo người có chuyên môn", "Tự ý cho thuốc", "Quay phim"], 1],
+
+        ["Để hoàn thành nhiệm vụ đúng hạn, nên làm gì?", ["Đợi sát hạn", "Lập kế hoạch", "Làm tùy hứng", "Bỏ phần khó"], 1],
+        ["Khi báo cáo số liệu, yêu cầu quan trọng là gì?", ["Ước lượng tùy ý", "Trung thực và chính xác", "Sửa cho đẹp", "Bỏ qua sai lệch"], 1],
+        ["Khi xảy ra mâu thuẫn, nên làm gì?", ["Bạo lực", "Nói xấu", "Bình tĩnh trao đổi", "Chia phe"], 2],
+        ["Khi phát hiện thiết bị hư hỏng, nên làm gì?", ["Tiếp tục dùng", "Báo người phụ trách", "Tự tháo sửa dù không biết", "Giấu đi"], 1],
+        ["Việc nào thể hiện ý thức tiết kiệm?", ["Để điện sáng khi không cần", "Lãng phí nước", "Tắt thiết bị khi không dùng", "Bỏ mặc vòi nước"], 2],
+        ["Khi làm việc nhóm, nên làm gì?", ["Thống nhất trách nhiệm và phối hợp", "Chỉ làm việc mình thích", "Không trao đổi", "Đùn đẩy"], 0],
+        ["Khi thấy tin đồn gây chia rẽ, nên làm gì?", ["Lan truyền", "Thêm chi tiết", "Không phát tán tin chưa kiểm chứng", "Chọn phe"], 2],
+        ["Khi chưa biết cách làm việc mới, nên làm gì?", ["Làm liều", "Xin hướng dẫn", "Từ chối ngay", "Nhờ người khác làm hết"], 1],
+        ["Khi hoàn thành nhiệm vụ, nên làm gì?", ["Tự ý rời đi", "Báo cáo và bàn giao", "Không cần kiểm tra", "Che giấu tồn đọng"], 1],
+        ["Khi có người rủ làm việc trái quy định, nên làm gì?", ["Đồng ý", "Từ chối và báo cáo khi cần", "Làm bí mật", "Rủ thêm người"], 1],
+
+        ["Để bảo vệ thông tin nội bộ, nên làm gì?", ["Đăng tài liệu lên mạng", "Chia sẻ tùy ý", "Tuân thủ quy định bảo mật", "Gửi người không liên quan"], 2],
+        ["Khi đến giờ tập trung, cần làm gì?", ["Có mặt đúng giờ", "Đợi nhắc", "Tự đổi giờ", "Đến muộn"], 0],
+        ["Khi đồng đội có thành tích tốt, nên làm gì?", ["Ghen ghét", "Chúc mừng và học hỏi", "Phủ nhận công sức", "Chế giễu"], 1],
+        ["Khi có nhiều nhiệm vụ cùng lúc, nên làm gì?", ["Bỏ nhiệm vụ khó", "Làm không kế hoạch", "Xác định ưu tiên", "Chờ người khác"], 2],
+        ["Khi gặp tình huống khẩn cấp, nên làm gì?", ["Hoảng loạn", "Quay phim", "Báo động và làm theo hướng dẫn an toàn", "Tự xử lý vượt khả năng"], 2],
+        ["Điều nào góp phần xây dựng đoàn kết?", ["Tôn trọng và hỗ trợ nhau", "Nói xấu", "Che giấu sai phạm", "Chia rẽ"], 0],
+        ["Khi tham gia hoạt động tập thể, cần có thái độ nào?", ["Chủ động và trách nhiệm", "Chờ nhắc mọi việc", "Chỉ quan tâm mình", "Làm qua loa"], 0],
+        ["Khi bị khiêu khích bằng lời nói, nên làm gì?", ["Đáp trả bằng bạo lực", "Giữ bình tĩnh", "Kêu gọi đánh nhau", "Đăng thông tin riêng tư"], 1],
+        ["Khi phát hiện sai sót trong báo cáo, nên làm gì?", ["Giữ nguyên", "Đổ lỗi", "Kiểm tra và báo điều chỉnh", "Xóa dữ liệu"], 2],
+        ["Khi chưa nắm vững kiến thức, nên làm gì?", ["Bỏ qua", "Hỏi và ôn tập", "Đoán đáp án", "Chép bài"], 1]
+        
+    ];
+
+
+
+    try {
+        var key = "bbb11_quiz";
+        var saved = JSON.parse(localStorage.getItem(key) || "[]");
+
+        if (!Array.isArray(saved)) saved = [];
+
+        var ids = {};
+        saved.forEach(function (item) {
+            if (item && item.id) ids[item.id] = true;
+        });
+
+        var added = 0;
+
+        questions.forEach(function (q, i) {
+            var id = "bbb11_extra_bank_2026_" + (i + 1);
+
+            if (ids[id]) return;
+
+            saved.push({
+                id: id,
+                question: q[0],
+                answers: {
+                    A: q[1][0],
+                    B: q[1][1],
+                    C: q[1][2],
+                    D: q[1][3]
+                },
+                correct: ["A", "B", "C", "D"][q[2]]
+            });
+
+            ids[id] = true;
+            added++;
+        });
+
+        localStorage.setItem(key, JSON.stringify(saved));
+
+        console.log(
+            "BBB11: Đã bổ sung " + added +
+            " câu hỏi mới. Tổng số câu trong ngân hàng: " +
+            saved.length
+        );
+    } catch (error) {
+        console.error("BBB11: Không thể bổ sung câu hỏi.", error);
+    }
+
+})();
+
+
     function startSituation() {
         var s = situations[Math.floor(Math.random() * situations.length)];
         window.__bbb11Situation = s;
