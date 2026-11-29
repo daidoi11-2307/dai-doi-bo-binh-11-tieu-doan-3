@@ -5244,31 +5244,329 @@ fireButton.onclick = function (event) {
         }
     };
 
-    /* 4. TÌNH HUỐNG CHIẾN SĨ */
-    var situations = [
-        {
-            q: "Khi đồng đội có ý kiến khác với mình, bạn nên làm gì?",
-            a: ["Lắng nghe và trao đổi bình tĩnh", "Ngắt lời đồng đội",
-                "Bỏ sinh hoạt", "Tranh cãi gay gắt"],
-            correct: 0,
-            explain: "Lắng nghe và tôn trọng ý kiến giúp giữ đoàn kết tập thể."
-        },
-        {
-            q: "Khi chưa hiểu rõ nhiệm vụ được giao, bạn nên làm gì?",
-            a: ["Tự đoán rồi làm", "Hỏi lại người giao nhiệm vụ",
-                "Trì hoãn", "Nhờ người khác làm thay"],
-            correct: 1,
-            explain: "Cần xác nhận yêu cầu để thực hiện nhiệm vụ chính xác."
-        },
-        {
-            q: "Khi phát hiện tài liệu công việc bị để quên, bạn nên làm gì?",
-            a: ["Chụp và chia sẻ", "Bỏ qua", "Bảo quản và báo người phụ trách",
-                "Đưa cho người không liên quan"],
-            correct: 2,
-            explain: "Bảo quản tài liệu và báo người có trách nhiệm là cách xử lý phù hợp."
-        }
-    ];
-
+    ```javascript
+/* 4. TÌNH HUỐNG CHIẾN SĨ BBB11 */
+var situations = [
+    {
+        q: "Khi đồng đội có ý kiến khác với mình, bạn nên làm gì?",
+        a: ["Lắng nghe và trao đổi bình tĩnh", "Ngắt lời đồng đội", "Bỏ sinh hoạt", "Tranh cãi gay gắt"],
+        correct: 0,
+        explain: "Lắng nghe và tôn trọng ý kiến giúp giữ đoàn kết tập thể."
+    },
+    {
+        q: "Khi chưa hiểu rõ nhiệm vụ được giao, bạn nên làm gì?",
+        a: ["Tự đoán rồi làm", "Hỏi lại người giao nhiệm vụ", "Trì hoãn", "Nhờ người khác làm thay"],
+        correct: 1,
+        explain: "Cần xác nhận yêu cầu để thực hiện nhiệm vụ chính xác."
+    },
+    {
+        q: "Khi phát hiện tài liệu công việc bị để quên, bạn nên làm gì?",
+        a: ["Chụp và chia sẻ", "Bỏ qua", "Bảo quản và báo người phụ trách", "Đưa cho người không liên quan"],
+        correct: 2,
+        explain: "Bảo quản tài liệu và báo người có trách nhiệm là cách xử lý phù hợp."
+    },
+    {
+        q: "Khi đồng đội gặp khó khăn trong công việc, bạn nên làm gì?",
+        a: ["Chê trách", "Thờ ơ", "Giúp đỡ trong khả năng và đúng quy định", "Tránh tiếp xúc"],
+        correct: 2,
+        explain: "Tinh thần tương trợ giúp tập thể hoàn thành nhiệm vụ."
+    },
+    {
+        q: "Khi mắc khuyết điểm, thái độ đúng đắn là gì?",
+        a: ["Đổ lỗi cho người khác", "Thành thật nhận lỗi và sửa chữa", "Che giấu sự việc", "Tranh cãi"],
+        correct: 1,
+        explain: "Trung thực, tự giác sửa chữa thể hiện tinh thần trách nhiệm."
+    },
+    {
+        q: "Khi được giao nhiệm vụ đột xuất, bạn nên làm gì?",
+        a: ["Từ chối ngay", "Bỏ mặc nhiệm vụ cũ", "Bình tĩnh xác nhận yêu cầu và thực hiện theo chỉ đạo", "Tự ý thay đổi nhiệm vụ"],
+        correct: 2,
+        explain: "Cần nắm chắc yêu cầu, thứ tự ưu tiên và chấp hành chỉ đạo."
+    },
+    {
+        q: "Khi thấy đồng đội có biểu hiện mệt mỏi bất thường, bạn nên làm gì?",
+        a: ["Mặc kệ", "Động viên và báo người có trách nhiệm khi cần", "Chế giễu", "Ép tiếp tục bất kể tình trạng"],
+        correct: 1,
+        explain: "Quan tâm sức khỏe đồng đội góp phần bảo đảm an toàn."
+    },
+    {
+        q: "Khi có mâu thuẫn với đồng đội, cách giải quyết tốt nhất là gì?",
+        a: ["Đánh nhau", "Nói xấu", "Bình tĩnh trao đổi và nhờ người có trách nhiệm hỗ trợ nếu cần", "Kêu gọi mọi người đứng về phía mình"],
+        correct: 2,
+        explain: "Giải quyết mâu thuẫn đúng mực giúp duy trì đoàn kết."
+    },
+    {
+        q: "Khi phát hiện đồng đội vi phạm quy định, bạn nên làm gì?",
+        a: ["Bao che mọi trường hợp", "Quay video đăng mạng", "Nhắc nhở phù hợp và báo cáo theo quy định", "Làm theo đồng đội"],
+        correct: 2,
+        explain: "Cần xử lý có trách nhiệm, đúng quy định và đúng thẩm quyền."
+    },
+    {
+        q: "Khi nhận được thông tin chưa được xác minh, bạn nên làm gì?",
+        a: ["Chia sẻ ngay", "Kiểm tra nguồn và xác minh trước khi tin hoặc chia sẻ", "Thêm nội dung cho hấp dẫn", "Gửi cho tất cả mọi người"],
+        correct: 1,
+        explain: "Kiểm chứng thông tin giúp hạn chế tin sai lệch."
+    },
+    {
+        q: "Khi sử dụng mạng xã hội, bạn cần chú ý điều gì?",
+        a: ["Đăng mọi thông tin", "Công khai lịch trình đơn vị", "Tuân thủ quy định và bảo vệ thông tin nội bộ", "Chia sẻ tài liệu công việc tùy ý"],
+        correct: 2,
+        explain: "Sử dụng mạng xã hội có trách nhiệm giúp bảo vệ thông tin."
+    },
+    {
+        q: "Khi phát hiện nguy cơ mất an toàn trong sinh hoạt, bạn nên làm gì?",
+        a: ["Bỏ qua", "Cảnh báo và báo người phụ trách", "Đợi người khác xử lý", "Che giấu để tránh phiền phức"],
+        correct: 1,
+        explain: "Phát hiện và báo nguy cơ sớm giúp phòng ngừa sự cố."
+    },
+    {
+        q: "Khi được phân công trực, bạn cần làm gì?",
+        a: ["Tự ý bỏ vị trí", "Nhờ người không có trách nhiệm thay", "Thực hiện đúng nhiệm vụ và quy định bàn giao", "Làm việc riêng"],
+        correct: 2,
+        explain: "Thực hiện đúng nhiệm vụ trực góp phần bảo đảm kỷ luật và an toàn."
+    },
+    {
+        q: "Khi đến giờ tập trung, bạn nên làm gì?",
+        a: ["Đến muộn nếu không ai nhắc", "Có mặt đúng giờ, chuẩn bị đầy đủ", "Chờ đồng đội gọi", "Tự ý đổi thời gian"],
+        correct: 1,
+        explain: "Đúng giờ thể hiện tính tổ chức và ý thức kỷ luật."
+    },
+    {
+        q: "Khi được góp ý về tác phong, bạn nên làm gì?",
+        a: ["Tức giận", "Bỏ ngoài tai", "Lắng nghe, tiếp thu điều hợp lý và sửa chữa", "Đổ lỗi"],
+        correct: 2,
+        explain: "Tiếp thu góp ý giúp hoàn thiện bản thân."
+    },
+    {
+        q: "Khi thực hiện nhiệm vụ tập thể, điều gì quan trọng nhất?",
+        a: ["Chỉ làm phần mình thích", "Phối hợp, đúng trách nhiệm và đúng kế hoạch", "Chờ người khác làm", "Cạnh tranh bằng mọi giá"],
+        correct: 1,
+        explain: "Phối hợp hiệu quả giúp tập thể hoàn thành nhiệm vụ chung."
+    },
+    {
+        q: "Khi thấy đồng đội bị cô lập trong tập thể, bạn nên làm gì?",
+        a: ["Hùa theo mọi người", "Chủ động trò chuyện, hỗ trợ hòa nhập", "Tránh xa", "Đem chuyện ra chế giễu"],
+        correct: 1,
+        explain: "Sự quan tâm giúp xây dựng môi trường đoàn kết, tôn trọng."
+    },
+    {
+        q: "Khi xảy ra hiểu lầm do giao tiếp, bạn nên làm gì?",
+        a: ["Khẳng định mình luôn đúng", "Ngừng nói chuyện mãi mãi", "Trao đổi rõ ràng và kiểm tra lại thông tin", "Kể với nhiều người"],
+        correct: 2,
+        explain: "Giao tiếp rõ ràng giúp tháo gỡ hiểu lầm."
+    },
+    {
+        q: "Khi thấy tài sản chung bị sử dụng sai mục đích, bạn nên làm gì?",
+        a: ["Làm theo", "Nhắc nhở phù hợp và báo người phụ trách", "Mặc kệ", "Tự ý mang đi"],
+        correct: 1,
+        explain: "Bảo vệ tài sản chung là trách nhiệm của mỗi thành viên."
+    },
+    {
+        q: "Khi được giao quản lý dụng cụ chung, bạn cần làm gì?",
+        a: ["Sử dụng tùy ý", "Cho mượn không cần biết", "Bảo quản, kiểm kê và bàn giao theo quy định", "Để thất lạc cũng không báo"],
+        correct: 2,
+        explain: "Quản lý chặt chẽ giúp tránh thất thoát và hư hỏng."
+    },
+    {
+        q: "Khi có người đề nghị bạn làm việc trái quy định, bạn nên làm gì?",
+        a: ["Đồng ý để giữ quan hệ", "Từ chối phù hợp và báo cáo khi cần", "Làm nhưng giữ bí mật", "Rủ thêm người cùng làm"],
+        correct: 1,
+        explain: "Cần giữ nguyên tắc và chấp hành quy định."
+    },
+    {
+        q: "Khi không đồng tình với một quyết định, bạn nên làm gì?",
+        a: ["Tự ý không thực hiện", "Kích động người khác", "Bày tỏ ý kiến qua kênh phù hợp, đồng thời chấp hành quy định", "Đăng bài công kích"],
+        correct: 2,
+        explain: "Góp ý đúng kênh giúp giải quyết vấn đề có tổ chức."
+    },
+    {
+        q: "Khi hoàn thành nhiệm vụ, bạn nên làm gì?",
+        a: ["Tự ý rời đi", "Báo cáo kết quả và bàn giao nếu được yêu cầu", "Che giấu sai sót", "Không quan tâm kết quả"],
+        correct: 1,
+        explain: "Báo cáo và bàn giao đầy đủ giúp công việc liên tục, rõ trách nhiệm."
+    },
+    {
+        q: "Khi phát hiện mình làm sai một bước trong công việc, bạn nên làm gì?",
+        a: ["Giấu đi", "Sửa tùy ý mà không báo", "Báo người phụ trách và khắc phục theo hướng dẫn", "Đổ lỗi cho hoàn cảnh"],
+        correct: 2,
+        explain: "Báo sớm giúp hạn chế hậu quả và khắc phục đúng cách."
+    },
+    {
+        q: "Khi đồng đội có thành tích tốt, bạn nên làm gì?",
+        a: ["Ghen ghét", "Phủ nhận công sức", "Chúc mừng và học hỏi kinh nghiệm", "Tìm cách hạ thấp"],
+        correct: 2,
+        explain: "Ghi nhận thành tích giúp xây dựng tinh thần tích cực."
+    },
+    {
+        q: "Khi tham gia buổi học chính trị, bạn nên làm gì?",
+        a: ["Nói chuyện riêng", "Tập trung nghe, ghi chép và trao đổi đúng lúc", "Sử dụng điện thoại liên tục", "Rời khỏi buổi học tùy ý"],
+        correct: 1,
+        explain: "Thái độ nghiêm túc giúp nâng cao nhận thức và hiệu quả học tập."
+    },
+    {
+        q: "Khi chưa nắm vững nội dung học tập, bạn nên làm gì?",
+        a: ["Bỏ qua", "Chép bài của người khác", "Ôn tập và chủ động hỏi để hiểu rõ", "Đoán nội dung"],
+        correct: 2,
+        explain: "Chủ động học tập giúp củng cố kiến thức thực chất."
+    },
+    {
+        q: "Khi tham gia thảo luận nhóm, bạn nên làm gì?",
+        a: ["Chiếm hết thời gian nói", "Lắng nghe và trình bày ý kiến có căn cứ", "Bác bỏ mọi ý kiến khác", "Không tham gia"],
+        correct: 1,
+        explain: "Thảo luận hiệu quả cần tôn trọng và hợp tác."
+    },
+    {
+        q: "Khi thấy đồng đội có tiến bộ sau khi được góp ý, bạn nên làm gì?",
+        a: ["Tiếp tục chê bai", "Không quan tâm", "Động viên và ghi nhận nỗ lực", "Nhắc lại lỗi cũ để chế giễu"],
+        correct: 2,
+        explain: "Động viên đúng lúc giúp duy trì sự tiến bộ."
+    },
+    {
+        q: "Khi có nhiệm vụ cần phối hợp nhiều người, bạn nên làm gì?",
+        a: ["Tự làm tất cả", "Phân công tùy tiện", "Thống nhất trách nhiệm, thời gian và cách phối hợp", "Không trao đổi"],
+        correct: 2,
+        explain: "Phân công rõ ràng giúp tránh chồng chéo và bỏ sót việc."
+    },
+    {
+        q: "Khi thấy khu vực sinh hoạt mất vệ sinh, bạn nên làm gì?",
+        a: ["Đợi người khác dọn", "Chủ động vệ sinh hoặc báo người phụ trách", "Đổ thêm rác", "Phàn nàn nhưng không hành động"],
+        correct: 1,
+        explain: "Giữ vệ sinh chung là trách nhiệm của mọi người."
+    },
+    {
+        q: "Khi sử dụng điện và nước ở nơi sinh hoạt chung, bạn nên làm gì?",
+        a: ["Để thiết bị hoạt động không cần thiết", "Sử dụng tiết kiệm và tắt khi không dùng", "Để nước chảy liên tục", "Không quan tâm lãng phí"],
+        correct: 1,
+        explain: "Tiết kiệm tài nguyên thể hiện ý thức trách nhiệm."
+    },
+    {
+        q: "Khi phát hiện một thiết bị có dấu hiệu hư hỏng, bạn nên làm gì?",
+        a: ["Tiếp tục sử dụng bất kể nguy hiểm", "Tự tháo sửa dù không có chuyên môn", "Ngừng sử dụng nếu có nguy cơ và báo người phụ trách", "Giấu thiết bị đi"],
+        correct: 2,
+        explain: "Báo hỏng đúng lúc giúp phòng ngừa tai nạn."
+    },
+    {
+        q: "Khi xảy ra sự cố khẩn cấp, bạn nên làm gì?",
+        a: ["Hoảng loạn", "Tự ý xử lý vượt khả năng", "Giữ bình tĩnh, báo động và làm theo hướng dẫn an toàn", "Đứng quay phim"],
+        correct: 2,
+        explain: "Bình tĩnh và tuân thủ quy trình giúp hạn chế rủi ro."
+    },
+    {
+        q: "Khi gặp người bị thương, bạn nên làm gì?",
+        a: ["Tự ý di chuyển họ trong mọi trường hợp", "Bỏ đi", "Báo người có chuyên môn và hỗ trợ sơ cứu trong khả năng", "Cho dùng thuốc tùy ý"],
+        correct: 2,
+        explain: "Hỗ trợ đúng khả năng và gọi người có chuyên môn giúp bảo đảm an toàn."
+    },
+    {
+        q: "Khi cảm thấy sức khỏe không bảo đảm để thực hiện công việc, bạn nên làm gì?",
+        a: ["Giấu tình trạng", "Báo người phụ trách và xin hướng dẫn phù hợp", "Tự ý bỏ nhiệm vụ không thông báo", "Cố làm bằng mọi giá"],
+        correct: 1,
+        explain: "Thông báo kịp thời giúp điều chỉnh công việc và bảo đảm sức khỏe."
+    },
+    {
+        q: "Khi thấy bạn bè rủ rê vi phạm kỷ luật, bạn nên làm gì?",
+        a: ["Làm theo cho vui", "Từ chối và lựa chọn hành động đúng quy định", "Rủ thêm người", "Che giấu hành vi"],
+        correct: 1,
+        explain: "Bản lĩnh thể hiện ở việc biết từ chối hành vi sai."
+    },
+    {
+        q: "Khi được giao việc mình chưa từng làm, bạn nên làm gì?",
+        a: ["Tự làm liều", "Từ chối ngay", "Xin hướng dẫn, học cách làm và thực hiện đúng quy trình", "Nhờ người khác làm toàn bộ"],
+        correct: 2,
+        explain: "Học hỏi trước khi thực hiện giúp nâng cao chất lượng công việc."
+    },
+    {
+        q: "Khi phát hiện thông tin cá nhân của đồng đội bị chia sẻ trái phép, bạn nên làm gì?",
+        a: ["Chia sẻ tiếp", "Lưu lại để trêu chọc", "Không phát tán thêm và báo người có trách nhiệm", "Đăng công khai để cảnh báo"],
+        correct: 2,
+        explain: "Tôn trọng quyền riêng tư và báo cáo đúng cách giúp hạn chế thiệt hại."
+    },
+    {
+        q: "Khi bị khiêu khích bằng lời nói, bạn nên làm gì?",
+        a: ["Đáp trả bằng bạo lực", "Giữ bình tĩnh, tránh leo thang và tìm hỗ trợ nếu cần", "Kêu gọi đánh nhau", "Đăng thông tin cá nhân của đối phương"],
+        correct: 1,
+        explain: "Kiềm chế cảm xúc giúp tránh xung đột và hậu quả đáng tiếc."
+    },
+    {
+        q: "Khi có ý kiến đóng góp trong cuộc họp, bạn nên làm gì?",
+        a: ["Nói chen liên tục", "Công kích cá nhân", "Trình bày ngắn gọn, đúng trọng tâm và tôn trọng người nghe", "Không cho người khác phản hồi"],
+        correct: 2,
+        explain: "Góp ý mang tính xây dựng cần rõ ràng và tôn trọng."
+    },
+    {
+        q: "Khi được giao thời hạn hoàn thành công việc, bạn nên làm gì?",
+        a: ["Đợi gần hết hạn mới làm", "Lập kế hoạch và theo dõi tiến độ", "Bỏ qua thời hạn", "Làm qua loa cho xong"],
+        correct: 1,
+        explain: "Quản lý thời gian tốt giúp bảo đảm chất lượng và tiến độ."
+    },
+    {
+        q: "Khi phát hiện số liệu báo cáo có điểm chưa chính xác, bạn nên làm gì?",
+        a: ["Giữ nguyên cho nhanh", "Tự sửa để che giấu", "Kiểm tra lại nguồn và báo để điều chỉnh chính xác", "Đổ lỗi cho người nhập"],
+        correct: 2,
+        explain: "Số liệu trung thực là cơ sở cho việc đánh giá và quyết định."
+    },
+    {
+        q: "Khi có nhiều nhiệm vụ cùng lúc, bạn nên làm gì?",
+        a: ["Làm việc dễ trước bất kể yêu cầu", "Bỏ bớt nhiệm vụ", "Xác định mức độ ưu tiên và trao đổi khi cần", "Làm tất cả cùng lúc không kế hoạch"],
+        correct: 2,
+        explain: "Sắp xếp ưu tiên giúp sử dụng thời gian và nguồn lực hiệu quả."
+    },
+    {
+        q: "Khi đồng đội nhờ hỗ trợ nhưng bạn đang thực hiện nhiệm vụ quan trọng, bạn nên làm gì?",
+        a: ["Bỏ ngay nhiệm vụ của mình", "Từ chối thiếu tôn trọng", "Giải thích tình hình và phối hợp hoặc báo người phụ trách", "Giả vờ không nghe"],
+        correct: 2,
+        explain: "Cần cân đối trách nhiệm và phối hợp đúng thẩm quyền."
+    },
+    {
+        q: "Khi tham gia hoạt động tập thể, bạn nên thể hiện tinh thần gì?",
+        a: ["Chỉ quan tâm thành tích cá nhân", "Chủ động, đoàn kết và có trách nhiệm", "Đùn đẩy công việc", "Chỉ làm khi được nhắc"],
+        correct: 1,
+        explain: "Tinh thần tập thể tạo sức mạnh để hoàn thành nhiệm vụ chung."
+    },
+    {
+        q: "Khi nhận thấy bản thân thiếu kiến thức ở một lĩnh vực, bạn nên làm gì?",
+        a: ["Che giấu và không học", "Đổ lỗi cho người dạy", "Xây dựng kế hoạch học tập và chủ động hỏi người có kinh nghiệm", "Bỏ qua vì không quan trọng"],
+        correct: 2,
+        explain: "Tự học thường xuyên giúp nâng cao năng lực."
+    },
+    {
+        q: "Khi nghe tin đồn gây chia rẽ trong tập thể, bạn nên làm gì?",
+        a: ["Lan truyền để mọi người biết", "Thêm thắt chi tiết", "Không phát tán tin chưa kiểm chứng và báo người có trách nhiệm nếu cần", "Chọn phe ngay"],
+        correct: 2,
+        explain: "Không lan truyền tin đồn giúp bảo vệ đoàn kết và sự thật."
+    },
+    {
+        q: "Khi được giao bảo quản tài liệu nội bộ, bạn cần làm gì?",
+        a: ["Gửi cho bạn bè xem", "Chụp ảnh đăng mạng", "Tuân thủ quy định bảo quản và chỉ chia sẻ đúng thẩm quyền", "Mang về tùy ý"],
+        correct: 2,
+        explain: "Tài liệu cần được quản lý và sử dụng đúng quy định."
+    },
+    {
+        q: "Khi làm việc nhóm mà có thành viên chưa hoàn thành phần việc, bạn nên làm gì?",
+        a: ["Công khai bêu xấu", "Bỏ luôn nhiệm vụ chung", "Trao đổi nguyên nhân, hỗ trợ phù hợp và báo người phụ trách nếu cần", "Làm giả kết quả"],
+        correct: 2,
+        explain: "Giải quyết vấn đề trên tinh thần hợp tác giúp nhóm đạt mục tiêu."
+    },
+    {
+        q: "Khi thấy một hành động có thể gây mất đoàn kết, bạn nên làm gì?",
+        a: ["Cổ vũ", "Bình tĩnh ngăn ngừa trong khả năng và báo người có trách nhiệm", "Quay phim phát tán", "Tham gia cho vui"],
+        correct: 1,
+        explain: "Chủ động ngăn ngừa xung đột giúp duy trì môi trường tập thể lành mạnh."
+    },
+    {
+        q: "Khi được biểu dương trước tập thể, bạn nên có thái độ thế nào?",
+        a: ["Tự cao và coi thường người khác", "Phủ nhận mọi đóng góp của đồng đội", "Khiêm tốn, tiếp tục rèn luyện và chia sẻ kinh nghiệm", "Cho rằng mình không cần cố gắng nữa"],
+        correct: 2,
+        explain: "Khiêm tốn và cầu tiến giúp duy trì thành tích lâu dài."
+    },
+    {
+        q: "Khi kết thúc một ngày công tác, việc nào nên làm?",
+        a: ["Bỏ qua các công việc còn tồn đọng", "Tự ý rời đi khi chưa bàn giao", "Kiểm tra kết quả, sắp xếp công việc và bàn giao theo yêu cầu", "Không cần chuẩn bị cho ngày sau"],
+        correct: 2,
+        explain: "Tổng kết và bàn giao giúp duy trì tính liên tục của công việc."
+    }
+];
+```
     function startSituation() {
         var s = situations[Math.floor(Math.random() * situations.length)];
         window.__bbb11Situation = s;
