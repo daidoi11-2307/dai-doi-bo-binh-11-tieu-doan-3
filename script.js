@@ -9899,4 +9899,58 @@ window.dongKhungXem = function () {
         frame.src = "about:blank";
     }
 };
+
+/* ==========================================
+   BBB11 - HIỆN / ẨN ẢNH NỀN TRUNG ĐOÀN 1
+   ========================================== */
+
+
+
+window.toggleAnhNenTrungDoan = function () {
+    const home = document.getElementById("homePage");
+    const button = document.getElementById("toggleRegimentBgBtn");
+    const image = document.getElementById("restoreHomeImage");
+    const values = document.getElementById("regimentValues");
+
+    if (!home || !button || !image || !values) return;
+
+    const dangAn = !home.classList.contains("home-content-hidden");
+
+    home.classList.toggle("home-content-hidden", dangAn);
+    home.classList.toggle("home-bg-enabled", !dangAn);
+
+    image.style.display = dangAn ? "flex" : "none";
+    values.style.display = dangAn ? "block" : "none";
+
+    button.style.display = dangAn ? "none" : "inline-flex";
+
+    button.innerHTML = dangAn
+        ? '<i class="fa-solid fa-eye"></i> HIỆN LẠI TRANG CHỦ'
+        : '<i class="fa-solid fa-eye-slash"></i> ẨN ẢNH VÀ ỨNG DỤNG';
+
+    button.setAttribute("aria-pressed", String(!dangAn));
+};
+
+window.hienLaiTrangChuBBB11 = function () {
+    const home = document.getElementById("homePage");
+    const button = document.getElementById("toggleRegimentBgBtn");
+    const image = document.getElementById("restoreHomeImage");
+    const values = document.getElementById("regimentValues");
+
+    if (!home) return;
+
+    home.classList.remove("home-content-hidden");
+    home.classList.add("home-bg-enabled");
+
+    if (image) image.style.display = "none";
+    if (values) values.style.display = "none";
+
+    if (button) {
+        button.style.display = "inline-flex";
+        button.innerHTML =
+            '<i class="fa-solid fa-eye-slash"></i> ẨN ẢNH VÀ ỨNG DỤNG';
+        button.setAttribute("aria-pressed", "true");
+    }
+};
+
 })();
