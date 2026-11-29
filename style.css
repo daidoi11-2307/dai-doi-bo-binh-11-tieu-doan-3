@@ -2475,7 +2475,7 @@ body {
 body.login-page {
     min-height: 100vh;
     background-color: #a80000;
-    background-image: url("https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-trung%20doan.png");
+    background-image: url("https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/trung-doan-1.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -13420,3 +13420,757 @@ body .manual-app #manualReader {
     }
 }
 
+/* ===== GIAO DIỆN TRANG CHỦ BBB11 HIỆN ĐẠI ===== */
+
+#homePage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 75vh;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f4f7fb, #e8eef7);
+    transition: background 0.35s ease;
+}
+
+/* Ảnh nền trụ sở Trung đoàn 1 */
+#homePage.home-bg-enabled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        linear-gradient(
+            rgba(7, 24, 35, 0.53),
+            rgba(7, 24, 35, 0.63)
+        ),
+        url("images/trung-doan-1.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    animation: bbb11FadeIn 0.5s ease;
+}
+
+/* Đưa nội dung lên trên ảnh nền */
+#homePage > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tiêu đề trang chủ */
+#homePage .home-welcome {
+    color: #fff;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    border-left: 5px solid #f4c430;
+    border-radius: 12px;
+    background: rgba(10, 25, 35, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#homePage .home-welcome h2 {
+    margin: 0 0 8px;
+    color: #ffd75e;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+#homePage .home-welcome p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Nút hiện/ẩn ảnh nền */
+#toggleRegimentBgBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 0 0 22px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 215, 94, 0.8);
+    border-radius: 30px;
+    background: linear-gradient(135deg, #a91e16, #e33a20);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: all 0.25s ease;
+}
+
+#toggleRegimentBgBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.3);
+}
+
+#toggleRegimentBgBtn:focus-visible {
+    outline: 3px solid #ffd75e;
+    outline-offset: 3px;
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes bbb11FadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Hiển thị đẹp trên điện thoại */
+@media (max-width: 768px) {
+    #homePage {
+        padding: 12px;
+        min-height: 60vh;
+        border-radius: 12px;
+    }
+
+    #homePage .home-welcome {
+        padding: 16px;
+    }
+
+    #toggleRegimentBgBtn {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #homePage,
+    #toggleRegimentBgBtn {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ==========================================
+   TRANG CHỦ BBB11 - GIAO DIỆN HIỆN ĐẠI
+   ========================================== */
+
+#homePage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 75vh;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eef3f8, #dfe8f2);
+}
+
+/* LỚP ẢNH NỀN TRUNG ĐOÀN */
+#homePage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background-image:
+        linear-gradient(
+            rgba(5, 20, 30, 0.48),
+            rgba(5, 20, 30, 0.58)
+        ),
+        url("https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/trung-doan-1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.35s ease;
+}
+
+#homePage.home-bg-enabled::before {
+    opacity: 1;
+}
+
+/* KHU VỰC CHÀO MỪNG */
+#homePage .welcome {
+    position: relative;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-left: 6px solid #f5c542;
+    border-radius: 14px;
+    background: rgba(12, 29, 42, 0.76);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#homePage .welcome h1 {
+    margin: 0 0 14px;
+    color: #ffd95b;
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+#homePage .welcome h2 {
+    color: #fff;
+    font-size: 18px;
+}
+
+#homePage .welcome h3 {
+    color: #ffe5a0;
+    font-size: 16px;
+}
+
+#homePage .home-slogan {
+    margin: 12px 0 0;
+    color: #ffe18a;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+}
+
+/* LƯỚI ỨNG DỤNG */
+#homePage .card-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* THẺ ỨNG DỤNG */
+#homePage .card-grid .card {
+    position: relative;
+    min-width: 0;
+    min-height: 190px;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.17);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+#homePage .card-grid .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.27);
+    filter: brightness(1.08);
+}
+
+#homePage .card-grid .card > i {
+    margin-bottom: 16px;
+    font-size: 38px;
+}
+
+#homePage .card-grid .card h3 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+#homePage .card-grid .card p {
+    margin: 0;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* MÀU SẮC CÁC THẺ */
+#homePage .card.red {
+    background: linear-gradient(135deg, #f32d38, #b80013);
+}
+
+#homePage .card.orange {
+    background: linear-gradient(135deg, #ff9800, #e65100);
+}
+
+#homePage .card.purple {
+    background: linear-gradient(135deg, #923bc0, #50116f);
+}
+
+#homePage .card.green {
+    background: linear-gradient(135deg, #609c40, #285a29);
+}
+
+#homePage .card.blue {
+    background: linear-gradient(135deg, #477ad5, #183b82);
+}
+
+#homePage .card.teal {
+    background: linear-gradient(135deg, #18a99b, #00796b);
+}
+
+#homePage .card.dark {
+    background: linear-gradient(135deg, #394956, #17232c);
+}
+
+/* NÚT HIỆN / ẨN ẢNH */
+#homePage .background-control {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 26px 0;
+}
+
+#toggleRegimentBgBtn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 2px solid #ffd65a;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b71c1c, #e53935);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#toggleRegimentBgBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+#toggleRegimentBgBtn:focus-visible {
+    outline: 3px solid #ffd65a;
+    outline-offset: 3px;
+}
+
+/* MÃ QR */
+#homePage .qr-mini {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto 0;
+    padding: 18px;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.17);
+}
+
+#homePage .qr-mini p {
+    margin: 0 0 12px;
+    color: #8b1717;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#homePage .qr-mini img {
+    display: block;
+    width: 150px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    #homePage .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    #homePage .card-grid .card {
+        min-height: 175px;
+        padding: 20px 12px;
+    }
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 520px) {
+    #homePage {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    #homePage .welcome {
+        padding: 16px;
+    }
+
+    #homePage .card-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #homePage .card-grid .card {
+        min-height: 145px;
+    }
+
+    #homePage .welcome h2 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    #toggleRegimentBgBtn {
+        width: 100%;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #homePage::before,
+    #homePage .card-grid .card,
+    #toggleRegimentBgBtn {
+        transition: none;
+    }
+}
+
+/* FIX ẢNH NỀN BBB11 */
+#homePage {
+    background-color: #e8eef5 !important;
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+#homePage.home-bg-enabled {
+    background-image:
+        linear-gradient(
+            rgba(5, 20, 30, 0.35),
+            rgba(5, 20, 30, 0.45)
+        ),
+        url("https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/trung-doan-1.png") !important;
+}
+
+
+/* Bỏ lớp ảnh nền cũ nếu có */
+#homePage::before {
+    display: none !important;
+}
+
+/* ===== BANNER ẢNH GIỚI THIỆU BBB11 ===== */
+
+#homePage .welcome-banner {
+    position: relative;
+    width: 100%;
+    margin: 0 auto 26px;
+    overflow: hidden;
+    border: 2px solid #d8b442;
+    border-radius: 18px;
+    background: #064b2d;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    line-height: 0;
+}
+
+#homePage .banner-gioi-thieu {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Lời chào nhỏ phía dưới banner */
+#homePage .banner-user {
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #073d2b, #102f3c);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+#homePage .banner-user i {
+    margin-right: 7px;
+    color: #ffd65a;
+}
+
+#homePage .banner-user span {
+    color: #ffd65a;
+    overflow-wrap: anywhere;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    #homePage .welcome-banner {
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    #homePage .banner-gioi-thieu {
+        max-height: none;
+    }
+
+    #homePage .banner-user {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+
+
+/* SỬA BANNER GIỚI THIỆU - FULL WIDTH */
+
+#homePage .welcome-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 24px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #064b2d;
+    border: 2px solid #d8b442;
+    border-radius: 18px;
+    line-height: 0;
+}
+
+#homePage .welcome-banner img.banner-gioi-thieu {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Lời chào phía dưới ảnh */
+#homePage .welcome-banner .banner-user {
+    line-height: 1.6;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    #homePage .welcome-banner {
+        border-radius: 10px;
+    }
+}
+
+/* ẨN BANNER VÀ CÁC ỨNG DỤNG KHI TẮT CHẾ ĐỘ HIỂN THỊ */
+#homePage.home-content-hidden .welcome-banner,
+#homePage.home-content-hidden .welcome,
+#homePage.home-content-hidden .card-grid,
+#homePage.home-content-hidden .qr-mini {
+    display: none !important;
+}
+
+/* Nút bật/tắt luôn hiển thị */
+#homePage .background-control {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    position: relative;
+    z-index: 10;
+}
+
+#homePage.home-content-hidden .welcome-banner,
+#homePage.home-content-hidden .welcome,
+#homePage.home-content-hidden .card-grid,
+#homePage.home-content-hidden .qr-mini {
+    display: none !important;
+}
+
+
+
+/* KHU VỰC ẢNH TRUNG ĐOÀN KHI ẨN TRANG CHỦ */
+#homePage.home-content-hidden .background-control {
+    display: block !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* BỎ NÚT ĐỎ BÊN TRÁI KHI ĐÃ ẨN */
+#homePage.home-content-hidden #toggleRegimentBgBtn {
+    display: none !important;
+}
+
+/* ẢNH TRUNG ĐOÀN CHIẾM GẦN TOÀN BỘ CHIỀU NGANG */
+#homePage .restore-home-image {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 10px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+
+    background: #063d30;
+    border: 2px solid #ffd54a;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    color: #ffdf70;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* ẢNH LỚN, TỰ ĐỘNG THEO CHIỀU RỘNG */
+#homePage .restore-home-image img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* DÒNG CHỮ BẤM ĐỂ HIỆN LẠI */
+#homePage .restore-home-image span {
+    display: block;
+    padding: 12px 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* THU GỌN KHOẢNG CÁCH KHI ẨN CÁC ỨNG DỤNG */
+#homePage.home-content-hidden .qr-mini {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    #homePage .restore-home-image {
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    #homePage .restore-home-image span {
+        font-size: 15px;
+        padding: 10px 4px;
+    }
+}
+
+/* KHỐI GIÁ TRỊ TRUYỀN THỐNG */
+.regiment-values {
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 24px;
+    box-sizing: border-box;
+    color: #fff4c2;
+    background: linear-gradient(145deg, #064c32, #082d35);
+    border-top: 2px solid #f4c542;
+    border-radius: 0 0 18px 18px;
+    text-align: center;
+}
+
+.values-heading {
+    margin-bottom: 25px;
+}
+
+.values-star {
+    color: #ffd54a;
+    font-size: 38px;
+}
+
+.values-heading h2 {
+    margin: 8px 0;
+    color: #ffda57;
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.values-heading p {
+    color: #ffffff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.value-item {
+    padding: 22px 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 213, 74, 0.55);
+    border-radius: 14px;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.value-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 213, 74, 0.12);
+}
+
+.value-item > span {
+    color: #ffd54a;
+    font-size: 30px;
+}
+
+.value-item h3 {
+    color: #ffda57;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.value-item p {
+    color: #f5f7f3;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.values-motto {
+    margin-top: 25px;
+    padding: 20px 12px;
+    background: linear-gradient(90deg, #9b1515, #d5251d, #9b1515);
+    border: 2px solid #ffda57;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.values-motto p {
+    color: #ffed83;
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.values-footer {
+    margin-top: 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .regiment-values {
+        padding: 22px 12px;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .value-item {
+        padding: 16px 10px;
+    }
+
+    .value-item h3 {
+        font-size: 14px;
+    }
+
+    .value-item p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
