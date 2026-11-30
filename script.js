@@ -27,7 +27,7 @@ function escapeHTML(value) {
 // HỆ THỐNG QUẢN LÝ
 // ======================================
 
-console.log("BBB11: JavaScript đã tải!");
+console.log("BB11: JavaScript đã tải!");
 
 // ======================================
 // 1. HÀM LƯU VÀ ĐỌC DỮ LIỆU
@@ -134,256 +134,438 @@ if (!home || !functionPage || !content) {
 }
 
 
-/* =====================================================
+
+/* =========================================================
    BBB11 - TRANG TRUYỀN THỐNG ĐƠN VỊ
-   Không thay thế hàm showPage() hiện có.
-===================================================== */
+   Phiên bản hoàn chỉnh: giao diện + nội dung + video
+   Không thay thế showPage() và không ảnh hưởng trang khác
+========================================================= */
 
 window.traditionPage = function () {
     return `
     <style>
+    /* ===== KHUNG CHÍNH ===== */
     .tt-page {
-        --tt-gold: #ffdc70;
-        --tt-red: #b50919;
-        color: #fff6df;
-        padding: 16px;
-        border: 1px solid #cba94a;
-        border-radius: 18px;
-        background:
-            radial-gradient(ellipse at top, #17683b, transparent 55%),
-            linear-gradient(145deg, #073820, #02160c);
-        font-family: Arial, sans-serif;
+        --tt-green: #10452f;
+        --tt-deep: #06291c;
+        --tt-light: #176344;
+        --tt-gold: #ffda70;
+        --tt-gold-dark: #d6a62c;
+        --tt-white: #fff;
+        --tt-muted: #d9e9df;
+
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: clamp(10px, 2vw, 26px);
+        box-sizing: border-box;
         overflow: hidden;
+        color: #f6f8f4;
+        background:
+            radial-gradient(ellipse at 10% 0%, #1a6446 0%, transparent 35%),
+            linear-gradient(145deg, #092f21, #03180f);
+        border: 1px solid #cda83e;
+        border-radius: 22px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        line-height: 1.7;
     }
 
-    .tt-page * { box-sizing: border-box; }
+    .tt-page *,
+    .tt-page *::before,
+    .tt-page *::after {
+        box-sizing: border-box;
+    }
 
-    .tt-hero {
+    .tt-page button,
+    .tt-page input {
+        font: inherit;
+    }
+
+    .tt-page img {
+        display: block;
+        max-width: 100%;
+    }
+
+    .tt-page button:focus-visible,
+    .tt-page a:focus-visible {
+        outline: 3px solid #fff0a3;
+        outline-offset: 3px;
+    }
+
+    /* ===== BANNER ===== */
+    .tt-page .tt-hero {
         position: relative;
         isolation: isolate;
+        min-height: 290px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
         overflow: hidden;
         text-align: center;
-        padding: 35px 15px;
-        border: 1px solid var(--tt-gold);
-        border-radius: 18px;
+        border: 1px solid #f5d36c;
+        border-bottom: 5px solid #e7b83e;
+        border-radius: 20px;
         background:
-            linear-gradient(90deg, #031b10eF, #07532cce, #031b10eF),
-            url('https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-su%20doan.png')
-            center/cover;
+            linear-gradient(110deg, rgba(2, 35, 21, .94),
+                rgba(5, 61, 35, .72), rgba(2, 29, 18, .92)),
+            url("https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-banner.png")
+            center 45% / cover no-repeat;
+        box-shadow: 0 15px 36px #0004;
     }
 
-    .tt-hero:before {
+    .tt-page .tt-hero::before {
         content: "★";
         position: absolute;
         z-index: -1;
-        left: 50%;
         top: 50%;
+        left: 50%;
         transform: translate(-50%, -50%);
-        color: #ffdc701c;
-        font-size: clamp(160px, 30vw, 320px);
+        color: #ffdc7018;
+        font-size: clamp(170px, 30vw, 330px);
+        line-height: 1;
+        pointer-events: none;
     }
 
-    .tt-emblem {
+    .tt-page .tt-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 16px;
+        color: #ffdf83;
+        background: #073a27d9;
+        border: 1px solid #e9c354;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .tt-page .tt-hero h1 {
+        margin: 20px 0 12px;
+        color: #ffdf78;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(27px, 4vw, 46px);
+        font-weight: 900;
+        line-height: 1.3;
+        text-shadow: 0 3px 15px #0008;
+        overflow-wrap: anywhere;
+    }
+
+    .tt-page .tt-hero p {
+        max-width: 720px;
+        margin: 0;
+        color: #fff8e6;
+        font-size: clamp(13px, 1.5vw, 16px);
+        font-weight: 600;
+        line-height: 1.8;
+    }
+
+    .tt-page .tt-hero-line {
+        width: 90px;
+        height: 4px;
+        margin-top: 21px;
+        background: linear-gradient(90deg, transparent, #ffdc70, transparent);
+        border-radius: 5px;
+    }
+
+    /* ===== TIÊU ĐỀ CÁC KHU VỰC ===== */
+    .tt-page .tt-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 22px;
+        padding: 0 0 14px;
+        color: #ffdc70;
+        border-bottom: 1px solid #e6c65a50;
+        font-size: clamp(19px, 2vw, 25px);
+        font-weight: 850;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .tt-page .tt-heading-icon {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
         display: grid;
         place-items: center;
-        width: 68px;
-        height: 68px;
-        margin: auto auto 14px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #fff2a4, #d49a21);
-        color: #a60012;
-        border: 3px solid #fff0a0;
-        box-shadow: 0 0 25px #ffdc7066;
-        font-size: 32px;
+        color: #193b25;
+        background: linear-gradient(135deg, #fff0a5, #e5b83d);
+        border-radius: 13px;
+        font-size: 19px;
+        box-shadow: 0 5px 13px #0002;
     }
 
-    .tt-label {
-        display: inline-block;
-        padding: 8px 17px;
-        border: 1px solid var(--tt-gold);
-        border-radius: 30px;
-        background: #07512d;
-        font-size: 12px;
-        font-weight: bold;
-        letter-spacing: 1px;
-    }
-
-    .tt-hero h1 {
-        margin: 18px 0 12px;
-        color: var(--tt-gold);
-        font-size: clamp(27px, 4.5vw, 52px);
-        font-weight: 900;
-        line-height: 1.2;
-        text-shadow: 0 3px 0 #583900, 0 0 20px #ffdc7066;
-    }
-
-    .tt-ribbon {
-        display: inline-block;
-        padding: 10px 22px;
-        background: linear-gradient(90deg, #85000b, #d51424, #85000b);
-        color: #fff0a0;
-        font-weight: 900;
-    }
-
-    .tt-motto {
-        color: #fff0b5;
-        font-style: italic;
-        font-size: 17px;
-        margin-bottom: 0;
-    }
-
-    .tt-section { margin-top: 23px; }
-
-    .tt-heading {
-        color: var(--tt-gold);
-        font-size: clamp(18px, 2.5vw, 26px);
-        font-weight: 900;
-        padding-bottom: 12px;
-        margin: 0 0 15px;
-        border-bottom: 1px solid #ffdc7070;
-    }
-
-    .tt-top-grid {
+    /* ===== BỐ CỤC TRÊN ===== */
+    .tt-page .tt-top-grid {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr);
-        gap: 16px;
-        margin-top: 20px;
+        grid-template-columns: minmax(0, 2.2fr) minmax(250px, .85fr);
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 24px;
     }
 
-    .tt-panel {
+    .tt-page .tt-panel {
         min-width: 0;
-        border: 1px solid #dcb644;
-        border-radius: 17px;
-        background: linear-gradient(145deg, #0b4b2a, #032217);
-        box-shadow: 0 7px 22px #0004;
-        overflow: hidden;
+        padding: clamp(16px, 2vw, 25px);
+        background: linear-gradient(145deg, #0d4a31, #062b1e);
+        border: 1px solid #cba943;
+        border-radius: 19px;
+        box-shadow: 0 9px 26px #0002;
     }
 
-    .tt-cards {
+    /* ===== BA THẺ TRUYỀN THỐNG ===== */
+    .tt-page .tt-cards {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        gap: 15px;
+        align-items: stretch;
     }
 
-    .tt-card {
-        min-width: 0;
+    .tt-page .tt-card {
         display: flex;
         flex-direction: column;
+        min-width: 0;
         overflow: hidden;
-        border: 1px solid #dcb644;
-        border-radius: 13px;
-        background: #062819;
+        background: linear-gradient(160deg, #0c402c, #05291c);
+        border: 1px solid #b7c8ae;
+        border-radius: 17px;
+        box-shadow: 0 5px 18px #0002;
+        transition: transform .25s ease, box-shadow .25s ease,
+            border-color .25s ease;
     }
 
-    .tt-card-picture {
-        height: 125px;
+    .tt-page .tt-card:hover {
+        transform: translateY(-5px);
+        border-color: #ffdc70;
+        box-shadow: 0 15px 28px #0004;
+    }
+
+    .tt-page .tt-card-picture {
+        position: relative;
+        height: 175px;
+        overflow: hidden;
+        background: #123e2b;
+    }
+
+    .tt-page .tt-card-picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform .4s ease;
+    }
+
+    .tt-page .tt-card:hover .tt-card-picture img {
+        transform: scale(1.045);
+    }
+
+    .tt-page .tt-card-number {
+        position: absolute;
+        top: 10px;
+        left: 10px;
         display: grid;
         place-items: center;
-        color: #ffdf76;
-        font-size: 42px;
-        background:
-            radial-gradient(circle at center, #267a45, transparent 65%),
-            linear-gradient(135deg, #12472c, #03180e);
-        border-bottom: 1px solid #dcb64455;
+        width: 34px;
+        height: 34px;
+        color: #143421;
+        background: linear-gradient(135deg, #fff0a3, #e6b43b);
+        border: 2px solid #fff2bd;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: 900;
     }
 
-    .tt-card-body {
+    .tt-page .tt-card-body {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
         flex: 1;
-        padding: 13px;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        padding: 17px;
     }
 
-    .tt-card h3 {
-        color: var(--tt-gold);
-        font-size: 16px;
-        line-height: 1.4;
-        margin: 0 0 8px;
+    .tt-page .tt-card h3 {
+        margin: 0 0 10px;
+        color: #ffda70;
+        font-size: 17px;
+        font-weight: 850;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 
-    .tt-card p {
-        color: #f4eedc;
-        font-size: 13px;
-        line-height: 1.6;
-        margin: 0 0 14px;
+    .tt-page .tt-card p {
+        flex: 1;
+        margin: 0 0 17px;
+        color: #f0f6f0;
+        font-size: 14px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
     }
 
-    .tt-btn {
+    .tt-page .tt-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-start;
+        gap: 9px;
+        max-width: 100%;
         margin-top: auto;
-        padding: 10px 14px;
-        border: 0;
-        border-radius: 25px;
-        background: linear-gradient(135deg, #fff1a4, #dfa21e);
-        color: #392600;
-        font-weight: bold;
+        padding: 10px 16px;
+        color: #263619;
+        background: linear-gradient(135deg, #ffe99b, #eab32f);
+        border: 1px solid #fff0a5;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 850;
         cursor: pointer;
-        transition: .2s;
+        transition: transform .2s ease, filter .2s ease;
     }
 
-    .tt-btn:hover {
+    .tt-page .tt-btn:hover {
         transform: translateY(-2px);
         filter: brightness(1.08);
     }
 
-    .tt-detail {
-        margin-top: 15px;
-        padding: 17px;
-        border: 1px solid var(--tt-gold);
-        border-radius: 12px;
-        background: #03190f;
-        line-height: 1.8;
+    /* ===== CHI TIẾT TRUYỀN THỐNG ===== */
+    .tt-page .tt-detail {
+        margin-top: 20px;
+        padding: 22px;
+        color: #f4f7f1;
+        background: linear-gradient(135deg, #031d13, #0a3925);
+        border: 1px solid #d9b64b;
+        border-radius: 16px;
+        line-height: 1.85;
+        overflow-wrap: anywhere;
     }
 
-    .tt-detail h3 { color: var(--tt-gold); }
+    .tt-page .tt-detail[hidden] {
+        display: none !important;
+    }
 
-    .tt-quote {
+    .tt-page .tt-detail h3 {
+        margin: 0 0 13px;
+        color: #ffdc70;
+        font-size: 21px;
+        line-height: 1.5;
+    }
+
+    .tt-page .tt-detail p {
+        margin: 0 0 12px;
+        color: #f2f5ed;
+        font-size: 15px;
+        line-height: 1.9;
+        white-space: normal;
+        word-spacing: normal;
+        letter-spacing: normal;
+        text-align: left;
+    }
+
+    .tt-page .tt-detail .tt-detail-note {
+        margin-top: 15px;
+        padding: 12px 15px;
+        color: #ffebaf;
+        background: #ffdc7010;
+        border-left: 4px solid #e7bd4f;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+
+    /* ===== KHUNG ẢNH BÁC HỒ VÀ TRÍCH DẪN ===== */
+    .tt-page .tt-quote {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        padding: 24px;
-        min-height: 250px;
+        align-items: stretch;
+        min-width: 0;
+        padding: 20px;
         background:
-            linear-gradient(145deg, #064021ed, #02170eeb),
-            url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80')
-            center/cover;
+            radial-gradient(ellipse at 50% 35%, #17573a, transparent 70%),
+            linear-gradient(145deg, #0b422c, #031c12);
     }
 
-    .tt-quote-mark {
-        color: var(--tt-gold);
-        font-family: Georgia, serif;
-        font-size: 60px;
+    .tt-page .tt-bac-frame {
+        width: 100%;
+        height: 265px;
+        overflow: hidden;
+        background: #16452c;
+        border: 2px solid #e6c45d;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px #0003;
     }
 
-    .tt-quote blockquote {
-        margin: 8px 0 18px;
-        color: #fff0be;
+    .tt-page .tt-bac-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .tt-page .tt-quote-mark {
+        margin-top: 16px;
+        color: #ffdc70;
         font-family: Georgia, serif;
-        font-size: 19px;
-        font-weight: bold;
+        font-size: 65px;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .tt-page .tt-quote blockquote {
+        margin: 0 0 18px;
+        padding: 0;
+        color: #fff2c6;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        font-weight: 700;
         font-style: italic;
-        line-height: 1.7;
+        line-height: 1.85;
+        text-align: left;
+        text-align-last: left;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+        word-spacing: normal;
+        letter-spacing: normal;
     }
 
-    .tt-video-grid {
+    .tt-page .tt-quote-caption {
+        margin: auto 0 0;
+        padding-top: 15px;
+        color: #ffdc70;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 850;
+        letter-spacing: 1px;
+    }
+
+    /* ===== KHU VỰC VIDEO ===== */
+    .tt-page .tt-video-section {
+        margin-top: 24px;
+    }
+
+    .tt-page .tt-video-grid {
         display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
-        gap: 16px;
+        grid-template-columns: minmax(0, 1.7fr) minmax(270px, .9fr);
+        gap: 18px;
+        align-items: start;
     }
 
-    .tt-video-main { padding: 17px; }
+    .tt-page .tt-video-main {
+        min-width: 0;
+    }
 
-    .tt-player {
+    .tt-page .tt-player {
         position: relative;
         width: 100%;
-        aspect-ratio: 16/9;
-        background: #000;
-        border: 1px solid var(--tt-gold);
-        border-radius: 12px;
+        aspect-ratio: 16 / 9;
         overflow: hidden;
+        background: #020906;
+        border: 1px solid #d8b64a;
+        border-radius: 15px;
     }
 
-    .tt-player iframe {
+    .tt-page .tt-player iframe {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -391,7 +573,7 @@ window.traditionPage = function () {
         border: 0;
     }
 
-    .tt-placeholder {
+    .tt-page .tt-placeholder {
         position: absolute;
         inset: 0;
         display: flex;
@@ -399,575 +581,788 @@ window.traditionPage = function () {
         align-items: center;
         justify-content: center;
         gap: 12px;
-        padding: 15px;
+        padding: 20px;
+        color: #ffdf80;
+        background:
+            radial-gradient(circle at center, #145b39, #02140b);
         text-align: center;
-        color: #fff0a8;
-        background: radial-gradient(circle, #145d35, #020d08);
     }
 
-    .tt-placeholder i { font-size: 48px; }
-
-    .tt-video-info h3 {
-        color: var(--tt-gold);
-        line-height: 1.4;
+    .tt-page .tt-placeholder i {
+        font-size: 54px;
     }
 
-    .tt-video-info p { line-height: 1.7; }
-
-    .tt-playlist-title {
-        padding: 16px;
-        background: linear-gradient(135deg, #fff0a0, #e6ae31);
-        color: #17391d;
-        font-weight: 900;
+    .tt-page .tt-placeholder p {
+        margin: 0;
+        color: #fff2cb;
+        line-height: 1.8;
     }
 
-    .tt-playlist {
-        display: grid;
-        gap: 9px;
-        padding: 11px;
+    .tt-page .tt-video-info {
+        padding-top: 14px;
     }
 
-    .tt-video-item {
-        display: grid;
-        grid-template-columns: 75px minmax(0, 1fr);
-        gap: 10px;
-        align-items: center;
-        width: 100%;
-        padding: 9px;
-        text-align: left;
-        border: 1px solid #d5ad3c66;
-        border-radius: 10px;
-        background: #ffffff08;
-        color: #fff4d5;
-        cursor: pointer;
-    }
-
-    .tt-video-item.active,
-    .tt-video-item:hover {
-        border-color: var(--tt-gold);
-        background: #ffdc7018;
-    }
-
-    .tt-video-icon {
-        display: grid;
-        place-items: center;
-        height: 55px;
-        border-radius: 7px;
-        background: #124b2b;
-        color: #ffdf76;
-        font-size: 23px;
-    }
-
-    .tt-video-item strong {
-        display: block;
-        font-size: 13px;
+    .tt-page .tt-video-info h3 {
+        margin: 0 0 8px;
+        color: #ffdc70;
+        font-size: 19px;
         line-height: 1.5;
     }
 
-    .tt-video-item small {
+    .tt-page .tt-video-info p {
+        margin: 0;
+        color: #e8f0e8;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .tt-page .tt-playlist-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        color: #27391c;
+        background: linear-gradient(135deg, #fff0a0, #e3ad30);
+        border-radius: 13px 13px 0 0;
+        font-size: 15px;
+        font-weight: 900;
+    }
+
+    .tt-page .tt-playlist {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .tt-page .tt-video-item {
+        display: grid;
+        grid-template-columns: 57px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+        color: #f8f4e7;
+        background: #ffffff08;
+        border: 1px solid #dfbd564b;
+        border-radius: 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: background .2s ease, border-color .2s ease;
+    }
+
+    .tt-page .tt-video-item:hover,
+    .tt-page .tt-video-item.active {
+        background: #ffdc7015;
+        border-color: #ffdc70;
+    }
+
+    .tt-page .tt-video-icon {
+        display: grid;
+        place-items: center;
+        width: 57px;
+        height: 57px;
+        color: #ffdc70;
+        background: #145238;
+        border-radius: 9px;
+        font-size: 22px;
+    }
+
+    .tt-page .tt-video-item strong {
+        display: block;
+        color: #fff0b7;
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .tt-page .tt-video-item small {
         display: block;
         margin-top: 4px;
-        color: #e8dfc5;
+        color: #dce8dc;
         font-size: 11px;
+        line-height: 1.5;
     }
 
-    .tt-footer {
-        margin-top: 22px;
-        padding: 17px;
+    /* ===== CHÂN TRANG ===== */
+    .tt-page .tt-footer {
+        margin-top: 24px;
+        padding: 21px 16px;
+        color: #4c3510;
+        background: linear-gradient(100deg, #d5a431, #fff0a0, #d5a431);
+        border: 1px solid #fff0a0;
+        border-radius: 14px;
         text-align: center;
-        color: #a10013;
-        background: linear-gradient(90deg, #d99b25, #fff0a0, #d99b25);
-        border: 2px solid #fff0a0;
+        font-size: clamp(13px, 1.5vw, 16px);
         font-weight: 900;
-        line-height: 1.7;
+        line-height: 1.9;
+        letter-spacing: .3px;
     }
 
-    @media(max-width: 850px) {
-        .tt-top-grid,
-        .tt-video-grid { grid-template-columns: 1fr; }
-        .tt-quote { min-height: 200px; }
+    /* ===== TABLET ===== */
+    @media (max-width: 1000px) {
+        .tt-page .tt-top-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tt-page .tt-quote {
+            display: grid;
+            grid-template-columns: minmax(180px, .8fr) minmax(0, 1.2fr);
+            gap: 16px;
+            align-items: center;
+        }
+
+        .tt-page .tt-bac-frame {
+            grid-row: span 3;
+            height: 270px;
+        }
+
+        .tt-page .tt-quote-mark {
+            margin-top: 0;
+        }
+
+        .tt-page .tt-quote-caption {
+            margin-top: 0;
+        }
+
+        .tt-page .tt-video-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 
-    @media(max-width: 600px) {
-        .tt-page { padding: 9px; border-radius: 12px; }
-        .tt-hero { padding: 28px 12px; }
-        .tt-cards { grid-template-columns: 1fr; }
-        .tt-card { display: grid; grid-template-columns: 95px minmax(0, 1fr); }
-        .tt-card-picture { height: 100%; min-height: 160px; font-size: 30px; }
-        .tt-card-body { padding: 11px; }
-        .tt-card h3 { font-size: 15px; }
-        .tt-heading { font-size: 18px; }
-        .tt-video-main { padding: 11px; }
-        .tt-video-item { grid-template-columns: 65px minmax(0, 1fr); }
-        .tt-quote { padding: 18px; }
-        .tt-quote blockquote { font-size: 17px; }
-        .tt-footer { padding: 13px 9px; font-size: 13px; }
+    @media (max-width: 700px) {
+        .tt-page {
+            padding: 10px;
+            border-radius: 14px;
+        }
+
+        .tt-page .tt-hero {
+            min-height: 230px;
+            padding: 25px 14px;
+            border-radius: 15px;
+        }
+
+        .tt-page .tt-hero h1 {
+            font-size: 27px;
+        }
+
+        .tt-page .tt-hero-badge {
+            font-size: 10px;
+            letter-spacing: .8px;
+        }
+
+        .tt-page .tt-panel {
+            padding: 14px;
+            border-radius: 15px;
+        }
+
+        .tt-page .tt-cards {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 13px;
+        }
+
+        .tt-page .tt-card {
+            display: grid;
+            grid-template-columns: minmax(105px, .75fr) minmax(0, 1.25fr);
+        }
+
+        .tt-page .tt-card-picture {
+            height: 100%;
+            min-height: 170px;
+        }
+
+        .tt-page .tt-card-body {
+            padding: 13px;
+        }
+
+        .tt-page .tt-card h3 {
+            font-size: 16px;
+        }
+
+        .tt-page .tt-card p {
+            font-size: 13px;
+        }
+
+        .tt-page .tt-btn {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .tt-page .tt-quote {
+            display: flex;
+        }
+
+        .tt-page .tt-bac-frame {
+            height: 300px;
+        }
+
+        .tt-page .tt-quote-mark {
+            margin-top: 12px;
+        }
+
+        .tt-page .tt-quote blockquote {
+            font-size: 17px;
+        }
+
+        .tt-page .tt-heading {
+            font-size: 18px;
+        }
+
+        .tt-page .tt-heading-icon {
+            flex-basis: 36px;
+            width: 36px;
+            height: 36px;
+        }
+
+        .tt-page .tt-detail {
+            padding: 16px;
+        }
     }
 
-    @media(prefers-reduced-motion: reduce) {
-        .tt-page * { scroll-behavior: auto !important; transition: none !important; }
+    @media (max-width: 390px) {
+        .tt-page .tt-card {
+            grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
+        }
+
+        .tt-page .tt-card-picture {
+            min-height: 185px;
+        }
+
+        .tt-page .tt-card-body {
+            padding: 10px;
+        }
+
+        .tt-page .tt-card h3 {
+            font-size: 14px;
+        }
+
+        .tt-page .tt-card p {
+            font-size: 12px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tt-page *,
+        .tt-page *::before,
+        .tt-page *::after {
+            transition: none !important;
+            animation: none !important;
+        }
     }
     </style>
 
     <div class="tt-page">
-      
-<header class="hero hero-image tradition-banner-fix">
-    <img
-        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-banner.png"
-        alt="Truyền thống đơn vị - Giáo dục chính trị"
-    >
-</header>
 
+        <!-- BANNER CHÍNH -->
+        <header class="tt-hero">
+            <div class="tt-hero-badge">
+                <i class="fa-solid fa-star"></i>
+                <span>GIÁO DỤC TRUYỀN THỐNG</span>
+            </div>
 
-       
-<div class="tt-top-grid">
+            <h1>TRUYỀN THỐNG SƯ ĐOÀN</h1>
 
-    <section class="tt-panel" style="padding:16px">
+            <p>
+                GIỮ VỮNG TRUYỀN THỐNG · PHÁT HUY PHẨM CHẤT BỘ ĐỘI
+            </p>
 
-        <h2 class="tt-heading">
-            <i class="fa-solid fa-book-open"></i>
-            TÌM HIỂU TRUYỀN THỐNG
-        </h2>
+            <div class="tt-hero-line"></div>
+        </header>
 
-        <div class="tt-cards">
+        <!-- GIỚI THIỆU BA CẤP ĐƠN VỊ -->
+        <div class="tt-top-grid">
 
-            <!-- THẺ 1: SƯ ĐOÀN -->
-            <article class="tt-card">
-                <div class="tt-card-picture">
+            <section class="tt-panel">
+
+                <h2 class="tt-heading">
+                    <span class="tt-heading-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <span>TÌM HIỂU TRUYỀN THỐNG</span>
+                </h2>
+
+                <div class="tt-cards">
+
+                    <!-- SƯ ĐOÀN -->
+                    <article class="tt-card">
+                        <div class="tt-card-picture">
+                            <img
+                                src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-su%20doan.png"
+                                alt="Truyền thống Sư đoàn"
+                                loading="lazy"
+                            >
+                            <span class="tt-card-number">01</span>
+                        </div>
+
+                        <div class="tt-card-body">
+                            <h3>Truyền thống Sư đoàn</h3>
+                            <p>
+                                Tìm hiểu lịch sử hình thành, những dấu mốc
+                                và thành tích của Sư đoàn.
+                            </p>
+
+                            <button type="button" class="tt-btn"
+                                onclick="window.bbb11ShowTraditionDetail('division')">
+                                Tìm hiểu
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- TRUNG ĐOÀN -->
+                    <article class="tt-card">
+                        <div class="tt-card-picture">
+                            <img
+                                src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/bac-ho%205.png"
+                                alt="Hình ảnh truyền thống Trung đoàn"
+                                loading="lazy"
+                            >
+                            <span class="tt-card-number">02</span>
+                        </div>
+
+                        <div class="tt-card-body">
+                            <h3>Truyền thống Trung đoàn</h3>
+                            <p>
+                                Tìm hiểu quá trình xây dựng, trưởng thành
+                                và hoạt động của Trung đoàn.
+                            </p>
+
+                            <button type="button" class="tt-btn"
+                                onclick="window.bbb11ShowTraditionDetail('regiment')">
+                                Tìm hiểu
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- ĐẠI ĐỘI 11 -->
+                    <article class="tt-card">
+                        <div class="tt-card-picture">
+                            <img
+                                src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-dai-%20doi.png"
+                                alt="Truyền thống Đại đội 11"
+                                loading="lazy"
+                            >
+                            <span class="tt-card-number">03</span>
+                        </div>
+
+                        <div class="tt-card-body">
+                            <h3>Truyền thống Đại đội 11</h3>
+                            <p>
+                                Phát huy tinh thần đoàn kết, kỷ luật,
+                                trách nhiệm và hoàn thành nhiệm vụ.
+                            </p>
+
+                            <button type="button" class="tt-btn"
+                                onclick="window.bbb11ShowTraditionDetail('company')">
+                                Tìm hiểu
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- NỘI DUNG CHI TIẾT -->
+                <div id="bbb11TraditionDetail"
+                     class="tt-detail"
+                     hidden
+                     aria-live="polite">
+                </div>
+
+            </section>
+
+            <!-- ẢNH BÁC HỒ VÀ LỜI NHẮN -->
+            <aside class="tt-panel tt-quote">
+
+                <div class="tt-bac-frame">
                     <img
-                        id="ttImage1"
-                        class="tt-upload-image"
-                        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-su%20doan.png"
-                        alt="Ảnh truyền thống Sư đoàn"
-                        style="display:block;width:100%;height:100%;object-fit:cover;"
-                    >
-         
-                </div>
-
-                <div class="tt-card-body">
-                    <h3>Truyền thống Sư đoàn</h3>
-                    <p>Hình ảnh truyền thống và thành tích của Sư đoàn.</p>
-              
-                    <button class="tt-btn"
-            onclick="bbb11ShowTraditionDetail('company')">
-        Tìm hiểu <i class="fa-solid fa-arrow-right"></i>
-    </button>
-            </article>
-
-            <!-- THẺ 2: TRUNG ĐOÀN -->
-            <article class="tt-card">
-                <div class="tt-card-picture">
-                    <img
-                        id="ttImage2"
-                        class="tt-upload-image"
-                        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-trung%20doan.png"
-                        alt="Ảnh truyền thống Trung đoàn"
-                        style="display:block;width:100%;height:100%;object-fit:cover;"
+                        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/bac-ho%205.png"
+                        alt="Hình ảnh Chủ tịch Hồ Chí Minh"
+                        class="tt-bac-img"
+                        loading="lazy"
                     >
                 </div>
 
-                <div class="tt-card-body">
-                    <h3>Truyền thống Trung đoàn</h3>
-                    <p>Hình ảnh truyền thống, hoạt động và thành tích của Trung đoàn.</p>
-                 <div class="tt-card-body">
-              
-                    <button class="tt-btn"
-            onclick="bbb11ShowTraditionDetail('company')">
-        Tìm hiểu <i class="fa-solid fa-arrow-right"></i>
-    </button>
-            </article>
+                <div class="tt-quote-mark">“</div>
 
-    </article>
+                <blockquote>
+                    Phát huy truyền thống, đoàn kết, kỷ luật,
+                    ra sức học tập, rèn luyện và hoàn thành tốt
+                    mọi nhiệm vụ.
+                </blockquote>
 
-            <!-- THẺ 3: ĐẠI ĐỘI 11 -->
-            <article class="tt-card">
-                <div class="tt-card-picture">
-                    <img
-                        id="ttImage3"
-                        class="tt-upload-image"
-                        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-dai-%20doi.png"
-                        alt="Ảnh truyền thống Đại đội 11"
-                        style="display:block;width:100%;height:100%;object-fit:cover;"
-                    >
+                <div class="tt-quote-caption">
+                    ★ ĐOÀN KẾT · KỶ LUẬT · QUYẾT TÂM ★
                 </div>
 
-                <div class="tt-card-body">
-                    <h3>Truyền thống Đại đội 11</h3>
-                    <p>Cán bộ, chiến sĩ là anh em, Đại đội là ngôi nhà đoàn kết.</p>
-
-                    <button class="tt-btn"
-                            onclick="bbb11ShowTraditionDetail('company')">
-                        Tìm hiểu
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </article>
+            </aside>
 
         </div>
 
-<div id="bbb11TraditionDetail" class="tt-detail"></div>
+        <!-- THƯ VIỆN VIDEO -->
+        <section class="tt-panel tt-video-section">
 
-</section>
-
-<aside class="tt-panel tt-quote">
-
-    <!-- KHUNG HÌNH BÁC HỒ -->
-    <div class="tt-bac-frame">
-        <img src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/bac-ho%205.png"
-             alt="Chủ tịch Hồ Chí Minh"
-             class="tt-bac-img">
-    </div>
-
-    <!-- DẤU NGOẶC KÉP -->
-    <div class="tt-quote-mark">“</div>
-
-    <!-- NỘI DUNG TRÍCH DẪN -->
-    <blockquote>
-        Phát huy truyền thống, đoàn kết, kỷ luật,
-        ra sức học tập, rèn luyện và hoàn thành tốt
-        mọi nhiệm vụ.
-    </blockquote>
-
-    <!-- HỌA TIẾT TRANG TRÍ -->
-    <div class="tt-quote-star">
-        ❧ ★ ❧
-    </div>
-
-</aside>
-
-</div>
-
-
-        <section class="tt-section tt-video-grid">
-            <div class="tt-panel tt-video-main">
-                <h2 class="tt-heading">
+            <h2 class="tt-heading">
+                <span class="tt-heading-icon">
                     <i class="fa-solid fa-circle-play"></i>
-                    GÓC VIDEO CÁCH MẠNG
-                </h2>
+                </span>
+                <span>GÓC VIDEO LỊCH SỬ VÀ TRUYỀN THỐNG</span>
+            </h2>
 
-                <div class="tt-player">
-                    <iframe id="bbb11TraditionPlayer"
-                        src="about:blank"
-                        title="Video truyền thống đơn vị"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
+            <div class="tt-video-grid">
 
-                    <div id="bbb11TraditionPlaceholder" class="tt-placeholder">
-                        <i class="fa-solid fa-circle-play"></i>
-                        <p>Chọn video trong danh sách để xem tại đây.</p>
+                <div class="tt-video-main">
+
+                    <div class="tt-player">
+
+                        <div id="bbb11TraditionPlaceholder"
+                             class="tt-placeholder">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <p>Chọn một chủ đề bên phải để xem video tại đây.</p>
+                        </div>
+
+                        <iframe
+                            id="bbb11TraditionPlayer"
+                            src="about:blank"
+                            title="Video lịch sử và truyền thống"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                            style="display:none">
+                        </iframe>
+
                     </div>
+
+                    <div class="tt-video-info">
+                        <h3 id="bbb11TraditionVideoTitle">
+                            CHỌN VIDEO ĐỂ BẮT ĐẦU
+                        </h3>
+
+                        <p id="bbb11TraditionVideoDescription">
+                            Các video giúp tìm hiểu lịch sử và truyền thống.
+                        </p>
+                    </div>
+
                 </div>
 
-                <div class="tt-video-info">
-                    <h3 id="bbb11TraditionVideoTitle">Góc video truyền thống</h3>
-                    <p id="bbb11TraditionVideoDescription">
-                        Chọn một video trong danh sách bên cạnh.
-                    </p>
-                </div>
+                <aside class="tt-panel" style="padding:0;">
+
+                    <div class="tt-playlist-title">
+                        <i class="fa-solid fa-list"></i>
+                        DANH SÁCH VIDEO
+                    </div>
+
+                    <div class="tt-playlist">
+
+                        <button type="button" class="tt-video-item"
+                            onclick="window.bbb11PlayTraditionVideo('history',this)">
+                            <span class="tt-video-icon">
+                                <i class="fa-solid fa-flag"></i>
+                            </span>
+                            <span>
+                                <strong>Lịch sử cách mạng Việt Nam</strong>
+                                <small>Các dấu mốc lịch sử</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="tt-video-item"
+                            onclick="window.bbb11PlayTraditionVideo('hochiminh',this)">
+                            <span class="tt-video-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <span>
+                                <strong>Chủ tịch Hồ Chí Minh</strong>
+                                <small>Cuộc đời và sự nghiệp</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="tt-video-item"
+                            onclick="window.bbb11PlayTraditionVideo('dienbien',this)">
+                            <span class="tt-video-icon">
+                                <i class="fa-solid fa-medal"></i>
+                            </span>
+                            <span>
+                                <strong>Chiến thắng Điện Biên Phủ</strong>
+                                <small>Bản hùng ca lịch sử</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="tt-video-item"
+                            onclick="window.bbb11PlayTraditionVideo('army',this)">
+                            <span class="tt-video-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
+                            <span>
+                                <strong>Quân đội nhân dân Việt Nam</strong>
+                                <small>Xây dựng và trưởng thành</small>
+                            </span>
+                        </button>
+
+                    </div>
+                </aside>
+
             </div>
-
-            <aside class="tt-panel">
-                <div class="tt-playlist-title">
-                    <i class="fa-solid fa-list"></i> DANH SÁCH VIDEO
-                </div>
-
-                <div class="tt-playlist">
-                    <button class="tt-video-item"
-                        onclick="bbb11PlayTraditionVideo('history',this)">
-                        <span class="tt-video-icon"><i class="fa-solid fa-flag"></i></span>
-                        <span>
-                            <strong>Lịch sử cách mạng Việt Nam</strong>
-                            <small>Các dấu mốc lịch sử</small>
-                        </span>
-                    </button>
-
-                    <button class="tt-video-item"
-                        onclick="bbb11PlayTraditionVideo('hochiminh',this)">
-                        <span class="tt-video-icon"><i class="fa-solid fa-user"></i></span>
-                        <span>
-                            <strong>Chủ tịch Hồ Chí Minh</strong>
-                            <small>Cuộc đời và sự nghiệp</small>
-                        </span>
-                    </button>
-
-                    <button class="tt-video-item"
-                        onclick="bbb11PlayTraditionVideo('dienbien',this)">
-                        <span class="tt-video-icon"><i class="fa-solid fa-medal"></i></span>
-                        <span>
-                            <strong>Chiến thắng Điện Biên Phủ</strong>
-                            <small>Bản hùng ca lịch sử</small>
-                        </span>
-                    </button>
-
-                    <button class="tt-video-item"
-                        onclick="bbb11PlayTraditionVideo('army',this)">
-                        <span class="tt-video-icon"><i class="fa-solid fa-shield-halved"></i></span>
-                        <span>
-                            <strong>Quân đội nhân dân Việt Nam</strong>
-                            <small>Xây dựng và trưởng thành</small>
-                        </span>
-                    </button>
-                </div>
-            </aside>
         </section>
 
+        <!-- CHÂN TRANG -->
         <footer class="tt-footer">
             ★ PHÁT HUY TRUYỀN THỐNG ★<br>
             RÈN LUYỆN BẢN LĨNH – XÂY DỰNG ĐƠN VỊ VỮNG MẠNH
         </footer>
+
     </div>
     `;
 };
 
 
-/* NỘI DUNG TÌM HIỂU
-   Hãy bổ sung dữ kiện lịch sử chính thức của đơn vị. */
+/* =========================================================
+   NỘI DUNG CHI TIẾT TRUYỀN THỐNG
+   Bổ sung dữ kiện lịch sử đã được đơn vị xác nhận khi có.
+========================================================= */
 
+
+/* =====================================================
+   BBB11 - HIỂN THỊ TRUYỀN THỐNG TRỰC TIẾP TRÊN TRANG
+   Không thay thế showPage()
+===================================================== */
 
 window.bbb11ShowTraditionDetail = function(type) {
-    const contents = {
-        division: {
-            title: "TRUYỀN THỐNG SƯ ĐOÀN",
-            text: "Bổ sung lịch sử hình thành, ngày truyền thống, các mốc thời gian, chiến công và thành tích chính thức của Sư đoàn."
-        },
-        regiment: {
-            title: "TRUYỀN THỐNG TRUNG ĐOÀN",
-            text: "Bổ sung ngày thành lập, quá trình xây dựng, chiến đấu, trưởng thành và thành tích chính thức của Trung đoàn."
-        },
-        company: {
-            title: "TÌM HIỂU TRUYỀN THỐNG CÁCH MẠNG",
-            text: "Bổ sung lịch sử Đại đội 11, các hoạt động tiêu biểu, hình ảnh tư liệu và thành tích thi đua của đơn vị."
-        }
-    };
-const box = document.getElementById("bbb11TraditionDetail");
-const item = contents[type];
+    const box = document.getElementById("bbb11TraditionDetail");
 
-if (!box || !item) {
-    alert("Không tìm thấy khu vực hiển thị nội dung!");
-    return;
-}
-
-box.hidden = false;
-box.style.display = "block";
-box.replaceChildren();
-
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = item.text;
-
-    box.append(title, paragraph);
-
- 
-if (type === "company") {
-    // KHUNG XEM WEBSITE / TRANG FACEBOOK
-    const viewer = document.createElement("div");
-    viewer.className = "tt-web-viewer";
-
-    const webTitle = document.createElement("h4");
-    webTitle.textContent = "TRANG FACEBOOK TRUNG ĐOÀN BỘ BINH 1";
-    viewer.appendChild(webTitle);
-
- 
-    // NÚT MỞ TRANG FACEBOOK
-    const fbLink = document.createElement("a");
-
-    fbLink.href = "https://www.facebook.com/trungdoanbobinh1";
-    fbLink.target = "_blank";
-    fbLink.rel = "noopener noreferrer";
-    fbLink.textContent = "MỞ TRANG FACEBOOK TRUNG ĐOÀN";
-
-    fbLink.style.cssText = `
-        display: inline-block;
-        padding: 12px 18px;
-        margin: 8px 0 20px;
-        background: #1877f2;
-        color: white;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-    `;
-
-    viewer.appendChild(fbLink);
-
-    // KHUNG XEM TRỰC TIẾP TRANG FACEBOOK
-    const fbViewer = document.createElement("div");
-    fbViewer.className = "tt-facebook-viewer";
-
-    fbViewer.style.cssText = `
-        width: 100%;
-        margin: 0 0 24px;
-        padding: 12px;
-        box-sizing: border-box;
-        background: #fff;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    `;
-
-    const fbTitle = document.createElement("h4");
-    fbTitle.textContent = "THEO DÕI TIN TỨC TRUNG ĐOÀN";
-    fbTitle.style.cssText = `
-        margin: 4px 0 14px;
-        color: #8b1e1e;
-        font-size: 19px;
-    `;
-
-    const fbFrame = document.createElement("iframe");
-
-    fbFrame.src =
-        "https://www.facebook.com/plugins/page.php?href=" +
-        encodeURIComponent(
-            "https://www.facebook.com/trungdoanbobinh1"
-        ) +
-        "&tabs=timeline&width=500&height=650" +
-        "&small_header=false&adapt_container_width=true" +
-        "&hide_cover=false&show_facepile=true";
-
-    fbFrame.title = "Trang Facebook Trung đoàn Bộ binh 1";
-    fbFrame.style.cssText = `
-        display: block;
-        width: 100%;
-        height: 650px;
-        border: none;
-        overflow: hidden;
-    `;
-
-    fbFrame.setAttribute("scrolling", "no");
-    fbFrame.setAttribute("frameborder", "0");
-    fbFrame.setAttribute("allowfullscreen", "true");
-    fbFrame.setAttribute("loading", "lazy");
-    fbFrame.setAttribute(
-        "allow",
-        "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-    );
-
-    fbViewer.appendChild(fbTitle);
-    fbViewer.appendChild(fbFrame);
-    viewer.appendChild(fbViewer);
-
-    box.appendChild(viewer);
-
-
-    // Ô XEM VIDEO FACEBOOK
-    const videoBox = document.createElement("div");
-    videoBox.className = "tt-video-viewer";
-    videoBox.style.cssText = `
-        margin-top: 24px;
-        padding: 18px;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    `;
-
-    const videoTitle = document.createElement("h4");
-    videoTitle.textContent = "VIDEO TRUYỀN THỐNG ĐƠN VỊ";
-    videoTitle.style.cssText = `
-        margin: 0 0 14px;
-        color: #8b1e1e;
-        font-size: 19px;
-    `;
-    videoBox.appendChild(videoTitle);
-
-    // DÁN LINK VIDEO FACEBOOK THẬT VÀO ĐÂY
-    const facebookVideoUrl = "https://www.facebook.com/reel/1829016894945257";
-
-    if (facebookVideoUrl !== "DAN_LINK_VIDEO_FACEBOOK_VAO_DAY") {
-        const videoFrame = document.createElement("iframe");
-
-        videoFrame.src =
-            "https://www.facebook.com/plugins/video.php?href=" +
-            encodeURIComponent(facebookVideoUrl) +
-            "&show_text=false";
-
-        videoFrame.title = "Video truyền thống đơn vị";
-        videoFrame.style.cssText = `
-            display: block;
-            width: 100%;
-            height: 400px;
-            border: 0;
-            border-radius: 10px;
-        `;
-
-        videoFrame.setAttribute("allowfullscreen", "true");
-        videoFrame.setAttribute("loading", "lazy");
-
-        videoBox.appendChild(videoFrame);
-    } else {
-        const note = document.createElement("p");
-        note.textContent =
-            "Vui lòng thêm link một video Facebook công khai để xem trực tiếp tại đây.";
-        videoBox.appendChild(note);
+    if (!box) {
+        alert("Không tìm thấy khu vực hiển thị nội dung!");
+        return;
     }
 
-    box.appendChild(videoBox);
-}
+    const videos = {
+        division: {
+            title: "TRUYỀN THỐNG SƯ ĐOÀN",
+            description: "Tìm hiểu lịch sử hình thành, các dấu mốc và thành tích của Sư đoàn.",
+            video: "fbDkO4WYn8A",
+            videoTitle: "Lịch sử cách mạng Việt Nam"
+        },
+       regiment: {
+            title: "TRUYỀN THỐNG TRUNG ĐOÀN",
+            description: "Tìm hiểu quá trình xây dựng, trưởng thành và hoạt động của Trung đoàn.",
+            video: "3JLDsWAme2E",
+            videoTitle: "Chủ tịch Hồ Chí Minh"
+        },
+        company: {
+            title: "TRUYỀN THỐNG ĐẠI ĐỘI 11",
+            description: "Phát huy tinh thần đoàn kết, kỷ luật, trách nhiệm và hoàn thành nhiệm vụ.",
+            video: "WOtMPBy6Gb0",
+            videoTitle: "Quân đội nhân dân Việt Nam"
+        }
+
+
+    
+
+    };
+
+
+   
+
+    const item = videos[type];
+
+    if (!item) {
+        alert("Không tìm thấy nội dung truyền thống!");
+        return;
+    }
+
+    const pdfUrl = "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/bai-thi-60-nam-truyen-thong-su-doan.pdf%20(1).pdf";
+
+    const fbUrl = "https://www.facebook.com/trungdoanbobinh1";
+    const fbVideoUrl = "https://www.facebook.com/reel/1829016894945257";
+
+    box.hidden = false;
+    box.style.display = "block";
+
+    box.innerHTML = `
+        <div class="tt-detail-live">
+            <div class="tt-live-heading">
+                <span class="tt-live-icon">★</span>
+                <div>
+                    <h2>${item.title}</h2>
+                    <p>${item.description}</p>
+                </div>
+            </div>
+
+            <div class="tt-live-actions">
+                <button type="button" class="tt-live-btn"
+                    onclick="document.getElementById('ttLivePdf').scrollIntoView({behavior:'smooth',block:'start'})">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Xem tài liệu PDF
+                </button>
+
+                <button type="button" class="tt-live-btn tt-live-btn-red"
+                    onclick="document.getElementById('ttLiveVideo').scrollIntoView({behavior:'smooth',block:'start'})">
+                    <i class="fa-solid fa-circle-play"></i>
+                    Xem video
+                </button>
+            </div>
+
+            <section class="tt-live-block" id="ttLiveVideo">
+                <h3><i class="fa-solid fa-film"></i> VIDEO TRUYỀN THỐNG</h3>
+                <p>${item.videoTitle}</p>
+
+                <div class="tt-live-player">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/${item.video}?rel=0"
+                        title="${item.videoTitle}"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+            <section class="tt-live-block" id="ttLivePdf">
+                <h3><i class="fa-solid fa-book"></i> TÀI LIỆU TRUYỀN THỐNG SƯ ĐOÀN</h3>
+                <p>Bài thi tìm hiểu 60 năm truyền thống Sư đoàn.</p>
+
+                <div class="tt-live-player tt-live-pdf">
+                    <iframe
+                        src="${pdfUrl}"
+                        title="Tài liệu 60 năm truyền thống Sư đoàn"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a class="tt-live-link"
+                   href="${pdfUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-up-right-from-square"></i>
+                    Mở PDF riêng nếu không xem được trong trang
+                </a>
+            </section>
+
+            <section class="tt-live-block">
+                <h3><i class="fa-brands fa-facebook"></i> TIN TỨC VÀ HOẠT ĐỘNG ĐƠN VỊ</h3>
+
+                <a class="tt-live-link"
+                   href="${fbUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                    Mở trang Facebook Trung đoàn
+                </a>
+
+                <div class="tt-live-player tt-live-facebook">
+                    <iframe
+                        src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fbVideoUrl)}&show_text=false"
+                        title="Video hoạt động đơn vị"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <a class="tt-live-link"
+                   href="${fbVideoUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Xem video trực tiếp trên Facebook nếu khung nhúng không hoạt động
+                </a>
+            </section>
+
+            <button type="button" class="tt-live-close"
+                onclick="document.getElementById('bbb11TraditionDetail').style.display='none'">
+                <i class="fa-solid fa-xmark"></i>
+                Đóng nội dung
+            </button>
+        </div>
+    `;
+
+    box.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 };
-/* VIDEO
-   Thay VIDEO_ID bằng ID YouTube thật trước khi phát.
-   ID là phần sau v= trong đường dẫn YouTube. */
+
+
+
+/* =========================================================
+   DANH SÁCH VIDEO
+   Giữ các ID video bạn đã cung cấp.
+========================================================= */
 
 window.bbb11TraditionVideos = {
     history: {
         id: "2gtZpukMrn0",
-        title: "Lịch sử cách mạng Việt Nam",
-        description: "Những dấu mốc quan trọng trong lịch sử dân tộc."
+        title: "LỊCH SỬ CÁCH MẠNG VIỆT NAM",
+        description: "Tìm hiểu các dấu mốc lịch sử quan trọng."
     },
+
     hochiminh: {
         id: "cxKnRdHQIm4",
-        title: "Chủ tịch Hồ Chí Minh",
+        title: "CHỦ TỊCH HỒ CHÍ MINH",
         description: "Tìm hiểu cuộc đời và sự nghiệp của Bác Hồ."
     },
+
     dienbien: {
         id: "p6GGTkHS8wQ",
-        title: "Chiến thắng Điện Biên Phủ",
-        description: "Ôn lại chiến thắng lịch sử Điện Biên Phủ."
+        title: "CHIẾN THẮNG ĐIỆN BIÊN PHỦ",
+        description: "Tìm hiểu chiến thắng lịch sử Điện Biên Phủ."
     },
+
     army: {
         id: "iNiXDtewkrI",
-        title: "Quân đội nhân dân Việt Nam",
+        title: "QUÂN ĐỘI NHÂN DÂN VIỆT NAM",
         description: "Tìm hiểu quá trình xây dựng và trưởng thành của Quân đội."
     }
 };
 
-window.bbb11PlayTraditionVideo = function(key, button) {
-    const video = window.bbb11TraditionVideos[key];
-    if (!video) return;
 
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(video.id)) {
-        alert(
-            "Video này chưa được cài đặt ID YouTube.\n" +
-            "Hãy điền ID video thật vào bbb11TraditionVideos."
-        );
-        return;
-    }
+/* =========================================================
+   PHÁT VIDEO TRONG TRANG
+========================================================= */
+
+window.bbb11PlayTraditionVideo = function (key, button) {
+    const video = window.bbb11TraditionVideos[key];
 
     const player = document.getElementById("bbb11TraditionPlayer");
     const placeholder = document.getElementById("bbb11TraditionPlaceholder");
     const title = document.getElementById("bbb11TraditionVideoTitle");
     const description = document.getElementById("bbb11TraditionVideoDescription");
 
-    if (!player || !placeholder || !title || !description) return;
+    if (!video || !player || !placeholder || !title || !description) {
+        alert("Không tìm thấy trình phát video. Vui lòng mở lại trang truyền thống.");
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(video.id)) {
+        alert("ID video không hợp lệ.");
+        return;
+    }
 
     player.src =
         "https://www.youtube-nocookie.com/embed/" +
-        encodeURIComponent(video.id) + "?autoplay=1&rel=0";
+        encodeURIComponent(video.id) +
+        "?autoplay=1&rel=0";
 
+    player.style.display = "block";
     placeholder.style.display = "none";
+
     title.textContent = video.title;
     description.textContent = video.description;
 
-    document.querySelectorAll(".tt-video-item").forEach(function(item) {
-        item.classList.remove("active");
-    });
+    const page = player.closest(".tt-page");
 
-    if (button) button.classList.add("active");
+    if (page) {
+        page.querySelectorAll(".tt-video-item").forEach(function (item) {
+            item.classList.remove("active");
+        });
+    }
+
+    if (button) {
+        button.classList.add("active");
+    }
 };
 
-
 // DANH SÁCH CÁC TRANG
+
+
 const pages = {
     admin: adminPage,
     members: membersPage,
@@ -979,10 +1374,14 @@ const pages = {
     music: musicPage,
     gallery: galleryPage,
     manual: manualPage,
-    tradition: traditionPage,
+
+    // TRANG TRUYỀN THỐNG
+    tradition: () => window.traditionPage(),
+
     resolution: resolutionPage,
     news: newsPage,
     quiz: quizPage,
+    minigame: window.miniGamePage,
     education: educationPage,
     bac: bacPage,
     question: questionPage,
@@ -1227,6 +1626,9 @@ functionPage.classList.remove("hidden");
     if (page === "score") {
         hienThiDiemThiDua();
     }
+    if (page === "binhdanhocvuso") {
+    pageContent.innerHTML = window.binhDanHocVuSoPage();
+}
 
     if (page === "ranking") {
         hienThiNganHangQuiz();
@@ -6576,25 +6978,24 @@ function bacEscapeHTML(value) {
     });
 }
 
+
 function bacPage() {
-    return `
-        <div class="page-box bac-library">
+    
+       return `
+        <div class="page-box education-page education-unit-theme">
 
-            <div class="bac-hero">
-                <div class="bac-symbol">★</div>
-                <h2>THƯ VIỆN LỜI BÁC HỒ DẠY</h2>
-                <p>
-                    Học tập tư tưởng, đạo đức, phong cách Hồ Chí Minh;
-                    phát huy truyền thống cách mạng, rèn luyện bản lĩnh
-                    và phẩm chất người quân nhân.
-                </p>
-            </div>
+            <section class="education-hero">
+                <img
+                    src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/thu-vien-loi-bac-ho-day.png.png"
+                    alt="THƯ VIỆN LỜI BÁC HỒ DẠY "
+                    class="education-hero-image"
+                >
+            </section>
 
-            <div class="bac-section">
+            <section class="bac-section">
                 <h3>▶ VIDEO HỌC TẬP TRỰC TUYẾN</h3>
 
-                <label for="bacVideoSelect">Chọn video:</label>
-
+                <label for="bacVideoSelect">Chọn nội dung học tập</label>
                 <select id="bacVideoSelect"
                     onchange="chonVideoBacBBB11(this.value)">
                     ${danhSachVideoBBB11.map((video, index) => `
@@ -6608,7 +7009,7 @@ function bacPage() {
                     <iframe
                         id="bacVideoPlayer"
                         src="https://www.youtube-nocookie.com/embed/l9kvarGw-hU"
-                        title="Video học tập tư tưởng Hồ Chí Minh"
+                        title="Video học tập BBB11"
                         loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -6616,100 +7017,130 @@ function bacPage() {
                     </iframe>
                 </div>
 
-                <p class="bac-note">
-                    Nếu video không phát được, hãy kiểm tra quyền nhúng
-                    của video hoặc mở video trực tiếp trên YouTube.
+                <p class="bac-note" id="bacVideoNote">
+                    Chọn video trong danh sách để bắt đầu học tập.
                 </p>
 
-            
+                <a id="bacYoutubeLink"
+                   class="bac-youtube-button"
+                   href="https://www.youtube.com/watch?v=l9kvarGw-hU"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Mở video trên YouTube ↗
+                </a>
 
-<div class="bac-video-list">
-    <h3>🎵 DANH SÁCH VIDEO VÀ BÀI HÁT</h3>
+                <div class="bac-video-list">
+                    <h3>📺 DANH SÁCH VIDEO HỌC TẬP</h3>
 
-    ${danhSachVideoBBB11.map((video, index) => `
-        <div class="bac-video-item">
-            <div class="bac-video-info">
-                <strong>${bacEscapeHTML(video.title)}</strong>
-                <p>${bacEscapeHTML(video.category)}</p>
-            </div>
+                    ${danhSachVideoBBB11.map((video, index) => `
+                        <div class="bac-video-item">
+                            <div class="bac-video-info">
+                                <strong>${bacEscapeHTML(video.title)}</strong>
+                                <p>${bacEscapeHTML(video.category)}</p>
+                            </div>
 
-            <button
-                type="button"
-                class="bac-youtube-button"
-                onclick="phatVideoTrongOBBB11(${index})">
-                ▶ Phát ngay tại đây
-            </button>
-        </div>
-    `).join("")}
-</div>
+                            <button type="button"
+                                class="bac-youtube-button"
+                                onclick="phatVideoTrongOBBB11(${index})">
+                                ▶ Xem video
+                            </button>
+                        </div>
+                    `).join("")}
+                </div>
+            </section>
 
-
-            </div>
-
-<div class="bac-section">
-    <h3>🎵 NGHE NHẠC CÁCH MẠNG</h3>
-
-    <p>
-        Các bài hát truyền thống, khơi dậy tinh thần yêu nước
-        và niềm tự hào của người quân nhân.
-    </p>
-
-    <a
-        class="bac-youtube-button"
-        href="https://www.youtube.com/watch?v=7zPT3rR3HAs&list=RD7zPT3rR3HAs&start_radio=1"
-        target="_blank"
-        rel="noopener noreferrer">
-        ▶ Mở bài hát trên YouTube
-    </a>
-</div>
-
-            <div class="bac-section">
+            <section class="bac-section">
                 <h3>📚 KHO LỜI BÁC HỒ DẠY VÀ KIẾN THỨC CÁCH MẠNG</h3>
 
-                <input
-                    id="bacSearch"
-                    type="search"
-                    placeholder="🔍 Tìm lời Bác, lịch sử, kỷ luật..."
-                    oninput="hienThiLoiBac()">
+                <div class="bac-search-panel">
+                    <label for="bacSearch">Tìm kiếm nội dung</label>
+                    <input
+                        id="bacSearch"
+                        type="search"
+                        placeholder="🔍 Nhập từ khóa, ví dụ: đoàn kết, lịch sử..."
+                        oninput="hienThiLoiBac()">
 
-                <select id="bacCategory"
-                    onchange="hienThiLoiBac()">
-                    <option value="">Tất cả chủ đề</option>
-                    <option value="Quân đội">Quân đội</option>
-                    <option value="Đạo đức">Đạo đức cách mạng</option>
-                    <option value="Đoàn kết">Đoàn kết quân dân</option>
-                    <option value="Kỷ luật">Kỷ luật</option>
-                    <option value="Thi đua">Thi đua yêu nước</option>
-                    <option value="Học tập">Học tập</option>
-                    <option value="Lịch sử">Lịch sử cách mạng</option>
-                </select>
+                    <label for="bacCategory">Lọc theo chủ đề</label>
+                    <select id="bacCategory" onchange="hienThiLoiBac()">
+                        <option value="">Tất cả chủ đề</option>
+                        <option value="Quân đội">Quân đội</option>
+                        <option value="Đạo đức">Đạo đức cách mạng</option>
+                        <option value="Đoàn kết">Đoàn kết quân dân</option>
+                        <option value="Kỷ luật">Kỷ luật</option>
+                        <option value="Thi đua">Thi đua yêu nước</option>
+                        <option value="Học tập">Học tập</option>
+                        <option value="Lịch sử">Lịch sử cách mạng</option>
+                    </select>
+                </div>
+
+                <div class="bac-results-heading">
+                    <strong>KẾT QUẢ HỌC TẬP</strong>
+                    <span id="bacResultCount">0 nội dung</span>
+                </div>
 
                 <div id="bacList"></div>
 
-                <p id="bacEmpty" style="display:none">
-                    Không tìm thấy nội dung phù hợp.
-                </p>
-            </div>
-
+                <div id="bacEmpty" style="display:none">
+                    <p>🔎 Không tìm thấy nội dung phù hợp.</p>
+                    <p>Hãy thử từ khóa khác hoặc chọn tất cả chủ đề.</p>
+                </div>
+            </section>
         </div>
     `;
 }
+
 
 function chonVideoBacBBB11(index) {
     const video = danhSachVideoBBB11[Number(index)];
     const player = document.getElementById("bacVideoPlayer");
     const link = document.getElementById("bacYoutubeLink");
+    const note = document.getElementById("bacVideoNote");
 
-    if (!video || !player || !link) return;
+    if (!video) return;
 
-    // Chỉ nhận mã video YouTube có định dạng hợp lệ.
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(video.id)) return;
+    const url = video.link || "";
+    const match = url.match(
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+    );
 
-    player.src =
-        "https://www.youtube-nocookie.com/embed/" + video.id;
+    const videoId = video.id && /^[a-zA-Z0-9_-]{11}$/.test(video.id)
+        ? video.id
+        : (match ? match[1] : "");
 
-    link.href = "https://www.youtube.com/watch?v=" + video.id;
-    player.title = video.title;
+    if (link) {
+        link.href = url || "https://www.youtube.com/";
+    }
+
+    if (player && videoId) {
+        player.src =
+            "https://www.youtube-nocookie.com/embed/" + videoId;
+        player.title = video.title || "Video học tập BBB11";
+    }
+
+    if (note) {
+        note.textContent = videoId
+            ? "Đang chọn: " + video.title
+            : "Video này chưa có mã nhúng hợp lệ. Bạn có thể mở liên kết YouTube bên dưới.";
+    }
+}
+
+function phatVideoTrongOBBB11(index) {
+    const select = document.getElementById("bacVideoSelect");
+
+    if (select) {
+        select.value = String(index);
+    }
+
+    chonVideoBacBBB11(index);
+
+    const player = document.getElementById("bacVideoPlayer");
+
+    if (player) {
+        player.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
 }
 
 function hienThiLoiBac() {
@@ -6737,28 +7168,40 @@ function hienThiLoiBac() {
             (!chuDe || item.category === chuDe);
     });
 
-    khung.innerHTML = ketQua.map((item, index) => `
+    khung.innerHTML = ketQua.map(item => `
         <article class="bac-card">
-            <div class="bac-card-category">
+            <span class="bac-card-category">
                 ${bacEscapeHTML(item.category)}
-            </div>
+            </span>
 
-            <h4>${index + 1}. ${bacEscapeHTML(item.title)}</h4>
+            <h4>${bacEscapeHTML(item.title)}</h4>
 
             <p>${bacEscapeHTML(item.content)}</p>
 
-            <small>
-                <strong>Nguồn tham khảo:</strong>
-                ${bacEscapeHTML(item.source)}
-            </small>
+            <div class="bac-card-source">
+                <strong>Nguồn tham khảo</strong>
+                <span>${bacEscapeHTML(item.source)}</span>
+            </div>
         </article>
     `).join("");
 
+    const count = document.getElementById("bacResultCount");
+    if (count) {
+        count.textContent = ketQua.length + " nội dung";
+    }
+
     const empty = document.getElementById("bacEmpty");
     if (empty) {
-        empty.style.display = ketQua.length ? "none" : "block";
+        empty.style.display = ketQua.length === 0 ? "block" : "none";
     }
 }
+
+// Cho phép các nút HTML gọi hàm trên.
+window.bacPage = bacPage;
+window.chonVideoBacBBB11 = chonVideoBacBBB11;
+window.phatVideoTrongOBBB11 = phatVideoTrongOBBB11;
+window.hienThiLoiBac = hienThiLoiBac;
+
 
 const linkHocTapBBB11 = [
     {
@@ -9888,112 +10331,643 @@ function phatVideoTrongOBBB11(index) {
 window.phatVideoTrongOBBB11 = phatVideoTrongOBBB11;
 
 
+/* =====================================================
+   BBB11 5.0 — TRUNG TÂM BÌNH DÂN HỌC VỤ SỐ
+   Giao diện hiện đại | Responsive | Không sửa đăng nhập
+===================================================== */
+
 function binhDanHocVuSoPage() {
     const qlmsUrl = "https://qlms.bqp.vn/trang-chu?continue=%252F";
+    const videoUrl = "https://www.youtube.com/embed/qpu_q5qalQI";
 
     return `
-        <div class="page-box">
+    <div class="page-box bdsv5">
+
+        <style>
+        .bdsv5 {
+            --bd-red: #a71925;
+            --bd-red-dark: #64121b;
+            --bd-gold: #f3c969;
+            --bd-ink: #19283d;
+            --bd-muted: #64748b;
+            --bd-line: #e5eaf2;
+            color: var(--bd-ink);
+            font-family: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .bdsv5 *, .bdsv5 *::before, .bdsv5 *::after {
+            box-sizing: border-box;
+        }
+
+        .bdsv5 a { -webkit-tap-highlight-color: transparent; }
+
+        .bdsv5 .bd-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(25px, 5vw, 48px);
+            border-radius: 24px;
+            color: white;
+            background:
+                radial-gradient(ellipse at 90% 10%,
+                    rgba(243,201,105,.24), transparent 35%),
+                linear-gradient(125deg, #501019, #9d1826 56%, #c52d36);
+            box-shadow: 0 18px 45px rgba(103,17,28,.2);
+        }
+
+        .bdsv5 .bd-hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 240px;
+            height: 240px;
+            right: -80px;
+            bottom: -125px;
+            border: 1px solid rgba(255,255,255,.19);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 28px rgba(255,255,255,.035),
+                0 0 0 58px rgba(255,255,255,.025);
+        }
+
+        .bdsv5 .bd-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 30px;
+            background: rgba(255,255,255,.09);
+            color: #ffe9a7;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .bdsv5 .bd-hero h2 {
+            color: white;
+            font-size: clamp(27px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -.8px;
+            margin: 0 0 16px;
+            border: 0;
+        }
+
+        .bdsv5 .bd-hero h2 span { color: var(--bd-gold); }
+
+        .bdsv5 .bd-hero p {
+            max-width: 650px;
+            margin: 0;
+            color: rgba(255,255,255,.83);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .bdsv5 .bd-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .bdsv5 .bd-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 13px 19px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s,
+                        background .2s;
+        }
+
+        .bdsv5 .bd-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .bdsv5 .bd-btn-gold {
+            background: linear-gradient(135deg, #ffe6a0, #edbd51);
+            color: #50200e;
+            box-shadow: 0 7px 20px rgba(0,0,0,.13);
+        }
+
+        .bdsv5 .bd-btn-light {
+            color: white;
+            background: rgba(255,255,255,.08);
+            border-color: rgba(255,255,255,.35);
+        }
+
+        .bdsv5 .bd-section {
+            margin-top: 28px;
+        }
+
+        .bdsv5 .bd-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .bdsv5 .bd-section-head h3 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: var(--bd-ink);
+            font-size: clamp(18px, 2.5vw, 23px);
+            line-height: 1.4;
+        }
+
+        .bdsv5 .bd-section-icon {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 43px;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            color: var(--bd-red);
+            background: #fff0ef;
+            font-size: 18px;
+        }
+
+        .bdsv5 .bd-section-desc {
+            margin: 7px 0 18px;
+            color: var(--bd-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .bdsv5 .bd-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .bdsv5 .bd-card {
+            min-width: 0;
+            padding: 21px;
+            border: 1px solid var(--bd-line);
+            border-radius: 17px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(26,43,70,.045);
+            transition: transform .22s, box-shadow .22s,
+                        border-color .22s;
+        }
+
+        .bdsv5 .bd-card:hover {
+            transform: translateY(-4px);
+            border-color: #e9b7b7;
+            box-shadow: 0 14px 30px rgba(26,43,70,.09);
+        }
+
+        .bdsv5 .bd-card-icon {
+            display: grid;
+            place-items: center;
+            width: 49px;
+            height: 49px;
+            margin-bottom: 17px;
+            border-radius: 15px;
+            font-size: 21px;
+        }
+
+        .bdsv5 .bd-icon-red {
+            background: #fff0ef;
+            color: #b31f2c;
+        }
+
+        .bdsv5 .bd-icon-blue {
+            background: #eaf3ff;
+            color: #2164bd;
+        }
+
+        .bdsv5 .bd-icon-green {
+            background: #e7f8ef;
+            color: #16804a;
+        }
+
+        .bdsv5 .bd-card h4 {
+            margin: 0 0 9px;
+            color: var(--bd-ink);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .bdsv5 .bd-card p {
+            margin: 0 0 17px;
+            color: var(--bd-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .bdsv5 .bd-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--bd-red);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .bdsv5 .bd-card-link:hover { text-decoration: underline; }
+
+        .bdsv5 .bd-panel {
+            overflow: hidden;
+            border: 1px solid var(--bd-line);
+            border-radius: 19px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(26,43,70,.055);
+        }
+
+        .bdsv5 .bd-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--bd-line);
+            background: #fbfcfe;
+        }
+
+        .bdsv5 .bd-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .bdsv5 .bd-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #16804a;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .bdsv5 .bd-live::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #24b36b;
+        }
+
+        .bdsv5 .bd-frame {
+            width: 100%;
+            height: 720px;
+            display: block;
+            border: 0;
+            background: #f1f5f9;
+        }
+
+        .bdsv5 .bd-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 13px;
+            padding: 14px 16px;
+            border: 1px solid #f0dca8;
+            border-radius: 12px;
+            background: #fffaf0;
+            color: #77551b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .bdsv5 .bd-video {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #101827;
+        }
+
+        .bdsv5 .bd-video iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .bdsv5 .bd-footer {
+            margin-top: 26px;
+            padding: 20px;
+            border: 1px solid #f0dca8;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #fff9e9, #fff);
+            text-align: center;
+        }
+
+        .bdsv5 .bd-footer strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #7e2630;
+            font-size: 15px;
+        }
+
+        .bdsv5 .bd-footer p {
+            margin: 0;
+            color: var(--bd-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .bdsv5 .bd-focus {
+            scroll-margin-top: 25px;
+        }
+
+        @media (max-width: 760px) {
+            .bdsv5 .bd-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bdsv5 .bd-card {
+                padding: 18px;
+            }
+
+            .bdsv5 .bd-frame {
+                height: 600px;
+            }
+
+            .bdsv5 .bd-hero {
+                border-radius: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bdsv5 .bd-hero-actions {
+                flex-direction: column;
+            }
+
+            .bdsv5 .bd-hero-actions .bd-btn {
+                width: 100%;
+            }
+
+            .bdsv5 .bd-frame {
+                height: 520px;
+            }
+
+            .bdsv5 .bd-panel-head {
+                padding: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bdsv5 *, .bdsv5 *::before, .bdsv5 *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        </style>
+
+        <!-- KHU VỰC GIỚI THIỆU -->
+        <section class="bd-hero">
+            <div class="bd-eyebrow">
+                <i class="fa-solid fa-shield-halved"></i>
+                BBB11 DIGITAL LEARNING 5.0
+            </div>
+
             <h2>
-                <i class="fa-solid fa-laptop-file"></i>
                 BÌNH DÂN HỌC VỤ SỐ
+                <br>
+                <span>Làm chủ công nghệ — Vững bước tương lai</span>
             </h2>
 
-            <p>Học tập, rèn luyện kỹ năng số ngay tại Đại đội 11.</p>
-
-            <a href="${qlmsUrl}" target="_blank"
-               rel="noopener noreferrer"
-               style="display:block;padding:16px;background:#b71c1c;
-               color:white;text-align:center;text-decoration:none;
-               border-radius:10px;font-weight:bold;">
-                <i class="fa-solid fa-graduation-cap"></i>
-                MỞ HỆ THỐNG HỌC TẬP QLMS
-            </a>
-
-            <h3 style="margin-top:25px;">
-                <i class="fa-solid fa-book-open"></i>
-                Ô HỌC TẬP TRỰC TIẾP
-            </h3>
-
             <p>
-                Bạn có thể thử đăng nhập và học ngay trong khung bên dưới.
-                Nếu khung không tải được, hãy mở QLMS bằng nút phía trên.
+                Trung tâm học tập số Đại đội 11 — nơi cán bộ, chiến sĩ
+                rèn luyện kỹ năng công nghệ, nâng cao kiến thức,
+                chủ động học tập và thích ứng với môi trường số.
             </p>
 
-            <div style="width:100%;height:700px;
-                        border:2px solid #b71c1c;
-                        border-radius:10px;overflow:hidden;
-                        background:#f5f5f5;">
+            <div class="bd-hero-actions">
+                <a class="bd-btn bd-btn-gold"
+                   href="${qlmsUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    TRUY CẬP HỆ THỐNG QLMS
+                </a>
+
+                <a class="bd-btn bd-btn-light"
+                   href="#bdsv5-video">
+                    <i class="fa-solid fa-circle-play"></i>
+                    HƯỚNG DẪN SỬ DỤNG
+                </a>
+            </div>
+        </section>
+
+        <!-- CÁC CHỨC NĂNG -->
+        <section class="bd-section">
+            <div class="bd-section-head">
+                <h3>
+                    <span class="bd-section-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+                    Không gian học tập số
+                </h3>
+            </div>
+
+            <p class="bd-section-desc">
+                Lựa chọn khu vực phù hợp để bắt đầu học tập.
+            </p>
+
+            <div class="bd-grid">
+
+                <article class="bd-card">
+                    <div class="bd-card-icon bd-icon-red">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <h4>Hệ thống QLMS</h4>
+                    <p>
+                        Truy cập nền tảng học tập trực tuyến,
+                        đăng nhập và thực hiện nội dung học tập
+                        theo tài khoản được cấp.
+                    </p>
+                    <a class="bd-card-link"
+                       href="${qlmsUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Vào hệ thống
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="bd-card">
+                    <div class="bd-card-icon bd-icon-blue">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h4>Học tập trực tuyến</h4>
+                    <p>
+                        Mở không gian QLMS ngay trong trang BBB11
+                        nếu nền tảng cho phép hiển thị nhúng.
+                    </p>
+                    <a class="bd-card-link"
+                       href="#bdsv5-qlms">
+                        Mở khu vực học
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </article>
+
+                <article class="bd-card">
+                    <div class="bd-card-icon bd-icon-green">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <h4>Video hướng dẫn</h4>
+                    <p>
+                        Theo dõi video hướng dẫn thao tác,
+                        làm quen với nền tảng và cách học tập số.
+                    </p>
+                    <a class="bd-card-link"
+                       href="#bdsv5-video">
+                        Xem hướng dẫn
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- KHU VỰC QLMS -->
+        <section class="bd-section bd-focus" id="bdsv5-qlms">
+            <div class="bd-section-head">
+                <h3>
+                    <span class="bd-section-icon">
+                        <i class="fa-solid fa-display"></i>
+                    </span>
+                    Cổng học tập trực tuyến
+                </h3>
+            </div>
+
+            <div class="bd-panel">
+                <div class="bd-panel-head">
+                    <div class="bd-panel-title">
+                        <i class="fa-solid fa-globe"
+                           style="color:#a71925"></i>
+                        Hệ thống QLMS — Bộ Quốc phòng
+                    </div>
+                    <span class="bd-live">CỔNG HỌC TẬP</span>
+                </div>
+
                 <iframe
+                    class="bd-frame"
                     src="${qlmsUrl}"
-                    title="Hệ thống học tập Bình dân học vụ số"
-                    style="width:100%;height:100%;border:0;"
+                    title="Cổng học tập QLMS Bộ Quốc phòng"
                     loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     allow="fullscreen">
                 </iframe>
             </div>
 
-            <div style="display:flex;gap:10px;flex-wrap:wrap;
-                        margin-top:15px;">
-                <a href="${qlmsUrl}" target="_blank"
-                   rel="noopener noreferrer"
-                   style="flex:1;min-width:180px;padding:14px;
-                   background:#1976d2;color:white;text-align:center;
-                   text-decoration:none;border-radius:8px;font-weight:bold;">
-                    <i class="fa-solid fa-up-right-from-square"></i>
-                    MỞ QLMS RIÊNG
-                </a>
-
-                <button onclick="document.getElementById('videoHuongDan').scrollIntoView({behavior:'smooth'})"
-                    style="flex:1;min-width:180px;padding:14px;
-                    background:#388e3c;color:white;border:0;
-                    border-radius:8px;font-weight:bold;cursor:pointer;">
-                    <i class="fa-solid fa-circle-play"></i>
-                    XEM HƯỚNG DẪN
-                </button>
+            <div class="bd-notice">
+                <i class="fa-solid fa-circle-info"
+                   style="margin-top:4px"></i>
+                <div>
+                    <strong>Lưu ý khi truy cập:</strong>
+                    Nếu hệ thống không hiển thị trong khung,
+                    trình duyệt báo từ chối kết nối hoặc không cho
+                    đăng nhập nhúng, hãy bấm nút bên dưới để mở QLMS
+                    trong tab riêng. Đây là giới hạn có thể do chính
+                    sách bảo mật của trang QLMS, không phải lỗi
+                    giao diện BBB11.
+                </div>
             </div>
 
-            <div id="videoHuongDan">
-                <h3 style="margin-top:30px;">
-                    <i class="fa-brands fa-youtube"></i>
-                    VIDEO HƯỚNG DẪN HỌC TẬP
-                </h3>
+            <div class="bd-hero-actions">
+                <a class="bd-btn bd-btn-gold"
+                   href="${qlmsUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-up-right-from-square"></i>
+                    MỞ QLMS TRONG TAB RIÊNG
+                </a>
+            </div>
+        </section>
 
-                <div style="position:relative;width:100%;
-                            aspect-ratio:16/9;background:#111;
-                            border-radius:10px;overflow:hidden;">
+        <!-- VIDEO HƯỚNG DẪN -->
+        <section class="bd-section bd-focus" id="bdsv5-video">
+            <div class="bd-section-head">
+                <h3>
+                    <span class="bd-section-icon">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+                    Hướng dẫn học tập số
+                </h3>
+            </div>
+
+            <p class="bd-section-desc">
+                Xem video để tìm hiểu cách sử dụng nền tảng học tập.
+            </p>
+
+            <div class="bd-panel">
+                <div class="bd-video">
                     <iframe
-                        src="https://www.youtube.com/embed/qpu_q5qalQI"
-                        title="Hướng dẫn Bình dân học vụ số"
-                        style="position:absolute;inset:0;
-                        width:100%;height:100%;border:0;"
+                        src="${videoUrl}"
+                        title="Video hướng dẫn Bình dân học vụ số"
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write;
-                        encrypted-media; gyroscope; picture-in-picture;
-                        web-share"
+                               encrypted-media; gyroscope;
+                               picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
                 </div>
-
-                <p>
-                    <a href="https://www.youtube.com/watch?v=qpu_q5qalQI"
-                       target="_blank" rel="noopener noreferrer">
-                        Nếu video không chạy, bấm vào đây để mở YouTube.
-                    </a>
-                </p>
-
-                <p>
-                    <a href="https://www.binhchungtangthietgiap.vn/huong-dan-su-dung-nen-tang-binh-dan-hoc-vu-so-qlms-cua-bo-quoc-phong-tren-internet"
-                       target="_blank" rel="noopener noreferrer">
-                        Xem hướng dẫn sử dụng QLMS chi tiết
-                    </a>
-                </p>
             </div>
-        </div>
+
+            <div class="bd-hero-actions">
+                <a class="bd-btn bd-btn-gold"
+                   href="https://www.youtube.com/watch?v=qpu_q5qalQI"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-youtube"></i>
+                    MỞ VIDEO TRÊN YOUTUBE
+                </a>
+
+                <a class="bd-btn"
+                   style="background:#edf3fc;color:#24599d"
+                   href="https://www.binhchungtangthietgiap.vn/huong-dan-su-dung-nen-tang-binh-dan-hoc-vu-so-qlms-cua-bo-quoc-phong-tren-internet"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-book"></i>
+                    ĐỌC HƯỚNG DẪN CHI TIẾT
+                </a>
+            </div>
+        </section>
+
+        <!-- CHÂN TRANG -->
+        <footer class="bd-footer">
+            <strong>
+                <i class="fa-solid fa-star"></i>
+                ĐẠI ĐỘI 11 — HỌC TẬP SỐ 5.0
+            </strong>
+            <p>
+                Chủ động học tập · Rèn luyện kỹ năng số ·
+                Nâng cao chất lượng huấn luyện
+            </p>
+        </footer>
+
+    </div>
     `;
 }
 
 window.binhDanHocVuSoPage = binhDanHocVuSoPage;
-
 
 
 /* ===== HIỆU ỨNG CHUYỂN ĐỘNG TRANG TẾT ===== */
@@ -10350,6 +11324,462 @@ window.hienLaiTrangChuBBB11 = function () {
             '<i class="fa-solid fa-eye-slash"></i> ẨN ẢNH VÀ ỨNG DỤNG';
         button.setAttribute("aria-pressed", "true");
     }
+};
+
+
+
+(function () {
+    "use strict";
+
+    const KEY = "bbb11_gaming_pro_v2";
+    let currentCertificate = null;
+    let gameToken = 0;
+
+    // Mỗi câu: [câu hỏi, đáp án, vị trí đáp án đúng, giải thích]
+    const matThu = [
+        ["Quân đội nhân dân Việt Nam thành lập ngày nào?", ["22/12/1944", "19/08/1945", "02/09/1945", "30/04/1975"], 0, "Ngày 22/12/1944 là ngày thành lập Quân đội nhân dân Việt Nam."],
+        ["Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại đâu?", ["Pác Bó", "Khu rừng Trần Hưng Đạo, Cao Bằng", "Tân Trào", "Điện Biên"], 1, "Đội được thành lập tại khu rừng Trần Hưng Đạo, Cao Bằng."],
+        ["Ai được giao tổ chức thành lập Đội Việt Nam Tuyên truyền Giải phóng quân?", ["Phạm Văn Đồng", "Trường Chinh", "Võ Nguyên Giáp", "Tôn Đức Thắng"], 2, "Đồng chí Võ Nguyên Giáp được giao tổ chức thành lập đội."],
+        ["Quốc khánh Việt Nam là ngày nào?", ["19/05", "30/04", "22/12", "02/09"], 3, "Ngày 02/09/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập."],
+        ["Chiến thắng Điện Biên Phủ diễn ra vào năm nào?", ["1954", "1946", "1968", "1975"], 0, "Chiến thắng Điện Biên Phủ kết thúc ngày 07/05/1954."],
+        ["Ngày sinh Chủ tịch Hồ Chí Minh là ngày nào?", ["02/09/1945", "19/05/1890", "03/02/1930", "22/12/1944"], 1, "Chủ tịch Hồ Chí Minh sinh ngày 19/05/1890."],
+        ["Chiến dịch Hồ Chí Minh toàn thắng vào ngày nào?", ["07/05/1954", "19/08/1945", "30/04/1975", "02/09/1945"], 2, "Chiến dịch Hồ Chí Minh kết thúc thắng lợi ngày 30/04/1975."],
+        ["Ngày thành lập Đảng Cộng sản Việt Nam là ngày nào?", ["19/05/1890", "22/12/1944", "02/09/1945", "03/02/1930"], 3, "Đảng Cộng sản Việt Nam thành lập ngày 03/02/1930."],
+        ["Chiến thắng Điện Biên Phủ gắn với vị tướng nào?", ["Võ Nguyên Giáp", "Nguyễn Sơn", "Nguyễn Chí Thanh", "Hoàng Văn Thái"], 0, "Đại tướng Võ Nguyên Giáp là Tổng chỉ huy Chiến dịch Điện Biên Phủ."],
+        ["Bài học quan trọng khi giải mật thư là gì?", ["Đoán thật nhanh", "Đọc kỹ quy ước và kiểm tra dữ kiện", "Chọn ngẫu nhiên", "Bỏ qua hướng dẫn"], 1, "Cần phân tích dữ kiện, quy ước và kiểm tra đáp án."],
+        ["Khi gặp dữ kiện mâu thuẫn trong câu đố, nên làm gì?", ["Chọn dữ kiện đầu tiên", "Bỏ toàn bộ câu hỏi", "Đối chiếu lại các dữ kiện", "Chọn đáp án dài nhất"], 2, "Đối chiếu dữ kiện giúp tránh kết luận vội vàng."],
+        ["Phẩm chất nào giúp tập thể hoàn thành nhiệm vụ?", ["Làm việc riêng lẻ", "Né tránh trách nhiệm", "Cạnh tranh thiếu lành mạnh", "Đoàn kết và trách nhiệm"], 3, "Đoàn kết và trách nhiệm tạo nên sức mạnh tập thể."],
+        ["Khi chưa hiểu rõ yêu cầu của nhiệm vụ, nên làm gì?", ["Hỏi lại để xác nhận", "Tự suy đoán", "Chờ đến hết giờ", "Bỏ qua nhiệm vụ"], 0, "Xác nhận yêu cầu giúp hạn chế sai sót."],
+        ["Cách nào phù hợp để kiểm tra đáp án mật thư?", ["Chọn đáp án quen thuộc", "Đối chiếu với toàn bộ manh mối", "Bỏ qua kết quả", "Chỉ đọc một dòng"], 1, "Đáp án đúng cần phù hợp với các manh mối liên quan."],
+        ["Tư duy logic giúp ích điều gì?", ["Làm việc thiếu kế hoạch", "Tăng sự nhầm lẫn", "Phân tích vấn đề có trình tự", "Tránh kiểm chứng"], 2, "Tư duy logic giúp xử lý thông tin có hệ thống."],
+        ["Khi làm việc nhóm, thông tin quan trọng cần được xử lý thế nào?", ["Giữ riêng cho mình", "Truyền đạt tùy ý", "Không cần xác minh", "Chia sẻ đúng người, đúng nội dung"], 3, "Thông tin cần được trao đổi rõ ràng và phù hợp trách nhiệm."],
+        ["Mục đích của việc rút kinh nghiệm sau nhiệm vụ là gì?", ["Cải thiện cách thực hiện lần sau", "Tìm người để đổ lỗi", "Bỏ qua sai sót", "Kéo dài công việc"], 0, "Rút kinh nghiệm giúp phát huy ưu điểm và khắc phục hạn chế."],
+        ["Khi có nhiều phương án giải câu đố, nên chọn phương án nào?", ["Phương án nghe hay nhất", "Phương án phù hợp nhiều dữ kiện nhất", "Phương án ngắn nhất", "Phương án bất kỳ"], 1, "Cần dựa vào bằng chứng và tính nhất quán của dữ kiện."],
+        ["Tính kỷ luật thể hiện rõ nhất qua hành động nào?", ["Chỉ làm khi được nhắc", "Tùy tiện thay đổi quy định", "Chấp hành quy định và hoàn thành nhiệm vụ", "Tránh nhận trách nhiệm"], 2, "Kỷ luật gắn với chấp hành quy định và thực hiện trách nhiệm."],
+        ["Khi phát hiện câu trả lời của mình chưa chính xác, nên làm gì?", ["Che giấu kết quả", "Tranh luận bất kể đúng sai", "Bỏ cuộc ngay", "Thừa nhận, kiểm tra và sửa lại"], 3, "Thái độ cầu thị giúp học hỏi và tiến bộ."]
+    ];
+
+    const tieuDoi = [
+        ["Có nhiều việc cần hoàn thành trong buổi sáng. Bạn nên làm gì trước?", ["Làm việc mình thích", "Xếp theo mức độ quan trọng và thời hạn", "Chờ người khác nhắc", "Làm tất cả cùng lúc"], 1, "Ưu tiên giúp sử dụng thời gian hiệu quả."],
+        ["Thành viên chưa hiểu nhiệm vụ được giao. Bạn nên làm gì?", ["Phê bình ngay", "Bỏ mặc", "Giải thích lại và xác nhận đã hiểu", "Giao thêm việc"], 2, "Trao đổi rõ ràng giúp mọi người nắm đúng nhiệm vụ."],
+        ["Kế hoạch có nguy cơ chậm tiến độ. Bạn nên làm gì?", ["Đánh giá nguyên nhân, báo cáo và đề xuất điều chỉnh", "Im lặng", "Tự ý bỏ việc", "Đổ lỗi cho đồng đội"], 0, "Chủ động đánh giá và báo cáo giúp xử lý vấn đề kịp thời."],
+        ["Hai thành viên bất đồng khi phối hợp. Bạn nên làm gì?", ["Chọn phe ngay", "Lắng nghe hai bên và thống nhất cách làm", "Dừng mọi công việc", "Để mâu thuẫn kéo dài"], 1, "Lắng nghe khách quan giúp giải quyết bất đồng."],
+        ["Nhận nhiệm vụ chưa rõ thời hạn. Bạn nên làm gì?", ["Tự đoán", "Bỏ qua", "Xác nhận yêu cầu và thời hạn", "Chờ sát giờ"], 2, "Cần làm rõ yêu cầu và thời hạn trước khi triển khai."],
+        ["Sau khi hoàn thành công việc, nên làm gì?", ["Rời đi ngay", "Không cần kiểm tra", "Chuyển trách nhiệm cho người khác", "Kiểm tra kết quả và báo cáo"], 3, "Kiểm tra và báo cáo giúp bảo đảm công việc hoàn tất."],
+        ["Một thành viên có dấu hiệu quá tải công việc. Bạn nên làm gì?", ["Trao đổi, đánh giá khối lượng và báo cáo để phân công phù hợp", "Tiếp tục giao việc", "Phớt lờ", "Phê bình trước tập thể"], 0, "Cần xem xét khối lượng công việc và điều phối phù hợp."],
+        ["Khi kế hoạch thay đổi đột xuất, ưu tiên nào là phù hợp?", ["Tiếp tục kế hoạch cũ bất kể tình hình", "Cập nhật thông tin và điều chỉnh theo chỉ đạo", "Tự ý hủy nhiệm vụ", "Không thông báo cho ai"], 1, "Cần cập nhật tình hình và điều chỉnh theo thẩm quyền."],
+        ["Muốn tổ chức công việc hiệu quả, cần có gì?", ["Chỉ dựa vào trí nhớ", "Không cần phân công", "Mục tiêu, thời hạn và trách nhiệm rõ ràng", "Thay đổi liên tục"], 2, "Mục tiêu và trách nhiệm rõ ràng giúp phối hợp tốt hơn."],
+        ["Khi phát hiện sai sót trong báo cáo, bạn nên làm gì?", ["Giấu sai sót", "Đổ lỗi cho người khác", "Gửi nguyên bản", "Kiểm tra, sửa đúng và báo cáo theo quy định"], 3, "Thông tin chính xác là nền tảng của báo cáo đáng tin cậy."],
+        ["Một thành viên có sáng kiến cải tiến công việc. Bạn nên làm gì?", ["Lắng nghe và xem xét tính khả thi", "Bác bỏ ngay", "Không cho trình bày", "Tự nhận sáng kiến"], 0, "Sáng kiến nên được đánh giá khách quan và phù hợp quy định."],
+        ["Khi giao việc, điều gì giúp hạn chế hiểu nhầm?", ["Chỉ nói chung chung", "Nêu rõ nội dung, kết quả cần đạt và thời hạn", "Không cho đặt câu hỏi", "Giao việc qua lời đồn"], 1, "Yêu cầu rõ ràng giúp người nhận thực hiện đúng."],
+        ["Khi thời gian hạn chế, cách làm nào phù hợp?", ["Làm việc không theo thứ tự", "Bỏ qua mọi kiểm tra", "Ưu tiên việc thiết yếu và theo dõi tiến độ", "Chờ người khác quyết định mọi việc"], 2, "Ưu tiên và theo dõi tiến độ giúp kiểm soát thời gian."],
+        ["Khi xảy ra tình huống vượt quá thẩm quyền, nên làm gì?", ["Tự quyết mọi việc", "Không thông báo", "Trì hoãn vô thời hạn", "Báo cáo người có trách nhiệm và làm theo quy định"], 3, "Vấn đề vượt thẩm quyền cần được báo cáo đúng cấp."],
+        ["Để duy trì tinh thần tập thể, cách nào hiệu quả?", ["Tôn trọng, phối hợp và hỗ trợ nhau", "Chỉ trích thường xuyên", "Giấu thông tin", "Chỉ ghi nhận lỗi"], 0, "Tôn trọng và hỗ trợ giúp tăng sự gắn kết."],
+        ["Khi nhận góp ý về cách tổ chức công việc, nên làm gì?", ["Bỏ ngoài tai", "Lắng nghe và đánh giá để cải thiện", "Phản ứng ngay", "Tránh trao đổi"], 1, "Góp ý mang lại cơ hội điều chỉnh và tiến bộ."],
+        ["Một nhiệm vụ có nhiều bước phụ thuộc nhau. Bạn nên làm gì?", ["Thực hiện ngẫu nhiên", "Bỏ bước khó", "Sắp xếp trình tự và xác định điểm kiểm tra", "Chờ đến phút cuối"], 2, "Trình tự rõ ràng giúp hạn chế việc phải làm lại."],
+        ["Khi thông tin quan trọng chưa được xác minh, nên làm gì?", ["Khẳng định ngay", "Chuyển tiếp như sự thật", "Tự thêm chi tiết", "Xác minh nguồn trước khi sử dụng"], 3, "Xác minh giúp tránh truyền đạt thông tin sai lệch."],
+        ["Biểu hiện của người có trách nhiệm là gì?", ["Chủ động thực hiện và báo cáo kết quả", "Tránh việc khó", "Chờ nhắc nhiều lần", "Đổ lỗi khi có sai sót"], 0, "Người có trách nhiệm chủ động thực hiện và chịu trách nhiệm về công việc."],
+        ["Sau một ngày làm việc, cách nào giúp ngày tiếp theo hiệu quả hơn?", ["Không xem lại công việc", "Tổng kết kết quả và lập kế hoạch tiếp theo", "Để tồn đọng không kiểm tra", "Làm theo cảm hứng"], 1, "Tổng kết và lập kế hoạch giúp cải thiện hiệu quả."]
+    ];
+
+    function safeHTML(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+            return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+    }
+
+    function getData() {
+        try {
+            const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+            return {
+                matThu: Number(d.matThu) || 0,
+                tieuDoi: Number(d.tieuDoi) || 0,
+                plays: Number(d.plays) || 0,
+                best: Number(d.best) || 0
+            };
+        } catch (e) {
+            return {matThu:0,tieuDoi:0,plays:0,best:0};
+        }
+    }
+
+    function putData(d) {
+        try { localStorage.setItem(KEY, JSON.stringify(d)); }
+        catch (e) { console.warn("Không lưu được thành tích", e); }
+    }
+
+    function titleFor(percent) {
+        if (percent >= 90) return {name:"CHIẾN BINH TRÍ TUỆ", icon:"🏆", level:"Huyền thoại"};
+        if (percent >= 75) return {name:"CHIẾN SĨ ƯU TÚ", icon:"🥇", level:"Xuất sắc"};
+        if (percent >= 60) return {name:"CHIẾN SĨ TRIỂN VỌNG", icon:"🥈", level:"Tiến bộ"};
+        return {name:"NGƯỜI CHINH PHỤC", icon:"🎖️", level:"Hoàn thành"};
+    }
+
+    function addStyle() {
+        if (document.getElementById("bbb11GamingUltimateCSS")) return;
+        const s = document.createElement("style");
+        s.id = "bbb11GamingUltimateCSS";
+        s.textContent = `
+        .bbb11-ultimate{--red:#fa4545;--gold:#ffd166;color:#f5f7ff!important;padding:clamp(16px,3vw,32px)!important;background:radial-gradient(ellipse at 0 0,#7c262744,transparent 45%),radial-gradient(ellipse at 100% 100%,#9b762522,transparent 40%),#10131c!important;border:1px solid #ffffff15!important;border-radius:24px!important;font-family:Segoe UI,Arial,sans-serif;box-shadow:0 20px 60px #0003!important}
+        .bbb11-ultimate *{box-sizing:border-box}
+        .bbb11-ultimate .hero{text-align:center;padding:12px 8px 25px;border-bottom:1px solid #ffffff18;margin-bottom:25px}
+        .bbb11-ultimate .tag{display:inline-block;padding:8px 14px;color:var(--gold);border:1px solid #ffd16655;background:#ffd16612;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:2px}
+        .bbb11-ultimate h2{color:#fff!important;font-size:clamp(25px,4vw,38px);font-weight:900;margin:16px 0 10px}
+        .bbb11-ultimate p{color:#c3cada!important;line-height:1.8}
+        .bbb11-ultimate .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+        .bbb11-ultimate .card,.bbb11-ultimate .panel{min-width:0;padding:24px;color:#f5f7ff;background:linear-gradient(145deg,#252b3c,#171b27);border:1px solid #ffffff18;border-radius:18px;box-shadow:0 12px 30px #0002}
+        .bbb11-ultimate .card{display:flex;flex-direction:column;align-items:flex-start;border-top:3px solid var(--gold);transition:transform .2s,border-color .2s}
+        .bbb11-ultimate .card:hover{transform:translateY(-4px);border-color:#ffd16680}
+        .bbb11-ultimate .gameicon{display:grid;place-items:center;width:62px;height:62px;border-radius:17px;background:#fa45451b;border:1px solid #ffd16635;font-size:32px;margin-bottom:18px}
+        .bbb11-ultimate .label{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px}
+        .bbb11-ultimate h3{color:#fff!important;font-size:21px;line-height:1.5;margin:12px 0}
+        .bbb11-ultimate .scorebox{padding:10px 12px;background:#ffd16612;border:1px solid #ffd16635;border-radius:10px;color:var(--gold);margin:8px 0 18px;font-size:13px}
+        .bbb11-ultimate .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;padding:12px 15px;margin-top:8px;color:#fff;background:linear-gradient(110deg,#ff4545,#b91f36);border:1px solid #ff766d;border-radius:11px;font-weight:900;font-size:13px;cursor:pointer;transition:filter .2s,transform .2s}
+        .bbb11-ultimate .btn:hover{filter:brightness(1.13);transform:translateY(-2px)}
+        .bbb11-ultimate .btn.secondary{background:#ffffff0a;border-color:#ffffff28}
+        .bbb11-ultimate .nameinput{width:100%;padding:12px 14px;background:#111520;border:1px solid #ffffff2b;border-radius:10px;color:#fff;font-size:15px}
+        .bbb11-ultimate .option{display:block;width:100%;text-align:left;padding:14px 16px;margin:10px 0;color:#edf0fa;background:#ffffff08;border:1px solid #ffffff20;border-radius:11px;cursor:pointer;line-height:1.6}
+        .bbb11-ultimate .option:hover:not(:disabled){border-color:var(--gold);background:#ffd16612}
+        .bbb11-ultimate .option:disabled{cursor:default;opacity:1}
+        .bbb11-ultimate .progress{height:8px;overflow:hidden;background:#ffffff16;border-radius:20px;margin:15px 0 22px}
+        .bbb11-ultimate .progress div{height:100%;background:linear-gradient(90deg,#ff4545,#ffd166);transition:width .3s}
+        .bbb11-ultimate .feedback{padding:16px;margin-top:18px;background:#ffffff08;border:1px solid #ffffff20;border-radius:12px}
+        .bbb11-ultimate .certificate{margin-top:24px;padding:clamp(20px,4vw,42px);text-align:center;color:#392716;background:linear-gradient(135deg,#fff9e9,#f7e4b2);border:5px double #b58b35;border-radius:12px}
+        .bbb11-ultimate .certificate h2,.bbb11-ultimate .certificate h3{color:#7c241d!important}
+        .bbb11-ultimate .certificate .recipient{font-family:Georgia,serif;font-size:clamp(24px,4vw,36px);font-weight:bold;color:#7c241d;overflow-wrap:anywhere}
+        .bbb11-ultimate .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+        .bbb11-ultimate .stat{padding:14px 8px;background:#ffffff09;border:1px solid #ffffff16;border-radius:12px;text-align:center}
+        .bbb11-ultimate .stat strong{display:block;font-size:22px;color:var(--gold);margin-bottom:5px}
+        .bbb11-ultimate .footer{text-align:center;margin-top:25px;padding-top:20px;border-top:1px solid #ffffff18;color:#c3cada;font-size:11px;font-weight:800;letter-spacing:1.3px}
+        @media(max-width:700px){.bbb11-ultimate .grid{grid-template-columns:1fr}.bbb11-ultimate .card,.bbb11-ultimate .panel{padding:18px}.bbb11-ultimate .stats{grid-template-columns:1fr}}
+        @media(prefers-reduced-motion:reduce){.bbb11-ultimate *{transition:none!important}}
+        @media print{body *{visibility:hidden!important}#bbb11CertificatePrint,#bbb11CertificatePrint *{visibility:visible!important}#bbb11CertificatePrint{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}}
+        `;
+        document.head.appendChild(s);
+    }
+
+    function mount(html) {
+        const target = document.getElementById("pageContent") ||
+                       document.getElementById("mainContent");
+        if (!target) {
+            alert("Không tìm thấy khu vực hiển thị mini game.");
+            return false;
+        }
+        target.innerHTML = html;
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+        return true;
+    }
+
+    function dashboard() {
+        addStyle();
+        const d = getData();
+        const savedName = localStorage.getItem("bbb11_gaming_player_name") || "";
+        mount(`
+        <div class="page-box bbb11-ultimate">
+            <div class="hero">
+                <div class="tag">BBB11 · GAMING & HONOR SYSTEM</div>
+                <h2>🎮 ĐẤU TRƯỜNG TRÍ TUỆ</h2>
+                <p>Vượt thử thách · Khẳng định bản lĩnh · Nhận danh hiệu</p>
+            </div>
+
+            <label for="bbb11PlayerName">Tên người nhận bằng khen</label>
+            <input class="nameinput" id="bbb11PlayerName" maxlength="80"
+                placeholder="Nhập họ tên của bạn" value="${safeHTML(savedName)}">
+
+            <div class="stats">
+                <div class="stat"><strong>${d.plays}</strong>Lượt hoàn thành</div>
+                <div class="stat"><strong>${d.best}%</strong>Thành tích tốt nhất</div>
+                <div class="stat"><strong>${d.matThu+d.tieuDoi}</strong>Tổng điểm tích lũy</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="gameicon">🧩</div>
+                    <div class="label">THỬ THÁCH 01 · 20 CÂU</div>
+                    <h3>Giải mã mật thư</h3>
+                    <p>Kiến thức lịch sử, truyền thống, tư duy logic và xử lý dữ kiện.</p>
+                    <div class="scorebox">🏆 Điểm tích lũy: <strong>${d.matThu}</strong></div>
+                    <button class="btn" onclick="window.batDauMatThuBBB11()">▶ BẮT ĐẦU GIẢI MÃ</button>
+                </div>
+                <div class="card">
+                    <div class="gameicon">🎯</div>
+                    <div class="label">THỬ THÁCH 02 · 20 CÂU</div>
+                    <h3>Một ngày làm tiểu đội trưởng</h3>
+                    <p>Rèn luyện kỹ năng tổ chức, quản lý thời gian và phối hợp tập thể.</p>
+                    <div class="scorebox">🏆 Điểm tích lũy: <strong>${d.tieuDoi}</strong></div>
+                    <button class="btn" onclick="window.batDauTieuDoiBBB11()">▶ BẮT ĐẦU THỬ THÁCH</button>
+                </div>
+            </div>
+            <div id="bbb11GameStage"></div>
+            <div class="footer">★ ĐẠI ĐỘI 11 · HỌC TẬP VÀ RÈN LUYỆN</div>
+        </div>`);
+    }
+
+    function start(game) {
+        const token = ++gameToken;
+        const questions = (game === "matThu" ? matThu : tieuDoi)
+            .map(q => ({q:q[0],a:q[1],c:q[2],explain:q[3]}))
+            .sort(() => Math.random() - 0.5);
+
+        const input = document.getElementById("bbb11PlayerName");
+        const existingName = input ? input.value.trim() :
+            (localStorage.getItem("bbb11_gaming_player_name") || "");
+
+        const player = existingName || "Chiến sĩ BBB11";
+
+        try {
+            localStorage.setItem("bbb11_gaming_player_name", player);
+        } catch (e) {}
+
+        let points = 0;
+        let index = 0;
+        let locked = false;
+
+        const stage = document.getElementById("bbb11GameStage");
+        if (!stage) {
+            alert("Hãy mở danh mục Mini Game trước khi bắt đầu.");
+            return;
+        }
+
+        function renderQuestion() {
+            if (token !== gameToken) return;
+
+            if (index >= questions.length) {
+                finish();
+                return;
+            }
+
+            locked = false;
+            const item = questions[index];
+
+            stage.innerHTML = `
+                <div class="panel" style="margin-top:24px">
+                    <div class="label">${game === "matThu" ? "🧩 GIẢI MÃ MẬT THƯ" : "🎯 THỬ THÁCH TIỂU ĐỘI TRƯỞNG"}</div>
+                    <h3>Câu ${index+1}/${questions.length}</h3>
+                    <p>Thí sinh: <strong>${safeHTML(player)}</strong> · Điểm lượt chơi: <strong>${points}</strong></p>
+                    <div class="progress"><div style="width:${index/questions.length*100}%"></div></div>
+                    <h3>${safeHTML(item.q)}</h3>
+                    <div id="bbb11Options">
+                        ${item.a.map((a,i)=>`<button type="button" class="option" data-index="${i}">${String.fromCharCode(65+i)}. ${safeHTML(a)}</button>`).join("")}
+                    </div>
+                    <div id="bbb11Feedback" aria-live="polite"></div>
+                </div>`;
+
+            stage.querySelectorAll("[data-index]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    if (locked || token !== gameToken) return;
+                    locked = true;
+
+                    const chosen = Number(btn.dataset.index);
+                    const correct = chosen === item.c;
+                    if (correct) points += 10;
+
+                    stage.querySelectorAll("[data-index]").forEach(b => {
+                        b.disabled = true;
+                        const n = Number(b.dataset.index);
+                        if (n === item.c) {
+                            b.style.borderColor = "#4ade80";
+                            b.style.background = "#14532d";
+                        } else if (n === chosen) {
+                            b.style.borderColor = "#f87171";
+                            b.style.background = "#7f1d1d";
+                        }
+                    });
+
+                    const feedback = document.getElementById("bbb11Feedback");
+                    feedback.innerHTML = `
+                        <div class="feedback">
+                            <strong>${correct ? "✅ Chính xác! +10 điểm" : "💡 Chưa chính xác"}</strong>
+                            <p>${safeHTML(item.explain)}</p>
+                            <button class="btn" id="bbb11Next">${index+1 === questions.length ? "🏆 XEM KẾT QUẢ" : "CÂU TIẾP THEO →"}</button>
+                        </div>`;
+
+                    document.getElementById("bbb11Next").addEventListener("click", () => {
+                        index++;
+                        renderQuestion();
+                    });
+                });
+            });
+        }
+
+        function finish() {
+            if (token !== gameToken) return;
+
+            const percent = Math.round(points / (questions.length * 10) * 100);
+            const award = titleFor(percent);
+            const d = getData();
+            d[game] += points;
+            d.plays++;
+            d.best = Math.max(d.best, percent);
+            putData(d);
+
+            currentCertificate = {
+                player:player,
+                game:game === "matThu" ? "Giải mã mật thư" : "Một ngày làm tiểu đội trưởng",
+                points:points,
+                max:questions.length*10,
+                percent:percent,
+                award:award,
+                date:new Date().toLocaleDateString("vi-VN")
+            };
+
+            stage.innerHTML = `
+                <div class="panel" style="margin-top:24px;text-align:center">
+                    <div style="font-size:54px">${award.icon}</div>
+                    <div class="label">THỬ THÁCH ĐÃ HOÀN THÀNH</div>
+                    <h3>${award.name}</h3>
+                    <div class="stats">
+                        <div class="stat"><strong>${points}</strong>Điểm đạt được</div>
+                        <div class="stat"><strong>${percent}%</strong>Tỷ lệ chính xác</div>
+                        <div class="stat"><strong>${questions.length}</strong>Số câu hỏi</div>
+                    </div>
+                    <p>${percent >= 90 ? "Thành tích xuất sắc! Bạn đã chinh phục thử thách." : percent >= 75 ? "Thành tích rất tốt! Hãy tiếp tục phát huy." : percent >= 60 ? "Bạn đã hoàn thành tốt và có thể tiến bộ hơn." : "Hoàn thành là bước đầu. Hãy luyện tập và thử sức lần nữa."}</p>
+                    <button class="btn" onclick="window.xemBangKhenBBB11()">🎖️ XEM BẰNG KHEN</button>
+                    <button class="btn secondary" onclick="window.moMiniGameBBB11()">↩ VỀ DANH MỤC GAME</button>
+                </div>`;
+
+            const scoreElement = document.getElementById(
+                game === "matThu" ? "bbb11ScoreMatThu" : "bbb11ScoreTieuDoi"
+            );
+            if (scoreElement) scoreElement.textContent = d[game];
+        }
+
+        renderQuestion();
+    }
+
+    window.batDauMatThuBBB11 = () => start("matThu");
+    window.batDauTieuDoiBBB11 = () => start("tieuDoi");
+
+    window.xemBangKhenBBB11 = function () {
+        if (!currentCertificate) {
+            alert("Bạn cần hoàn thành một lượt chơi trước.");
+            return;
+        }
+
+        const c = currentCertificate;
+        const stage = document.getElementById("bbb11GameStage");
+        if (!stage) return;
+
+        stage.innerHTML = `
+            <div class="certificate" id="bbb11CertificatePrint">
+                <div style="font-size:45px">🏅</div>
+                <div style="font-weight:bold;letter-spacing:3px">ĐẠI ĐỘI 11</div>
+                <h2>GIẤY CHỨNG NHẬN THÀNH TÍCH</h2>
+                <p>Trao tặng cho đồng chí</p>
+                <div class="recipient">${safeHTML(c.player)}</div>
+                <p>Đã hoàn thành thử thách: <strong>${safeHTML(c.game)}</strong></p>
+                <div style="font-size:38px;margin:15px">${c.award.icon}</div>
+                <h3>${c.award.name}</h3>
+                <p>Điểm số: <strong>${c.points}/${c.max}</strong> · Tỷ lệ chính xác: <strong>${c.percent}%</strong></p>
+                <p>Ngày hoàn thành: ${safeHTML(c.date)}</p>
+                <p style="font-style:italic">Ghi nhận tinh thần học tập, rèn luyện và chinh phục thử thách.</p>
+                <div style="margin-top:30px;border-top:1px solid #b58b35;padding-top:15px;font-weight:bold">
+                    HỌC TẬP TỐT · RÈN LUYỆN TỐT · HOÀN THÀNH NHIỆM VỤ
+                </div>
+            </div>
+            <button class="btn" onclick="window.inBangKhenBBB11()">🖨️ IN / LƯU PDF</button>
+            <button class="btn secondary" onclick="window.moMiniGameBBB11()">↩ VỀ DANH MỤC GAME</button>
+        `;
+
+        stage.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+
+    window.inBangKhenBBB11 = function () {
+        if (!currentCertificate) return;
+        const c = currentCertificate;
+        const w = window.open("", "_blank");
+
+        if (!w) {
+            alert("Trình duyệt đã chặn cửa sổ in. Hãy cho phép cửa sổ bật lên rồi thử lại.");
+            return;
+        }
+
+        w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Bằng khen BBB11</title>
+        <style>
+        body{font-family:Georgia,serif;background:#fff9e9;padding:30px;color:#392716}
+        .cert{max-width:850px;margin:0 auto;text-align:center;border:8px double #b58b35;padding:50px 30px}
+        h1{color:#7c241d;font-size:32px}h2{color:#7c241d}
+        .name{font-size:36px;color:#7c241d;font-weight:bold;margin:25px 0}
+        .medal{font-size:60px}p{line-height:1.8}
+        @media print{body{padding:0}.cert{max-width:none;min-height:80vh}}
+        </style></head><body><div class="cert">
+        <div class="medal">${c.award.icon}</div>
+        <h2>ĐẠI ĐỘI 11</h2><h1>GIẤY CHỨNG NHẬN THÀNH TÍCH</h1>
+        <p>Trao tặng cho đồng chí</p>
+        <div class="name">${safeHTML(c.player)}</div>
+        <p>Đã hoàn thành thử thách <strong>${safeHTML(c.game)}</strong></p>
+        <h2>${c.award.name}</h2>
+        <p>Điểm số: <strong>${c.points}/${c.max}</strong></p>
+        <p>Tỷ lệ chính xác: <strong>${c.percent}%</strong></p>
+        <p>Ngày hoàn thành: ${safeHTML(c.date)}</p>
+        <p><em>Ghi nhận tinh thần học tập, rèn luyện và chinh phục thử thách.</em></p>
+        <hr><p><strong>HỌC TẬP TỐT · RÈN LUYỆN TỐT · HOÀN THÀNH NHIỆM VỤ</strong></p>
+        </div><script>window.onload=function(){window.print()}<\/script></body></html>`);
+        w.document.close();
+    };
+
+    window.moMiniGameBBB11 = dashboard;
+
+})();
+
+/* ===== MINI GAME BBB11 ===== */
+
+window.miniGamePage = function () {
+    return `
+        <section class="bbb11-game-page">
+            <h2>
+                <i class="fa-solid fa-gamepad"></i>
+                MINI GAME BBB11
+            </h2>
+
+            <p>
+                Khu huấn luyện mô phỏng, học tập lịch sử
+                và rèn luyện kỹ năng ra quyết định.
+            </p>
+
+            <div class="bbb11-game-actions">
+                <button type="button"
+                        class="menu-btn"
+                        onclick="moGameNgoaiBBB11()">
+                    <i class="fa-solid fa-up-right-from-square"></i>
+                    Mở game
+                </button>
+            </div>
+
+            <div class="bbb11-game-frame">
+                <iframe
+                    src="https://giaimalichsu.thuvienquandoi.vn"
+                    title="Mini game BBB11"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    `;
+};
+
+window.moGameNgoaiBBB11 = function () {
+    window.open(
+        "https://giaimalichsu.thuvienquandoi.vn",
+        "_blank",
+        "noopener,noreferrer"
+    );
+};
+
+window.moMiniGameBBB11 = function () {
+    if (typeof window.showPage !== "function") {
+        alert("Lỗi: Không tìm thấy hàm showPage().");
+        return;
+    }
+
+    window.showPage("minigame");
+};
+
+window.moGameNgoaiBBB11 = function () {
+    window.open(
+        "https://giaimalichsu.thuvienquandoi.vn",
+        "_blank",
+        "noopener,noreferrer"
+    );
 };
 
 })();
