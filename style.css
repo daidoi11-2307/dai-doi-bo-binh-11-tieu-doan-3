@@ -16105,305 +16105,186 @@ body .manual-app #manualReader {
     }
 }
 
+/* =====================================
+   BBB11 - TOI UU GIAO DIEN DIEN THOAI
+   PHAN 1: BO CUC TONG THE
+===================================== */
 
-/* ==========================================
-   BBB11 - RESPONSIVE TOÀN BỘ GIAO DIỆN MOBILE
-   Áp dụng cho Android, iPhone và máy tính bảng
-   Dán ở CUỐI file style.css
-   ========================================== */
+@media screen and (max-width: 700px) {
 
-@media screen and (max-width: 768px) {
-
-    /* 1. Thiết lập kích thước chung */
-    *,
-    *::before,
-    *::after {
+    * {
         box-sizing: border-box;
     }
 
-    html {
-        width: 100%;
-        max-width: 100%;
-        font-size: 14px;
-        -webkit-text-size-adjust: 100%;
-    }
-
+    html,
     body {
         width: 100%;
         max-width: 100%;
-        margin: 0;
         overflow-x: hidden;
-        font-size: 14px;
-        line-height: 1.45;
     }
 
-    /* 2. Khu vực ứng dụng sau đăng nhập */
-    .app,
-    #app,
-    #homePage,
-    #functionPage,
-    .main-layout,
-    .app-container {
-        max-width: 100%;
-        min-width: 0;
+    .app {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
     }
 
-    .main-content,
-    #mainContent,
+    .sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        max-height: 260px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+        margin: 0 !important;
+    }
+
     #pageContent {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        padding: 10px;
-        margin: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
     }
 
-    /* 3. Thanh tiêu đề */
-    .top-header,
-    .main-header,
-    header {
+    img,
+    iframe,
+    video {
         max-width: 100%;
-        padding: 9px 12px;
+    }
+}
+
+/* =====================================
+   PHAN 2: THU NHO MENU VA CHU
+===================================== */
+
+@media screen and (max-width: 700px) {
+
+    .menu-btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 42px !important;
+        padding: 10px 12px !important;
+        font-size: 14px !important;
+        text-align: left;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .top-header {
+        padding: 10px !important;
         gap: 8px;
         flex-wrap: wrap;
     }
 
     .top-header h1,
-    .top-header h2,
-    .main-header h1,
-    .main-header h2 {
-        font-size: 17px;
-        line-height: 1.35;
-        margin: 3px 0;
+    .top-header h2 {
+        font-size: 18px !important;
+        line-height: 1.4;
     }
 
-    /* 4. Menu chức năng */
-    .menu-btn {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        min-height: 40px;
-        padding: 9px 11px;
-        margin-bottom: 5px;
-        font-size: 13px;
+    .welcome {
+        font-size: 24px !important;
         line-height: 1.4;
-        white-space: normal;
         overflow-wrap: anywhere;
     }
 
-    .menu-btn i {
-        font-size: 14px;
-        margin-right: 6px;
+    .sidebar h1,
+    .sidebar h2 {
+        font-size: 18px !important;
     }
 
-    /* 5. Thu gọn tiêu đề các trang */
-    h1 {
-        font-size: 20px;
-        line-height: 1.35;
-    }
-
-    h2 {
-        font-size: 18px;
-        line-height: 1.4;
-    }
-
-    h3 {
-        font-size: 16px;
-        line-height: 1.4;
-    }
-
-    h4 {
-        font-size: 14px;
-    }
-
-    /* 6. Thẻ thống kê và bảng điều khiển */
-    .dashboard,
-    .dashboard-grid,
-    .stats-container,
-    .card-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .stat-card,
-    .dashboard-card,
-    .function-card,
-    .card {
-        min-width: 0;
-        max-width: 100%;
-        padding: 10px;
-        border-radius: 10px;
-    }
-
-    .stat-card h2,
-    .stat-card h3,
-    .dashboard-card h3 {
-        font-size: 15px;
-    }
-
-    .stat-card p,
-    .dashboard-card p {
-        font-size: 12px;
-    }
-
-    /* 7. Biểu mẫu nhập dữ liệu */
+    button,
     input,
     select,
     textarea {
-        width: 100%;
         max-width: 100%;
-        min-width: 0;
-        min-height: 38px;
-        padding: 8px 10px;
-        font-size: 14px;
-        border-radius: 6px;
-    }
-
-    textarea {
-        min-height: 80px;
-    }
-
-    button:not(.menu-btn) {
-        max-width: 100%;
-        min-height: 36px;
-        padding: 8px 11px;
-        font-size: 13px;
-    }
-
-    /* 8. Bảng thành viên, điểm danh, thi đua */
-    .table-container,
-    .table-responsive,
-    .overflow-x-auto {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-        max-width: 100%;
-        font-size: 12px;
-        border-collapse: collapse;
-    }
-
-    th,
-    td {
-        padding: 6px;
-        overflow-wrap: anywhere;
-    }
-
-    /* 9. Hình ảnh và nội dung đa phương tiện */
-    img,
-    video,
-    iframe {
-        max-width: 100%;
-    }
-
-    img {
-        height: auto;
-    }
-
-    iframe,
-    video {
-        display: block;
-    }
-
-    /* 10. Khoảng cách giữa các khu vực */
-    .section,
-    .content-section,
-    .panel {
-        max-width: 100%;
-        padding: 10px;
-        margin-bottom: 10px;
-    }
-
-    /* 11. Hộp thoại và cửa sổ nổi */
-    .modal,
-    .modal-content,
-    .popup,
-    .dialog {
-        width: calc(100% - 24px);
-        max-width: 440px;
-        margin-left: auto;
-        margin-right: auto;
-        padding: 14px;
     }
 }
 
-/* ==========================================
-   ĐIỆN THOẠI NHỎ: RỘNG 480PX TRỞ XUỐNG
-   ========================================== */
+/* =====================================
+   PHAN 3: THE CHUC NANG
+===================================== */
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 700px) {
 
-    html {
-        font-size: 13px;
+    .card-grid,
+    .dashboard-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
     }
 
-    body {
-        font-size: 13px;
+    .card {
+        min-width: 0 !important;
+        min-height: 125px !important;
+        padding: 12px !important;
+        overflow-wrap: anywhere;
     }
 
-    .main-content,
-    #mainContent,
+    .card h3 {
+        font-size: 14px !important;
+        line-height: 1.4;
+    }
+
+    .card p {
+        font-size: 12px !important;
+        line-height: 1.5;
+    }
+
+    .card i {
+        font-size: 24px !important;
+    }
+}
+
+/* =====================================
+   PHAN 4: DIEN THOAI MAN HINH NHO
+===================================== */
+
+@media screen and (max-width: 420px) {
+
+    .main-content {
+        padding: 8px !important;
+    }
+
     #pageContent {
-        padding: 8px;
+        padding: 8px !important;
     }
 
-    .top-header,
-    .main-header {
-        padding: 8px 10px;
+    .card-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
     }
 
-    .top-header h1,
-    .top-header h2,
-    .main-header h1,
-    .main-header h2 {
-        font-size: 15px;
+    .card {
+        min-height: 110px !important;
+        padding: 9px !important;
     }
 
-    h1 {
-        font-size: 18px;
+    .card h3 {
+        font-size: 13px !important;
     }
 
-    h2 {
-        font-size: 16px;
-    }
-
-    h3 {
-        font-size: 14px;
+    .card p {
+        font-size: 11px !important;
     }
 
     .menu-btn {
-        min-height: 36px;
-        padding: 8px 9px;
-        font-size: 12px;
+        font-size: 13px !important;
+        padding: 9px !important;
     }
 
-    .dashboard,
-    .dashboard-grid,
-    .stats-container,
-    .card-container {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 7px;
-    }
-
-    .stat-card,
-    .dashboard-card,
-    .function-card,
-    .card {
-        padding: 9px;
-    }
-
-    input,
-    select,
-    textarea {
-        font-size: 14px;
-    }
-
-    th,
-    td {
-        padding: 5px;
-        font-size: 11px;
+    .sidebar {
+        max-height: 240px;
     }
 }
