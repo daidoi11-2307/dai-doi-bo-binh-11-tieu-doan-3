@@ -16438,3 +16438,161 @@ body .manual-app #manualReader {
         font-size: 9px !important;
     }
 }
+
+/* BBB11 - CHE DO SIEU NHO CHO DIEN THOAI */
+
+@media screen and (max-width: 700px) {
+
+    html {
+        font-size: 10px !important;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .app,
+    .main-content,
+    #pageContent,
+    #homePage,
+    #functionPage {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 4px !important;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        max-height: 130px !important;
+        padding: 4px !important;
+        overflow-y: auto !important;
+    }
+
+    .menu-btn {
+        min-height: 26px !important;
+        height: auto !important;
+        padding: 4px 6px !important;
+        margin: 2px 0 !important;
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+    }
+
+    .top-header {
+        padding: 4px !important;
+        margin: 0 !important;
+        gap: 4px !important;
+    }
+
+    .top-header h1,
+    .top-header h2,
+    .sidebar h1,
+    .sidebar h2 {
+        font-size: 12px !important;
+        margin: 3px 0 !important;
+    }
+
+    .welcome {
+        font-size: 15px !important;
+        margin: 4px 0 !important;
+    }
+
+    .card-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+    }
+
+    .card {
+        min-height: 65px !important;
+        padding: 5px !important;
+        margin: 0 !important;
+    }
+
+    .card h3 {
+        font-size: 10px !important;
+        margin: 3px 0 !important;
+    }
+
+    .card p {
+        font-size: 9px !important;
+        margin: 2px 0 !important;
+    }
+
+    .card i {
+        font-size: 16px !important;
+    }
+
+    #pageContent h1 {
+        font-size: 16px !important;
+    }
+
+    #pageContent h2 {
+        font-size: 14px !important;
+    }
+
+    #pageContent h3 {
+        font-size: 12px !important;
+    }
+
+    #pageContent p,
+    #pageContent label {
+        font-size: 11px !important;
+    }
+
+    input,
+    select,
+    textarea,
+    #pageContent button {
+        font-size: 11px !important;
+        padding: 5px !important;
+    }
+
+    img,
+    iframe,
+    video {
+        max-width: 100% !important;
+    }
+
+    table {
+        display: block !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        font-size: 9px !important;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .sidebar {
+        max-height: 110px !important;
+    }
+
+    .main-content,
+    #pageContent {
+        padding: 3px !important;
+    }
+
+    .menu-btn {
+        font-size: 9px !important;
+        padding: 3px 5px !important;
+    }
+
+    .card {
+        min-height: 55px !important;
+        padding: 4px !important;
+    }
+
+    .card h3 {
+        font-size: 9px !important;
+    }
+
+    .card p {
+        font-size: 8px !important;
+    }
+}
