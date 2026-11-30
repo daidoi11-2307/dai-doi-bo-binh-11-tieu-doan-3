@@ -16288,3 +16288,153 @@ body .manual-app #manualReader {
         max-height: 240px;
     }
 }
+
+/* BBB11 - GIAO DIEN DIEN THOAI NHO NHAT */
+
+@media screen and (max-width: 700px) {
+
+    html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        font-size: 12px !important;
+    }
+
+    .app {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-height: 180px !important;
+        overflow-y: auto !important;
+        padding: 6px !important;
+    }
+
+    .main-content {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px !important;
+        margin: 0 !important;
+    }
+
+    #pageContent {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px !important;
+        margin: 0 !important;
+    }
+
+    .menu-btn {
+        width: 100% !important;
+        min-height: 32px !important;
+        padding: 6px 8px !important;
+        margin: 3px 0 !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+    }
+
+    .top-header {
+        padding: 6px !important;
+        gap: 5px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .top-header h1,
+    .top-header h2,
+    .sidebar h1,
+    .sidebar h2 {
+        font-size: 14px !important;
+        line-height: 1.3 !important;
+    }
+
+    .welcome {
+        font-size: 18px !important;
+        line-height: 1.3 !important;
+    }
+
+    .card-grid,
+    .dashboard-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .card {
+        min-width: 0 !important;
+        min-height: 85px !important;
+        padding: 7px !important;
+        margin: 0 !important;
+    }
+
+    .card h3 {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+    }
+
+    .card p {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+
+    .card i {
+        font-size: 18px !important;
+    }
+
+    input, select, textarea, button {
+        max-width: 100% !important;
+        font-size: 12px !important;
+    }
+
+    table {
+        display: block !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        font-size: 10px !important;
+    }
+
+    img, iframe, video {
+        max-width: 100% !important;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .sidebar {
+        max-height: 150px !important;
+    }
+
+    .main-content,
+    #pageContent {
+        padding: 4px !important;
+    }
+
+    .menu-btn {
+        font-size: 10px !important;
+        padding: 5px !important;
+    }
+
+    .card-grid,
+    .dashboard-grid {
+        gap: 4px !important;
+    }
+
+    .card {
+        min-height: 75px !important;
+        padding: 5px !important;
+    }
+
+    .card h3 {
+        font-size: 10px !important;
+    }
+
+    .card p {
+        font-size: 9px !important;
+    }
+}
