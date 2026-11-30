@@ -16104,3 +16104,306 @@ body .manual-app #manualReader {
         align-items: flex-start;
     }
 }
+
+
+/* ==========================================
+   BBB11 - RESPONSIVE TOÀN BỘ GIAO DIỆN MOBILE
+   Áp dụng cho Android, iPhone và máy tính bảng
+   Dán ở CUỐI file style.css
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* 1. Thiết lập kích thước chung */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        width: 100%;
+        max-width: 100%;
+        font-size: 14px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        overflow-x: hidden;
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    /* 2. Khu vực ứng dụng sau đăng nhập */
+    .app,
+    #app,
+    #homePage,
+    #functionPage,
+    .main-layout,
+    .app-container {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .main-content,
+    #mainContent,
+    #pageContent {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 10px;
+        margin: 0;
+    }
+
+    /* 3. Thanh tiêu đề */
+    .top-header,
+    .main-header,
+    header {
+        max-width: 100%;
+        padding: 9px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .top-header h1,
+    .top-header h2,
+    .main-header h1,
+    .main-header h2 {
+        font-size: 17px;
+        line-height: 1.35;
+        margin: 3px 0;
+    }
+
+    /* 4. Menu chức năng */
+    .menu-btn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 40px;
+        padding: 9px 11px;
+        margin-bottom: 5px;
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .menu-btn i {
+        font-size: 14px;
+        margin-right: 6px;
+    }
+
+    /* 5. Thu gọn tiêu đề các trang */
+    h1 {
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    h2 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    h3 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    h4 {
+        font-size: 14px;
+    }
+
+    /* 6. Thẻ thống kê và bảng điều khiển */
+    .dashboard,
+    .dashboard-grid,
+    .stats-container,
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .function-card,
+    .card {
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .stat-card h2,
+    .stat-card h3,
+    .dashboard-card h3 {
+        font-size: 15px;
+    }
+
+    .stat-card p,
+    .dashboard-card p {
+        font-size: 12px;
+    }
+
+    /* 7. Biểu mẫu nhập dữ liệu */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    textarea {
+        min-height: 80px;
+    }
+
+    button:not(.menu-btn) {
+        max-width: 100%;
+        min-height: 36px;
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    /* 8. Bảng thành viên, điểm danh, thi đua */
+    .table-container,
+    .table-responsive,
+    .overflow-x-auto {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        max-width: 100%;
+        font-size: 12px;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    /* 9. Hình ảnh và nội dung đa phương tiện */
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    img {
+        height: auto;
+    }
+
+    iframe,
+    video {
+        display: block;
+    }
+
+    /* 10. Khoảng cách giữa các khu vực */
+    .section,
+    .content-section,
+    .panel {
+        max-width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* 11. Hộp thoại và cửa sổ nổi */
+    .modal,
+    .modal-content,
+    .popup,
+    .dialog {
+        width: calc(100% - 24px);
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 14px;
+    }
+}
+
+/* ==========================================
+   ĐIỆN THOẠI NHỎ: RỘNG 480PX TRỞ XUỐNG
+   ========================================== */
+
+@media screen and (max-width: 480px) {
+
+    html {
+        font-size: 13px;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    .main-content,
+    #mainContent,
+    #pageContent {
+        padding: 8px;
+    }
+
+    .top-header,
+    .main-header {
+        padding: 8px 10px;
+    }
+
+    .top-header h1,
+    .top-header h2,
+    .main-header h1,
+    .main-header h2 {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    h3 {
+        font-size: 14px;
+    }
+
+    .menu-btn {
+        min-height: 36px;
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    .dashboard,
+    .dashboard-grid,
+    .stats-container,
+    .card-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .function-card,
+    .card {
+        padding: 9px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 5px;
+        font-size: 11px;
+    }
+}
