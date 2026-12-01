@@ -19746,3 +19746,62 @@ body {
         line-height: 1.35 !important;
     }
 }
+/* Tách hàng nút hành động và thanh zoom cho gọn */
+.res-panel-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resolution-zoom-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.04);
+    flex-wrap: wrap;
+}
+
+.resolution-zoom-toolbar input[type="range"] {
+    flex: 1 1 110px;
+    min-width: 90px;
+}
+
+@media (max-width: 768px) {
+    .resolution-app .manual-banner-image {
+        max-height: 160px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+        border-radius: 10px !important;
+    }
+
+    .resolution-app .res-iframe {
+        width: 100% !important;
+        height: 55vh !important;
+        min-height: 300px !important;
+    }
+
+    /* Chế độ phóng to khung đọc phủ kín màn hình điện thoại */
+    .resolution-app .res-panel-expanded {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        z-index: 9999 !important;
+        overflow-y: auto !important;
+        background: #ffffff !important;
+        padding: 12px !important;
+    }
+
+    .resolution-app .res-panel-expanded .res-iframe {
+        height: 62vh !important;
+        min-height: 360px !important;
+    }
+}
