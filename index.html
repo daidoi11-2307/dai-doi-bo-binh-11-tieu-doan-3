@@ -90,21 +90,10 @@
 <div class="app">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar menu-collapsed">
-    <h2 class="sidebar-title">
-        <span>
+    <aside class="sidebar">
+        <h2 class="sidebar-title">
             <i class="fa-solid fa-bars"></i> DANH MỤC
-        </span>
-
-        <button
-            type="button"
-            class="sidebar-toggle"
-            onclick="toggleMenuBBB11()"
-            aria-expanded="false"
-        >
-            MỞ
-        </button>
-    </h2>
+        </h2>
 
         <div class="menu-heading">QUẢN TRỊ HỆ THỐNG</div>
 
@@ -500,7 +489,18 @@
 <script src="bac.js"></script>
 
 <script src="./ai-assistant.js" defer></script>
+<script>
+function togglePdfExpand() {
+    const box = document.getElementById('pdfBoxContainer');
+    const toolbar = document.querySelector('.pdf-toolbar');
+    if (!box || !toolbar) return;
 
+    const isExpanding = !box.classList.contains('expanded');
+    box.classList.toggle('expanded', isExpanding);
+    toolbar.classList.toggle('expanded-bar', isExpanding);
+    document.body.style.overflow = isExpanding ? 'hidden' : '';
+}
+</script>
 </body>
 </html>
 
