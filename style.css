@@ -19525,4 +19525,71 @@ body .manual-app #manualReader {
         min-height: 400px;
     }
 }
+/* SỬA KHUNG ĐỌC NGHỊ QUYẾT TRÊN ĐIỆN THOẠI */
+@media screen and (max-width: 600px) {
+    #bbb11ResolutionPage {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    #bbb11ResolutionPage * {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    #bbb11ResolutionPage iframe {
+        display: block;
+        width: 100% !important;
+        height: 75vh !important;
+        border: none;
+    }
+
+    #bbb11ResolutionPage img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    #bbb11ResolutionPage p,
+    #bbb11ResolutionPage h2,
+    #bbb11ResolutionPage h3 {
+        overflow-wrap: anywhere;
+    }
+}
+/* BBB11 - PHÓNG TO KHUNG XEM VIDEO TRUYỀN THỐNG */
+#bbb11ResolutionPage .video-container,
+#bbb11ResolutionPage .video-wrapper,
+#bbb11ResolutionPage .traditional-video,
+#bbb11ResolutionPage .video-box {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Khung video YouTube */
+#bbb11ResolutionPage iframe,
+#pageContent iframe {
+    max-width: 100%;
+}
+
+/* Giao diện điện thoại */
+@media screen and (max-width: 600px) {
+    #bbb11ResolutionPage .video-container,
+    #bbb11ResolutionPage .video-wrapper,
+    #bbb11ResolutionPage .traditional-video,
+    #bbb11ResolutionPage .video-box {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+
+    #bbb11ResolutionPage iframe,
+    #pageContent .video-container iframe,
+    #pageContent .video-wrapper iframe {
+        display: block;
+        width: 100% !important;
+        height: 56.25vw !important;
+        min-height: 220px !important;
+        max-height: 75vh;
+    }
+}
 
