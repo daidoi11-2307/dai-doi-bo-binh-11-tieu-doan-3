@@ -1558,11 +1558,17 @@ if (page === "accounts") {
     return;
 }
 
+
         // NGHỊ QUYẾT
         if (page === "resolution") {
-            hienThiTaiLieuNghiQuyet();
+            if (typeof window.hienThiCanhBaoNghiQuyet === "function") {
+                window.hienThiCanhBaoNghiQuyet();
+            } else {
+                console.error(
+                    "BBB11: Chưa tải được hàm cảnh báo nghị quyết."
+                );
+            }
         }
-
 
     } catch (error) {
         console.error("Lỗi tải trang:", error);
@@ -1605,11 +1611,9 @@ functionPage.classList.remove("hidden");
     if (page === "gallery") {
         loadGallery();
     }
-
-    if (page === "resolution") {
-        // Danh sách nghị quyết đã hiển thị trực tiếp
-        // Không cần tìm kiếm hoặc thêm tài liệu.
-    }
+if (page === "resolution") {
+    hienThiCanhBaoNghiQuyet();
+}
 
     if (page === "accounts") {
         hienThiTaiKhoan();
@@ -1629,6 +1633,8 @@ functionPage.classList.remove("hidden");
     if (page === "binhdanhocvuso") {
     pageContent.innerHTML = window.binhDanHocVuSoPage();
 }
+
+
 
     if (page === "ranking") {
         hienThiNganHangQuiz();
@@ -1662,69 +1668,297 @@ function taoTrang(tieuDe, moTa) {
 
 
 function adminPage() {
+    const ngay = new Date().toLocaleDateString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
     return `
-        <div class="page-box">
+        <div class="page-box admin-hub">
 
-            <h2>BẢNG ĐIỀU KHIỂN QUẢN TRỊ BBB11</h2>
+            <!-- BANNER ĐƠN VỊ -->
+            <section class="bbb-hero">
+                <div class="bbb-hero-glow"></div>
 
-            <p>Tổng quan tình hình quản lý Đại đội 11.</p>
+                <div class="bbb-hero-top">
+                    <div class="bbb-emblem">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
 
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-users"></i>
-                    <h3 id="adminMembers">0</h3>
-                    <p>Tổng thành viên</p>
+                    <div class="bbb-status">
+                        <span class="bbb-live-dot"></span>
+                        HỆ THỐNG ĐANG HOẠT ĐỘNG
+                    </div>
                 </div>
 
-                <div class="stat-card">
-                    <i class="fa-solid fa-calendar-check"></i>
-                    <h3 id="adminPresent">0</h3>
-                    <p>Có mặt hôm nay</p>
+                <div class="bbb-hero-content">
+                    <p class="bbb-eyebrow">
+                        HỆ THỐNG GIÁO DỤC CHÍNH TRỊ
+                    </p>
+
+                    <h1 class="bbb-animated-title">
+                        TIỂU ĐOÀN 3
+                    </h1>
+
+                    <h2 class="bbb-unit-name">
+                        ĐẠI ĐỘI 11
+                    </h2>
+
+                    <div class="bbb-gold-line"></div>
+
+                    <p class="bbb-hero-subtitle">
+                        KỶ LUẬT · TRÁCH NHIỆM · ĐOÀN KẾT · TIẾN BỘ
+                    </p>
+
+                    <p class="bbb-hero-date">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        ${ngay}
+                    </p>
                 </div>
 
-                <div class="stat-card">
-                    <i class="fa-solid fa-calendar-days"></i>
-                    <h3 id="adminActivities">0</h3>
-                    <p>Tổng hoạt động</p>
+                <div class="bbb-hero-decoration">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
                 </div>
+            </section>
 
-                <div class="stat-card">
-                    <i class="fa-solid fa-music"></i>
-                    <h3 id="adminMusic">0</h3>
-                    <p>Bài hát</p>
+            <!-- DÒNG CHỮ CHUYỂN ĐỘNG -->
+            <div class="bbb-marquee">
+                <div class="bbb-marquee-track">
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        CHỦ ĐỘNG HỌC TẬP
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        RÈN LUYỆN KỶ LUẬT
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-trophy"></i>
+                        THI ĐUA QUYẾT THẮNG
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-flag"></i>
+                        XÂY DỰNG ĐƠN VỊ VỮNG MẠNH
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        CHỦ ĐỘNG HỌC TẬP
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        RÈN LUYỆN KỶ LUẬT
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-trophy"></i>
+                        THI ĐUA QUYẾT THẮNG
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-flag"></i>
+                        XÂY DỰNG ĐƠN VỊ VỮNG MẠNH
+                    </span>
                 </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-book"></i>
-                    <h3 id="adminQuestions">0</h3>
-                    <p>Câu hỏi tuần</p>
-                </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-trophy"></i>
-                    <h3 id="adminScores">0</h3>
-                    <p>Lượt chấm thi đua</p>
-                </div>
-
             </div>
 
-            <h3>THÔNG TIN HỆ THỐNG</h3>
+            <!-- THÔNG TIN ĐƠN VỊ -->
+            <section class="bbb-unit-section">
+                <div class="bbb-section-heading">
+                    <div>
+                        <span class="bbb-section-kicker">
+                            UNIT OVERVIEW
+                        </span>
+                        <h2>THÔNG TIN ĐƠN VỊ</h2>
+                    </div>
 
-            <div class="notice-card">
-                <p>Hệ thống: BBB11 - ĐẠI ĐỘI 11</p>
-                <p>Trạng thái: Đang hoạt động</p>
-                <p id="adminDate"></p>
-            </div>
+                    <i class="fa-solid fa-building-shield"></i>
+                </div>
 
-            <button class="action-button"
-                onclick="capNhatBangDieuKhien()">
-                LÀM MỚI THỐNG KÊ
-            </button>
+                <div class="bbb-unit-grid">
+
+                    <div class="bbb-unit-card">
+                        <div class="bbb-unit-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div>
+                            <span>ĐƠN VỊ</span>
+                            <h3>ĐẠI ĐỘI 11</h3>
+                            <p>Trực thuộc Tiểu đoàn 3</p>
+                        </div>
+                    </div>
+
+                    <div class="bbb-unit-card">
+                        <div class="bbb-unit-icon">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div>
+                            <span>TRỌNG TÂM</span>
+                            <h3>HỌC TẬP</h3>
+                            <p>Giáo dục chính trị và rèn luyện</p>
+                        </div>
+                    </div>
+
+                    <div class="bbb-unit-card">
+                        <div class="bbb-unit-icon">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <span>PHONG TRÀO</span>
+                            <h3>THI ĐUA</h3>
+                            <p>Phấn đấu hoàn thành nhiệm vụ</p>
+                        </div>
+                    </div>
+
+                    <div class="bbb-unit-card">
+                        <div class="bbb-unit-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <span>NỀN TẢNG</span>
+                            <h3>BBB11 DIGITAL</h3>
+                            <p>Quản lý và học tập trực tuyến</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 9 Ô CHỨC NĂNG -->
+            <section class="bbb-functions-section">
+                <div class="bbb-section-heading">
+                    <div>
+                        <span class="bbb-section-kicker">
+                            DIGITAL COMMAND CENTER
+                        </span>
+                        <h2>TRUNG TÂM CHỨC NĂNG</h2>
+                        <p>Chọn chức năng để bắt đầu sử dụng hệ thống</p>
+                    </div>
+
+                    <i class="fa-solid fa-table-cells-large"></i>
+                </div>
+
+                <div class="admin-hub-grid">
+
+                    <button type="button"
+                        class="admin-hub-card hub-red"
+                        onclick="showPage('manual')">
+                        <i class="fa-solid fa-star"></i>
+                        <h3>CẨM NANG NGƯỜI LÍNH</h3>
+                        <p>Tài liệu học tập</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-orange"
+                        onclick="showPage('resolution')">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>HỌC TẬP NGHỊ QUYẾT</h3>
+                        <p>Văn kiện và tài liệu</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-purple"
+                        onclick="showPage('news')">
+                        <i class="fa-solid fa-newspaper"></i>
+                        <h3>ĐỌC BÁO VÀ NGHE TIN</h3>
+                        <p>Thời sự - Tin tức</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-green"
+                        onclick="showPage('music')">
+                        <i class="fa-solid fa-music"></i>
+                        <h3>KHO TÀNG ÂM NHẠC</h3>
+                        <p>Bài hát truyền thống</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-blue"
+                        onclick="showPage('quiz')">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <h3>ĐẤU TRƯỜNG TRI THỨC</h3>
+                        <p>Thử thách kiến thức, chinh phục cấp độ</p>
+                        <span class="hub-open">THAM GIA
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-teal"
+                        onclick="showPage('education')">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>GIÁO DỤC CHÍNH TRỊ</h3>
+                        <p>Tài liệu giáo dục</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-crimson"
+                        onclick="showPage('bac')">
+                        <i class="fa-solid fa-sun"></i>
+                        <h3>LỜI BÁC HỒ DẠY</h3>
+                        <p>Học tập và làm theo</p>
+                        <span class="hub-open">KHÁM PHÁ
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-amber"
+                        onclick="showPage('question')">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <h3>MỖI TUẦN MỘT CÂU HỎI</h3>
+                        <p>Hỏi đáp kiến thức</p>
+                        <span class="hub-open">TRẢ LỜI NGAY
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <button type="button"
+                        class="admin-hub-card hub-violet"
+                        onclick="showPage('score')">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <h3>CHẤM ĐIỂM THI ĐUA</h3>
+                        <p>Thống kê điểm</p>
+                        <span class="hub-open">XEM CHI TIẾT
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- CHÂN TRANG -->
+            <footer class="bbb-modern-footer">
+                <div class="bbb-footer-symbol">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <strong>BBB11 DIGITAL</strong>
+                    <p>ĐOÀN KẾT - KỶ LUẬT - TRÁCH NHIỆM - TIẾN BỘ</p>
+                </div>
+            </footer>
 
         </div>
     `;
 }
+
 
 // CẬP NHẬT THỐNG KÊ QUẢN TRỊ
 function capNhatBangDieuKhien() {
@@ -1817,273 +2051,1472 @@ function membersPage() {
 
 
 
-function attendancePage() {
-    return `
-        <div class="page-box">
 
-            <h2>QUẢN LÝ ĐIỂM DANH BBB11</h2>
+/* ==========================================
+   BBB11 - THỰC HÀNH CÔNG NGHỆ SỐ
+   Giữ tên attendancePage để tương thích menu cũ
+========================================== */
 
-            <p>Theo dõi quân số và tình hình tham gia của Đại đội 11.</p>
-
-            <div class="list-item">
-                <h3>ĐIỂM DANH THÀNH VIÊN</h3>
-
-                <label>Ngày điểm danh:</label>
-                <input type="date" id="attendanceDate">
-
-                <button class="action-button"
-                    onclick="taiDanhSachDiemDanh()">
-                    TẢI DANH SÁCH THÀNH VIÊN
-                </button>
-
-                <div id="attendanceMembers"></div>
-
-                <button class="action-button"
-                    onclick="luuDiemDanh()">
-                    LƯU ĐIỂM DANH
-                </button>
-            </div>
-
-            <h3>THỐNG KÊ QUÂN SỐ</h3>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3 id="attTotal">0</h3>
-                    <p>Tổng thành viên</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3 id="attPresent">0</h3>
-                    <p>Có mặt</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3 id="attAbsent">0</h3>
-                    <p>Vắng mặt</p>
-                </div>
-
-                <div class="stat-card">
-                    <h3 id="attLeave">0</h3>
-                    <p>Nghỉ phép / công tác</p>
-                </div>
-            </div>
-
-            <h3>LỊCH SỬ ĐIỂM DANH</h3>
-
-            <input type="date"
-                id="attendanceHistoryDate"
-                onchange="hienThiLichSuDiemDanh()">
-
-            <div id="attendanceHistory"></div>
-
-        </div>
-    `;
-}
-
-// LẤY DANH SÁCH THÀNH VIÊN
-function layThanhVienDiemDanh() {
-    return docDuLieu("bbb11_thanhvien");
-}
-
-// LẤY DỮ LIỆU ĐIỂM DANH
-function layDuLieuDiemDanh() {
-    return docDuLieu("bbb11_attendance");
-}
-
-// TẢI DANH SÁCH
-function taiDanhSachDiemDanh() {
-
-    const khung = document.getElementById("attendanceMembers");
-    const date = document.getElementById("attendanceDate").value;
-
-    if (!date) {
-        alert("Vui lòng chọn ngày điểm danh!");
-        return;
+const bbb11DigitalLessons = [
+    {
+        id: "internet",
+        icon: "fa-globe",
+        title: "Khai thác Internet",
+        level: "Cơ bản",
+        duration: "10 phút",
+        description: "Thực hành tìm kiếm và đánh giá thông tin trên mạng.",
+        steps: [
+            "Mở trình duyệt web trên máy tính hoặc điện thoại.",
+            "Tìm kiếm một thông tin bằng từ khóa cụ thể.",
+            "Đối chiếu thông tin với ít nhất hai nguồn đáng tin cậy.",
+            "Kiểm tra ngày đăng, tác giả và nguồn xuất bản."
+        ],
+        question: "Khi tìm thấy một thông tin quan trọng trên mạng, bạn nên làm gì?",
+        options: [
+            "Chia sẻ ngay cho mọi người",
+            "Kiểm tra nguồn và đối chiếu thông tin",
+            "Tin ngay nếu tiêu đề hấp dẫn"
+        ],
+        answer: 1,
+        explanation: "Cần kiểm tra nguồn, thời điểm đăng và đối chiếu thông tin trước khi sử dụng."
+    },
+    {
+        id: "security",
+        icon: "fa-shield-halved",
+        title: "An toàn thông tin",
+        level: "Quan trọng",
+        duration: "10 phút",
+        description: "Nhận biết lừa đảo, bảo vệ tài khoản và dữ liệu cá nhân.",
+        steps: [
+            "Kiểm tra địa chỉ người gửi và đường link đáng ngờ.",
+            "Sử dụng mật khẩu dài, riêng biệt cho từng tài khoản.",
+            "Bật xác thực hai yếu tố khi có thể.",
+            "Không cung cấp mật khẩu hoặc mã OTP cho người khác.",
+            "Báo cáo đường link đáng ngờ theo quy định của đơn vị."
+        ],
+        question: "Một người lạ yêu cầu bạn gửi mã OTP để xác minh tài khoản. Bạn nên làm gì?",
+        options: [
+            "Gửi ngay để tránh bị khóa tài khoản",
+            "Chỉ gửi nếu người đó biết họ tên mình",
+            "Không cung cấp mã và xác minh qua kênh chính thức"
+        ],
+        answer: 2,
+        explanation: "Không chia sẻ mã OTP. Hãy xác minh yêu cầu qua kênh chính thức."
+    },
+    {
+        id: "office",
+        icon: "fa-file-lines",
+        title: "Soạn thảo và bảng tính",
+        level: "Thực hành",
+        duration: "15 phút",
+        description: "Rèn luyện kỹ năng tạo văn bản, bảng tính và báo cáo.",
+        steps: [
+            "Mở một công cụ soạn thảo văn bản.",
+            "Tạo văn bản có tiêu đề, nội dung và định dạng rõ ràng.",
+            "Tạo bảng tính gồm các cột STT, Họ tên và Kết quả.",
+            "Thử sử dụng công thức SUM để tính tổng.",
+            "Lưu tệp vào đúng vị trí và đặt tên dễ nhận biết."
+        ],
+        question: "Trong bảng tính, hàm SUM dùng để làm gì?",
+        options: [
+            "Tính tổng các giá trị",
+            "Chèn hình ảnh",
+            "Thay đổi kiểu chữ"
+        ],
+        answer: 0,
+        explanation: "SUM là hàm tính tổng các số trong vùng dữ liệu được chọn."
+    },
+    {
+        id: "ai",
+        icon: "fa-robot",
+        title: "Ứng dụng AI hiệu quả",
+        level: "Nâng cao",
+        duration: "15 phút",
+        description: "Thực hành đặt câu lệnh rõ ràng và kiểm chứng kết quả AI.",
+        steps: [
+            "Xác định mục tiêu cần giải quyết.",
+            "Viết yêu cầu rõ ràng, nêu bối cảnh và định dạng mong muốn.",
+            "Đọc lại câu trả lời và kiểm tra các dữ kiện quan trọng.",
+            "Không nhập tài liệu mật hoặc dữ liệu cá nhân nhạy cảm.",
+            "Chỉnh sửa kết quả và chịu trách nhiệm về nội dung sử dụng."
+        ],
+        question: "Khi AI đưa ra một thông tin quan trọng, bạn nên làm gì?",
+        options: [
+            "Sử dụng ngay mà không cần kiểm tra",
+            "Kiểm chứng thông tin bằng nguồn đáng tin cậy",
+            "Cung cấp toàn bộ tài liệu mật để AI trả lời tốt hơn"
+        ],
+        answer: 1,
+        explanation: "AI có thể trả lời sai. Cần kiểm chứng thông tin và bảo vệ dữ liệu."
     }
+];
 
-    const members = layThanhVienDiemDanh();
-
-    if (!members.length) {
-        khung.innerHTML = "<p>Chưa có thành viên. Hãy thêm thành viên trước.</p>";
-        return;
-    }
-
-    const oldData = layDuLieuDiemDanh().filter(
-        item => item.date === date
-    );
-
-    khung.innerHTML = members.map(member => {
-
-        const old = oldData.find(
-            item => item.code === member.maSo
+function bbb11DigitalReadProgress() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("bbb11_digital_progress") || "[]"
         );
 
-        return `
-            <div class="list-item">
-
-                <strong>${escapeHTML(member.hoTen)}</strong>
-
-                <p>Mã số: ${escapeHTML(member.maSo)}</p>
-
-                <select class="attendance-status"
-                    data-code="${escapeHTML(member.maSo)}"
-                    data-name="${escapeHTML(member.hoTen)}">
-
-                    <option value="present"
-                        ${old?.status === "present" ? "selected" : ""}>
-                        Có mặt
-                    </option>
-
-                    <option value="absent"
-                        ${old?.status === "absent" ? "selected" : ""}>
-                        Vắng mặt
-                    </option>
-
-                    <option value="leave"
-                        ${old?.status === "leave" ? "selected" : ""}>
-                        Nghỉ phép
-                    </option>
-
-                    <option value="duty"
-                        ${old?.status === "duty" ? "selected" : ""}>
-                        Đi công tác
-                    </option>
-
-                </select>
-
-                <input class="attendance-note"
-                    data-code="${escapeHTML(member.maSo)}"
-                    placeholder="Lý do / ghi chú"
-                    value="${escapeHTML(old?.note || "")}">
-
-            </div>
-        `;
-    }).join("");
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
+    }
 }
 
-// LƯU ĐIỂM DANH
-function luuDiemDanh() {
+function bbb11DigitalSaveProgress(id) {
+    const completed = bbb11DigitalReadProgress();
 
-    const date = document.getElementById("attendanceDate").value;
+    if (!completed.includes(id)) {
+        completed.push(id);
 
-    if (!date) {
-        alert("Vui lòng chọn ngày!");
+        localStorage.setItem(
+            "bbb11_digital_progress",
+            JSON.stringify(completed)
+        );
+    }
+}
+
+
+/* ===========================================
+   BBB11 DIGITAL LAB - PHÒNG THỰC HÀNH SỐ
+   Chạy trên GitHub Pages, không cần backend
+=========================================== */
+
+function bbb11LabRead(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function bbb11LabSave(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+function bbb11LabEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function bbb11LabStats() {
+    return bbb11LabRead("bbb11_lab_stats", {
+        xp: 0,
+        completed: [],
+        scores: {}
+    });
+}
+
+function bbb11LabAward(id, points) {
+    const stats = bbb11LabStats();
+
+    if (!stats.completed.includes(id)) {
+        stats.completed.push(id);
+        stats.xp += points;
+    }
+
+    bbb11LabSave("bbb11_lab_stats", stats);
+}
+
+function attendancePage() {
+    const stats = bbb11LabStats();
+
+    const tasks = [
+        ["document", "fa-file-lines", "Xưởng văn bản",
+            "Tạo văn bản và xem trước báo cáo", 20],
+        ["data", "fa-table-cells", "Phòng dữ liệu",
+            "Nhập dữ liệu, tính toán và thống kê", 30],
+        ["cyber", "fa-shield-halved", "Phòng an ninh mạng",
+            "Xử lý tình huống lừa đảo mô phỏng", 20],
+        ["prompt", "fa-robot", "Xưởng sáng tạo AI",
+            "Tạo câu lệnh AI có cấu trúc", 20],
+        ["quiz", "fa-brain", "Thử thách kỹ năng số",
+            "Kiểm tra kiến thức tổng hợp", 10]
+    ];
+
+    const percent = Math.round(
+        stats.completed.length / tasks.length * 100
+    );
+
+    return `
+    <style>
+        .lab-shell {
+            color: var(--text-color, #e8eefc);
+            font-family: Arial, sans-serif;
+            padding: 12px 0 28px;
+        }
+        .lab-hero {
+            background: linear-gradient(120deg,#101a38,#173e70,#164e63);
+            border: 1px solid #345b85;
+            border-radius: 20px;
+            padding: 26px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .lab-eyebrow {
+            color: #67e8f9;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .lab-hero h2 { font-size: 27px; margin: 12px 0; }
+        .lab-hero p { line-height: 1.7; }
+        .lab-progress {
+            height: 9px;
+            background: #334155;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+        .lab-progress span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg,#22d3ee,#818cf8);
+            border-radius: 20px;
+        }
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+            gap: 14px;
+            margin: 16px 0 24px;
+        }
+        .lab-card {
+            border: 1px solid #334155;
+            background: var(--card-bg, #172033);
+            border-radius: 15px;
+            padding: 18px;
+            min-width: 0;
+        }
+        .lab-card h3 { margin: 12px 0 8px; }
+        .lab-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #173e70;
+            color: #67e8f9;
+            font-size: 21px;
+        }
+        .lab-muted { opacity: .75; line-height: 1.65; }
+        .lab-button {
+            background: #0e7490;
+            color: white;
+            border: 0;
+            padding: 11px 15px;
+            border-radius: 9px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+        .lab-button:hover { filter: brightness(1.2); }
+        .lab-button.secondary { background: #334155; }
+        .lab-input, .lab-area, .lab-select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--input-bg, #0f172a);
+            color: var(--text-color, #f1f5f9);
+            border: 1px solid #475569;
+            border-radius: 9px;
+            padding: 11px;
+            margin: 8px 0 14px;
+        }
+        .lab-area { min-height: 110px; resize: vertical; }
+        .lab-output {
+            background: #0b1220;
+            color: #dbeafe;
+            border: 1px solid #334155;
+            padding: 16px;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+            min-height: 65px;
+        }
+        .lab-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+        }
+        .lab-section { margin-top: 20px; }
+        .lab-table { width: 100%; border-collapse: collapse; }
+        .lab-table th, .lab-table td {
+            border-bottom: 1px solid #475569;
+            padding: 9px;
+            text-align: left;
+        }
+        .lab-table input { min-width: 65px; width: 90%; }
+        .lab-choice {
+            display: block;
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            margin: 9px 0;
+            cursor: pointer;
+        }
+        .lab-choice input { margin-right: 8px; }
+        .lab-badge {
+            display: inline-block;
+            background: #164e63;
+            color: #a5f3fc;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        @media(max-width:600px) {
+            .lab-hero { padding: 19px; }
+            .lab-hero h2 { font-size: 22px; }
+            .lab-card { padding: 14px; }
+        }
+    </style>
+
+    <div class="lab-shell">
+        <div class="lab-hero">
+            <div class="lab-eyebrow">BBB11 • DIGITAL SKILLS CENTER</div>
+            <h2>PHÒNG THỰC HÀNH CÔNG NGHỆ SỐ</h2>
+            <p>
+                Học bằng trải nghiệm. Làm sản phẩm thực tế.
+                Rèn kỹ năng số trong môi trường mô phỏng an toàn.
+            </p>
+            <span class="lab-badge">DIGITAL LAB 1.0</span>
+
+            <div style="margin-top:22px">
+                <strong>TIẾN ĐỘ RÈN LUYỆN: ${percent}%</strong>
+                <div class="lab-progress">
+                    <span style="width:${percent}%"></span>
+                </div>
+                <p>⭐ ${stats.xp} điểm kỹ năng
+                    · ${stats.completed.length}/${tasks.length} nhiệm vụ hoàn thành</p>
+            </div>
+
+            <button class="lab-button"
+                onclick="bbb11LabOpen('document')">
+                <i class="fa-solid fa-rocket"></i>
+                BẮT ĐẦU THỰC HÀNH
+            </button>
+        </div>
+
+        <div class="lab-grid">
+            <div class="lab-card">
+                <div class="lab-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>${stats.xp} XP</h3>
+                <p class="lab-muted">Điểm kinh nghiệm tích lũy</p>
+            </div>
+            <div class="lab-card">
+                <div class="lab-icon"><i class="fa-solid fa-medal"></i></div>
+                <h3>${stats.completed.length} / ${tasks.length}</h3>
+                <p class="lab-muted">Nhiệm vụ đã hoàn thành</p>
+            </div>
+            <div class="lab-card">
+                <div class="lab-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>${percent >= 100 ? "Chuyên gia số" :
+                    percent >= 60 ? "Thành thạo" :
+                    percent >= 20 ? "Đang tiến bộ" : "Tân binh số"}</h3>
+                <p class="lab-muted">Cấp độ kỹ năng hiện tại</p>
+            </div>
+        </div>
+
+        <h3><i class="fa-solid fa-graduation-cap"></i>
+            CHỌN PHÒNG THỰC HÀNH</h3>
+
+        <div class="lab-grid">
+            ${tasks.map(task => `
+                <div class="lab-card">
+                    <div class="lab-icon">
+                        <i class="fa-solid ${task[1]}"></i>
+                    </div>
+                    <h3>${task[2]}</h3>
+                    <p class="lab-muted">${task[3]}</p>
+                    <p>${stats.completed.includes(task[0])
+                        ? "✅ Đã hoàn thành"
+                        : "🟦 Chưa hoàn thành"}</p>
+                    <button class="lab-button"
+                        onclick="bbb11LabOpen('${task[0]}')">
+                        ${stats.completed.includes(task[0])
+                            ? "LÀM LẠI"
+                            : "VÀO THỰC HÀNH"}
+                    </button>
+                </div>
+            `).join("")}
+        </div>
+
+        <div id="bbb11LabWorkspace" class="lab-section"></div>
+
+        <div class="lab-card lab-section">
+            <h3><i class="fa-solid fa-list-check"></i>
+                NHIỆM VỤ CỦA BẠN</h3>
+            ${tasks.map(task => `
+                <p>${stats.completed.includes(task[0]) ? "✅" : "⬜"}
+                    ${task[2]} — ${task[4]} điểm</p>
+            `).join("")}
+            <p class="lab-muted">
+                Tiến độ đang được lưu trên trình duyệt của thiết bị này.
+            </p>
+        </div>
+    </div>`;
+}
+
+function bbb11LabOpen(id) {
+    const workspace = document.getElementById("bbb11LabWorkspace");
+    if (!workspace) return;
+
+    const views = {
+        document: bbb11LabDocumentView,
+        data: bbb11LabDataView,
+        cyber: bbb11LabCyberView,
+        prompt: bbb11LabPromptView,
+        quiz: bbb11LabQuizView
+    };
+
+    if (!views[id]) return;
+
+    workspace.innerHTML = views[id]();
+    workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* PHÒNG 1: TẠO VĂN BẢN VÀ BÁO CÁO */
+
+function bbb11LabDocumentView() {
+    return `
+    <div class="lab-card">
+        <span class="lab-badge">THỰC HÀNH 01</span>
+        <h3>📝 XƯỞNG TẠO BÁO CÁO</h3>
+        <p class="lab-muted">
+            Nhập nội dung, tạo báo cáo và xem trước sản phẩm ngay bên dưới.
+        </p>
+
+        <label>Tiêu đề báo cáo</label>
+        <input class="lab-input" id="labDocTitle"
+            placeholder="Ví dụ: Báo cáo kết quả học tập">
+
+        <label>Người thực hiện</label>
+        <input class="lab-input" id="labDocAuthor"
+            placeholder="Nhập tên người thực hiện">
+
+        <label>Nội dung báo cáo</label>
+        <textarea class="lab-area" id="labDocBody"
+            placeholder="Nhập mục tiêu, kết quả, nhận xét và đề xuất..."></textarea>
+
+        <button class="lab-button"
+            onclick="bbb11LabPreviewDocument()">XEM TRƯỚC BÁO CÁO</button>
+        <button class="lab-button secondary"
+            onclick="bbb11LabDownloadDocument()">TẢI TỆP TXT</button>
+
+        <h4>BẢN XEM TRƯỚC</h4>
+        <div id="labDocPreview" class="lab-output">
+            Báo cáo của bạn sẽ xuất hiện tại đây.
+        </div>
+    </div>`;
+}
+
+function bbb11LabPreviewDocument() {
+    const title = document.getElementById("labDocTitle").value.trim();
+    const author = document.getElementById("labDocAuthor").value.trim();
+    const body = document.getElementById("labDocBody").value.trim();
+    const preview = document.getElementById("labDocPreview");
+
+    if (!title || !body) {
+        alert("Hãy nhập tiêu đề và nội dung báo cáo.");
         return;
     }
 
-    const statuses = document.querySelectorAll(
-        ".attendance-status"
-    );
+    preview.textContent =
+        title.toUpperCase() + "\n\n" +
+        "Người thực hiện: " + (author || "Chưa điền") + "\n\n" +
+        body;
 
-    if (!statuses.length) {
-        alert("Vui lòng tải danh sách thành viên trước!");
+    bbb11LabAward("document", 20);
+}
+
+function bbb11LabDownloadDocument() {
+    const title = document.getElementById("labDocTitle").value.trim();
+    const author = document.getElementById("labDocAuthor").value.trim();
+    const body = document.getElementById("labDocBody").value.trim();
+
+    if (!title || !body) {
+        alert("Hãy nhập nội dung báo cáo trước khi tải.");
         return;
     }
 
-    const danhSach = layDuLieuDiemDanh().filter(
-        item => item.date !== date
+    const blob = new Blob(
+        [title + "\n\nNgười thực hiện: " + author + "\n\n" + body],
+        { type: "text/plain;charset=utf-8" }
     );
 
-    statuses.forEach(select => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "bao-cao-BBB11.txt";
+    link.click();
+    URL.revokeObjectURL(url);
 
-        const code = select.dataset.code;
+    bbb11LabAward("document", 20);
+}
 
-        const note = [...document.querySelectorAll(".attendance-note")]
-            .find(input => input.dataset.code === code)?.value.trim() || "";
+/* PHÒNG 2: BẢNG TÍNH VÀ THỐNG KÊ */
 
-        danhSach.push({
-            id: date + "_" + code,
-            date,
-            code,
-            name: select.dataset.name,
-            status: select.value,
-            note,
-            updatedAt: new Date().toISOString()
-        });
+function bbb11LabDataView() {
+    return `
+    <div class="lab-card">
+        <span class="lab-badge">THỰC HÀNH 02</span>
+        <h3>📊 PHÒNG DỮ LIỆU</h3>
+        <p class="lab-muted">
+            Thử nhập số liệu mẫu, chỉnh sửa giá trị và tính tổng.
+            Đây là dữ liệu giả lập phục vụ học tập.
+        </p>
+
+        <div style="overflow-x:auto">
+            <table class="lab-table">
+                <thead>
+                    <tr><th>Hạng mục</th><th>Số lượng</th><th>Đơn giá mẫu</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Thiết bị A</td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labQty1" value="3" oninput="bbb11LabCalculate()"></td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labPrice1" value="100" oninput="bbb11LabCalculate()"></td>
+                    </tr>
+                    <tr>
+                        <td>Thiết bị B</td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labQty2" value="5" oninput="bbb11LabCalculate()"></td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labPrice2" value="50" oninput="bbb11LabCalculate()"></td>
+                    </tr>
+                    <tr>
+                        <td>Thiết bị C</td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labQty3" value="2" oninput="bbb11LabCalculate()"></td>
+                        <td><input class="lab-input" type="number" min="0"
+                            id="labPrice3" value="200" oninput="bbb11LabCalculate()"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="lab-output" id="labDataResult">
+            Tổng số lượng: 10
+            Tổng giá trị: 950 đơn vị
+        </div>
+
+        <button class="lab-button"
+            onclick="bbb11LabAward('data',30); alert('Đã ghi nhận hoàn thành bài thực hành!');">
+            HOÀN THÀNH BÀI TẬP
+        </button>
+    </div>`;
+}
+
+function bbb11LabCalculate() {
+    let quantityTotal = 0;
+    let valueTotal = 0;
+
+    for (let i = 1; i <= 3; i++) {
+        const qty = Number(document.getElementById("labQty" + i).value);
+        const price = Number(document.getElementById("labPrice" + i).value);
+
+        if (!Number.isFinite(qty) || !Number.isFinite(price) ||
+            qty < 0 || price < 0) {
+            document.getElementById("labDataResult").textContent =
+                "Vui lòng nhập số không âm hợp lệ.";
+            return;
+        }
+
+        quantityTotal += qty;
+        valueTotal += qty * price;
+    }
+
+    document.getElementById("labDataResult").textContent =
+        "Tổng số lượng: " + quantityTotal +
+        "\nTổng giá trị: " + valueTotal.toLocaleString("vi-VN") +
+        " đơn vị";
+}
+
+/* PHÒNG 3: MÔ PHỎNG AN NINH MẠNG */
+
+function bbb11LabCyberView() {
+    return `
+    <div class="lab-card">
+        <span class="lab-badge">MÔ PHỎNG 03</span>
+        <h3>🛡️ PHÁT HIỆN EMAIL ĐÁNG NGỜ</h3>
+        <p class="lab-muted">
+            Tình huống hoàn toàn giả lập. Không có email thật hoặc tài khoản
+            thật được kết nối.
+        </p>
+
+        <div class="lab-output">
+            NGƯỜI GỬI: bo-phan-ho-tro@example.invalid
+            TIÊU ĐỀ: Tài khoản sẽ bị khóa trong 10 phút!
+            
+            NỘI DUNG:
+            "Bạn phải xác minh ngay bằng đường link bên dưới
+            và cung cấp mật khẩu cùng mã OTP để giữ tài khoản."
+            
+            DẤU HIỆU: Đe dọa khẩn cấp, yêu cầu mật khẩu và OTP.
+        </div>
+
+        <h4>BẠN SẼ XỬ LÝ THẾ NÀO?</h4>
+
+        <label class="lab-choice">
+            <input type="radio" name="labCyberChoice" value="0">
+            Bấm link và nhập thông tin để giữ tài khoản.
+        </label>
+
+        <label class="lab-choice">
+            <input type="radio" name="labCyberChoice" value="1">
+            Không bấm link, không cung cấp thông tin và xác minh qua kênh chính thức.
+        </label>
+
+        <label class="lab-choice">
+            <input type="radio" name="labCyberChoice" value="2">
+            Chuyển tiếp email cho đồng đội để mọi người thử.
+        </label>
+
+        <button class="lab-button"
+            onclick="bbb11LabCheckCyber()">KIỂM TRA QUYẾT ĐỊNH</button>
+
+        <div id="labCyberResult"></div>
+    </div>`;
+}
+
+function bbb11LabCheckCyber() {
+    const choice = document.querySelector(
+        'input[name="labCyberChoice"]:checked'
+    );
+
+    if (!choice) {
+        alert("Hãy chọn cách xử lý.");
+        return;
+    }
+
+    const correct = choice.value === "1";
+    const result = document.getElementById("labCyberResult");
+
+    result.textContent = correct
+        ? "CHÍNH XÁC. Không sử dụng đường link đáng ngờ, không chia sẻ mật khẩu hoặc OTP. Hãy xác minh qua kênh chính thức và báo cáo theo quy định."
+        : "CHƯA AN TOÀN. Hãy cảnh giác với lời đe dọa khẩn cấp và yêu cầu cung cấp mật khẩu hoặc OTP. Không mở link; xác minh độc lập qua kênh chính thức.";
+
+    result.className = "lab-output";
+
+    if (correct) bbb11LabAward("cyber", 20);
+}
+
+/* PHÒNG 4: XÂY DỰNG PROMPT AI */
+
+function bbb11LabPromptView() {
+    return `
+    <div class="lab-card">
+        <span class="lab-badge">SÁNG TẠO 04</span>
+        <h3>🤖 XƯỞNG THIẾT KẾ PROMPT AI</h3>
+        <p class="lab-muted">
+            Xây dựng yêu cầu rõ ràng để dùng với công cụ AI mà bạn được phép sử dụng.
+            Công cụ này tạo prompt, không tự gửi dữ liệu đến AI.
+        </p>
+
+        <label>Mục tiêu</label>
+        <input id="labPromptGoal" class="lab-input"
+            placeholder="Ví dụ: Soạn kế hoạch học tập">
+
+        <label>Bối cảnh</label>
+        <textarea id="labPromptContext" class="lab-area"
+            placeholder="Mô tả tình huống, đối tượng và yêu cầu..."></textarea>
+
+        <label>Định dạng kết quả</label>
+        <select id="labPromptFormat" class="lab-select">
+            <option>Bảng gồm các cột</option>
+            <option>Danh sách từng bước</option>
+            <option>Báo cáo có tiêu đề</option>
+            <option>Bài thuyết trình</option>
+        </select>
+
+        <label>Yêu cầu bổ sung</label>
+        <input id="labPromptRules" class="lab-input"
+            placeholder="Ví dụ: Ngắn gọn, dễ hiểu, có ví dụ">
+
+        <button class="lab-button" onclick="bbb11LabBuildPrompt()">
+            TẠO PROMPT
+        </button>
+        <button class="lab-button secondary"
+            onclick="bbb11LabCopyPrompt()">SAO CHÉP PROMPT</button>
+
+        <div id="labPromptResult" class="lab-output">
+            Prompt hoàn chỉnh sẽ xuất hiện ở đây.
+        </div>
+    </div>`;
+}
+
+function bbb11LabBuildPrompt() {
+    const goal = document.getElementById("labPromptGoal").value.trim();
+    const context = document.getElementById("labPromptContext").value.trim();
+    const format = document.getElementById("labPromptFormat").value;
+    const rules = document.getElementById("labPromptRules").value.trim();
+
+    if (!goal || !context) {
+        alert("Hãy điền mục tiêu và bối cảnh.");
+        return;
+    }
+
+    const prompt =
+        "VAI TRÒ VÀ NHIỆM VỤ\n" + goal +
+        "\n\nBỐI CẢNH\n" + context +
+        "\n\nĐỊNH DẠNG ĐẦU RA\n" + format +
+        "\n\nYÊU CẦU BỔ SUNG\n" + (rules || "Trình bày rõ ràng, chính xác.") +
+        "\n\nLƯU Ý\nNêu rõ điểm chưa chắc chắn; không tự bịa dữ kiện.";
+
+    document.getElementById("labPromptResult").textContent = prompt;
+    bbb11LabAward("prompt", 20);
+}
+
+async function bbb11LabCopyPrompt() {
+    const text = document.getElementById("labPromptResult").textContent;
+
+    if (!text || text.includes("Prompt hoàn chỉnh")) {
+        alert("Hãy tạo prompt trước.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("Đã sao chép prompt.");
+    } catch {
+        alert("Không thể tự sao chép trên trình duyệt này. Hãy chọn và sao chép văn bản thủ công.");
+    }
+}
+
+/* PHÒNG 5: KIỂM TRA KIẾN THỨC */
+
+
+/* ============================================
+   BBB11 DIGITAL LAB - NGÂN HÀNG 40 CÂU HỎI
+============================================ */
+
+const bbb11LabQuestionBank = [
+    // AN TOÀN THÔNG TIN
+    {
+        cat: "An toàn thông tin",
+        level: 1,
+        q: "Mã OTP nên được xử lý như thế nào?",
+        a: ["Chia sẻ với người tự xưng là nhân viên hỗ trợ",
+            "Giữ bí mật, không chia sẻ cho người khác",
+            "Đăng lên nhóm để nhờ kiểm tra",
+            "Dùng chung cho mọi tài khoản"],
+        c: 1,
+        e: "OTP là mã xác thực nhạy cảm. Không chia sẻ mã cho bất kỳ ai."
+    },
+    {
+        cat: "An toàn thông tin",
+        level: 1,
+        q: "Mật khẩu nào an toàn hơn?",
+        a: ["12345678", "password", "Abc123", "Một mật khẩu dài, riêng biệt và khó đoán"],
+        c: 3,
+        e: "Nên dùng mật khẩu dài, riêng biệt, khó đoán và trình quản lý mật khẩu đáng tin cậy."
+    },
+    {
+        cat: "An toàn thông tin",
+        level: 1,
+        q: "Bạn nhận được email báo trúng thưởng nhưng yêu cầu trả phí trước. Nên làm gì?",
+        a: ["Chuyển tiền ngay", "Gửi thêm thông tin cá nhân",
+            "Kiểm tra nguồn và không trả tiền khi chưa xác minh",
+            "Chuyển tiếp cho tất cả bạn bè"],
+        c: 2,
+        e: "Lời mời trúng thưởng kèm yêu cầu trả phí có thể là dấu hiệu lừa đảo."
+    },
+    {
+        cat: "An toàn thông tin",
+        level: 2,
+        q: "Khi phát hiện tài khoản có đăng nhập bất thường, bạn nên làm gì trước?",
+        a: ["Bỏ qua", "Dùng thiết bị an toàn đổi mật khẩu và kiểm tra phiên đăng nhập",
+            "Đăng công khai mật khẩu cũ", "Tắt mọi biện pháp bảo mật"],
+        c: 1,
+        e: "Bảo vệ tài khoản bằng cách đổi mật khẩu, thu hồi phiên lạ và bật xác thực đa yếu tố."
+    },
+    {
+        cat: "An toàn thông tin",
+        level: 2,
+        q: "Xác thực đa yếu tố giúp ích điều gì?",
+        a: ["Tăng thêm lớp bảo vệ tài khoản",
+            "Làm Internet nhanh hơn", "Tự động xóa virus",
+            "Thay thế mọi bản sao lưu"],
+        c: 0,
+        e: "Xác thực đa yếu tố yêu cầu thêm bằng chứng xác minh ngoài mật khẩu."
+    },
+    {
+        cat: "An toàn thông tin",
+        level: 2,
+        q: "Khi dùng Wi-Fi công cộng, cách nào an toàn hơn?",
+        a: ["Tắt khóa màn hình", "Chia sẻ tệp cho mọi người",
+            "Tránh giao dịch nhạy cảm trên mạng không đáng tin và dùng kết nối an toàn",
+            "Tắt mọi cập nhật bảo mật"],
+        c: 2,
+        e: "Hãy ưu tiên kết nối đáng tin cậy, HTTPS và tránh thao tác nhạy cảm trên mạng đáng ngờ."
+    },
+
+    // INTERNET VÀ KIỂM CHỨNG TIN
+    {
+        cat: "Internet",
+        level: 1,
+        q: "Khi đọc tin tức trên mạng, điều gì nên kiểm tra?",
+        a: ["Chỉ số lượt thích", "Nguồn đăng, tác giả, ngày đăng và bằng chứng",
+            "Màu sắc tiêu đề", "Số biểu tượng cảm xúc"],
+        c: 1,
+        e: "Nguồn, thời gian và bằng chứng giúp đánh giá độ tin cậy của thông tin."
+    },
+    {
+        cat: "Internet",
+        level: 1,
+        q: "HTTPS trên địa chỉ website cho biết điều gì?",
+        a: ["Website chắc chắn không lừa đảo",
+            "Mọi nội dung trên trang đều đúng",
+            "Kết nối được mã hóa, nhưng không bảo đảm trang web đáng tin",
+            "Máy tính không thể nhiễm mã độc"],
+        c: 2,
+        e: "HTTPS bảo vệ kết nối, nhưng website lừa đảo vẫn có thể sử dụng HTTPS."
+    },
+    {
+        cat: "Internet",
+        level: 1,
+        q: "Cách tìm kiếm thông tin hiệu quả hơn là gì?",
+        a: ["Dùng từ khóa cụ thể, phù hợp mục tiêu",
+            "Nhập một câu thật dài không liên quan",
+            "Chỉ xem kết quả đầu tiên",
+            "Không kiểm tra nguồn"],
+        c: 0,
+        e: "Từ khóa rõ ràng giúp thu hẹp kết quả và tìm thông tin phù hợp."
+    },
+    {
+        cat: "Internet",
+        level: 2,
+        q: "Một hình ảnh được chia sẻ rộng rãi có chứng minh tin đó đúng không?",
+        a: ["Có, nếu nhiều người chia sẻ",
+            "Có, nếu ảnh rõ nét", "Có, nếu có nhiều bình luận",
+            "Không, cần kiểm tra nguồn gốc và ngữ cảnh"],
+        c: 3,
+        e: "Hình ảnh có thể cũ, bị chỉnh sửa hoặc được sử dụng sai ngữ cảnh."
+    },
+    {
+        cat: "Internet",
+        level: 2,
+        q: "Bạn nên làm gì khi phát hiện tin sai lệch?",
+        a: ["Chia sẻ nhanh", "Kiểm tra nguồn, không phát tán và báo cáo khi phù hợp",
+            "Thêm nội dung chưa kiểm chứng", "Tạo tài khoản giả để tranh luận"],
+        c: 1,
+        e: "Không phát tán thông tin chưa xác minh; sử dụng kênh báo cáo phù hợp."
+    },
+
+    // VĂN BẢN VÀ BẢNG TÍNH
+    {
+        cat: "Văn phòng số",
+        level: 1,
+        q: "Trong trình soạn thảo, Ctrl+C thường dùng để làm gì?",
+        a: ["Dán", "Sao chép", "Lưu", "In"],
+        c: 1,
+        e: "Ctrl+C sao chép nội dung được chọn."
+    },
+    {
+        cat: "Văn phòng số",
+        level: 1,
+        q: "Ctrl+Z thường có chức năng gì?",
+        a: ["Hoàn tác thao tác gần nhất", "In tài liệu",
+            "Đóng máy tính", "Mở trình duyệt"],
+        c: 0,
+        e: "Ctrl+Z thường dùng để hoàn tác thao tác trước đó."
+    },
+    {
+        cat: "Văn phòng số",
+        level: 1,
+        q: "Hàm SUM trong bảng tính dùng để làm gì?",
+        a: ["Đếm chữ", "Tạo biểu đồ",
+            "Tính tổng các giá trị", "Đổi màu màn hình"],
+        c: 2,
+        e: "SUM tính tổng các giá trị số trong vùng dữ liệu."
+    },
+    {
+        cat: "Văn phòng số",
+        level: 1,
+        q: "Công thức bảng tính thường bắt đầu bằng ký tự nào?",
+        a: ["#", "=", "@@", "!!"],
+        c: 1,
+        e: "Trong Excel và nhiều ứng dụng bảng tính, công thức bắt đầu bằng dấu bằng."
+    },
+    {
+        cat: "Văn phòng số",
+        level: 2,
+        q: "Bạn muốn tính trung bình điểm của các ô B2 đến B6. Công thức nào phù hợp?",
+        a: ["=SUM(B2:B6)", "=COUNT(B2:B6)",
+            "=AVERAGE(B2:B6)", "=MAX(B2:B6)"],
+        c: 2,
+        e: "AVERAGE tính giá trị trung bình của vùng dữ liệu số."
+    },
+    {
+        cat: "Văn phòng số",
+        level: 2,
+        q: "Trước khi chia sẻ bảng tính báo cáo, bạn nên làm gì?",
+        a: ["Kiểm tra dữ liệu, công thức và quyền truy cập",
+            "Xóa tất cả tiêu đề", "Chia sẻ công khai mọi dữ liệu",
+            "Bỏ qua lỗi công thức"],
+        c: 0,
+        e: "Kiểm tra tính chính xác và quyền truy cập giúp hạn chế sai sót và rò rỉ dữ liệu."
+    },
+
+    // AI VÀ PROMPT
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 1,
+        q: "AI có thể tạo ra thông tin không chính xác không?",
+        a: ["Không bao giờ", "Chỉ khi mất Internet",
+            "Có, nên kiểm chứng thông tin quan trọng", "Chỉ khi người dùng viết dài"],
+        c: 2,
+        e: "AI có thể tạo ra nội dung sai hoặc thiếu căn cứ. Cần xác minh thông tin quan trọng."
+    },
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 1,
+        q: "Một prompt hiệu quả thường cần gì?",
+        a: ["Mục tiêu rõ ràng và bối cảnh phù hợp",
+            "Chỉ một dấu chấm", "Mật khẩu cá nhân",
+            "Tài liệu mật không liên quan"],
+        c: 0,
+        e: "Mục tiêu, bối cảnh, yêu cầu và định dạng đầu ra giúp AI hiểu nhiệm vụ tốt hơn."
+    },
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 1,
+        q: "Có nên nhập tài liệu mật vào công cụ AI công cộng không?",
+        a: ["Có, nếu tài liệu dài", "Có, nếu cần nhanh",
+            "Không, cần tuân thủ quy định bảo mật và được phép sử dụng",
+            "Có, nếu xóa tiêu đề"],
+        c: 2,
+        e: "Không nhập dữ liệu mật hoặc dữ liệu nhạy cảm vào công cụ chưa được phê duyệt."
+    },
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 2,
+        q: "Nếu AI trả lời không đúng yêu cầu, bạn nên làm gì?",
+        a: ["Tin kết quả", "Bổ sung bối cảnh, nêu rõ yêu cầu và thử lại",
+            "Đưa mật khẩu vào prompt", "Xóa mọi dữ liệu khác"],
+        c: 1,
+        e: "Điều chỉnh prompt và cung cấp bối cảnh phù hợp giúp cải thiện kết quả."
+    },
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 2,
+        q: "AI tạo ra một số liệu thống kê không kèm nguồn. Bạn nên:",
+        a: ["Dùng ngay trong báo cáo", "Tự coi đó là số liệu chính thức",
+            "Kiểm chứng với nguồn đáng tin cậy trước khi dùng",
+            "Thêm vài số liệu khác để cho đẹp"],
+        c: 2,
+        e: "Số liệu cần có nguồn kiểm chứng, nhất là trong báo cáo và quyết định quan trọng."
+    },
+    {
+        cat: "Trí tuệ nhân tạo",
+        level: 3,
+        q: "Yêu cầu nào giúp AI tạo báo cáo hữu ích hơn?",
+        a: ["Viết báo cáo đi", "Làm gì đó hay",
+            "Hãy viết báo cáo 3 phần, dành cho người mới, nêu nguồn và đánh dấu dữ kiện chưa xác minh",
+            "Tạo nội dung bất kỳ"],
+        c: 2,
+        e: "Yêu cầu cụ thể về cấu trúc, đối tượng và kiểm chứng giúp kết quả phù hợp hơn."
+    },
+
+    // EMAIL VÀ ĐÁM MÂY
+    {
+        cat: "Làm việc trực tuyến",
+        level: 1,
+        q: "Trước khi gửi email công việc, nên kiểm tra gì?",
+        a: ["Người nhận, tiêu đề, nội dung và tệp đính kèm",
+            "Chỉ màu chữ", "Chỉ chữ ký", "Không cần kiểm tra"],
+        c: 0,
+        e: "Kiểm tra người nhận và tệp đính kèm giúp tránh gửi nhầm thông tin."
+    },
+    {
+        cat: "Làm việc trực tuyến",
+        level: 1,
+        q: "Khi nhận tệp đính kèm bất ngờ từ người lạ, bạn nên:",
+        a: ["Mở ngay", "Tải mọi tệp xuống",
+            "Xác minh người gửi trước khi mở", "Chuyển cho mọi người"],
+        c: 2,
+        e: "Tệp đính kèm không mong đợi có thể chứa nội dung nguy hiểm."
+    },
+    {
+        cat: "Làm việc trực tuyến",
+        level: 2,
+        q: "Khi chia sẻ tệp trên đám mây, quyền nào nên được chọn?",
+        a: ["Công khai cho mọi người trong mọi trường hợp",
+            "Phù hợp với người cần truy cập và mức độ nhạy cảm",
+            "Cho phép chỉnh sửa tất cả", "Không cần xem quyền"],
+        c: 1,
+        e: "Cấp quyền tối thiểu cần thiết và kiểm tra danh sách người truy cập."
+    },
+    {
+        cat: "Làm việc trực tuyến",
+        level: 2,
+        q: "Bản sao lưu dữ liệu có tác dụng gì?",
+        a: ["Giúp khôi phục dữ liệu khi bị mất hoặc hỏng",
+            "Bảo đảm không bao giờ có lỗi", "Tự động sửa mọi mật khẩu",
+            "Thay thế mọi biện pháp bảo mật"],
+        c: 0,
+        e: "Bản sao lưu hỗ trợ phục hồi dữ liệu; cần kiểm tra khả năng khôi phục định kỳ."
+    },
+
+    // LẬP TRÌNH VÀ WEBSITE
+    {
+        cat: "Lập trình web",
+        level: 1,
+        q: "HTML chủ yếu dùng để làm gì?",
+        a: ["Quản lý nguồn điện", "Tạo cấu trúc nội dung trang web",
+            "Quét virus", "Tăng tốc phần cứng"],
+        c: 1,
+        e: "HTML xác định cấu trúc và các thành phần của trang web."
+    },
+    {
+        cat: "Lập trình web",
+        level: 1,
+        q: "CSS chủ yếu dùng để làm gì?",
+        a: ["Trang trí và định dạng giao diện trang web",
+            "Lưu tài khoản trên máy chủ", "Thay thế Internet",
+            "Tạo mật khẩu tự động"],
+        c: 0,
+        e: "CSS kiểm soát bố cục, màu sắc, kích thước và giao diện."
+    },
+    {
+        cat: "Lập trình web",
+        level: 1,
+        q: "JavaScript thường được dùng để làm gì trên website?",
+        a: ["Chỉ tạo hình nền", "Chỉ viết văn bản tĩnh",
+            "Tạo tương tác và xử lý logic phía trình duyệt",
+            "Thay thế toàn bộ hệ điều hành"],
+        c: 2,
+        e: "JavaScript có thể xử lý sự kiện, dữ liệu và cập nhật giao diện tương tác."
+    },
+    {
+        cat: "Lập trình web",
+        level: 2,
+        q: "GitHub Pages thường phù hợp để làm gì?",
+        a: ["Lưu trữ mọi loại cơ sở dữ liệu máy chủ",
+            "Đăng website tĩnh bằng HTML, CSS và JavaScript",
+            "Chạy mọi chương trình máy chủ liên tục",
+            "Lưu mật khẩu người dùng an toàn thay máy chủ"],
+        c: 1,
+        e: "GitHub Pages phù hợp với website tĩnh, không tự cung cấp backend riêng."
+    },
+    {
+        cat: "Lập trình web",
+        level: 2,
+        q: "Khi website báo lỗi JavaScript trong Console, nên làm gì?",
+        a: ["Xóa tất cả mã", "Bỏ qua mọi lỗi",
+            "Đọc thông báo lỗi và kiểm tra file, dòng được chỉ ra",
+            "Đổi tên website ngay"],
+        c: 2,
+        e: "Console giúp xác định loại lỗi và vị trí cần kiểm tra."
+    },
+    {
+        cat: "Lập trình web",
+        level: 3,
+        q: "Vì sao không nên đặt khóa API bí mật trực tiếp trong JavaScript công khai?",
+        a: ["Mã JavaScript phía trình duyệt có thể được người khác xem",
+            "JavaScript không thể có chuỗi ký tự",
+            "Trình duyệt tự xóa tất cả mã",
+            "Vì CSS không hỗ trợ API"],
+        c: 0,
+        e: "Khóa bí mật phía máy chủ cần được giữ trong môi trường bảo mật, không đưa vào mã công khai."
+    },
+
+    // QUYỀN RIÊNG TƯ VÀ VĂN HÓA SỐ
+    {
+        cat: "Công dân số",
+        level: 1,
+        q: "Khi đăng ảnh có người khác lên mạng, bạn nên:",
+        a: ["Đăng mọi ảnh", "Gắn mọi thông tin cá nhân",
+            "Tôn trọng quyền riêng tư và xin phép khi phù hợp",
+            "Không cần quan tâm bối cảnh"],
+        c: 2,
+        e: "Cần tôn trọng sự đồng ý, quyền riêng tư và quy định liên quan."
+    },
+    {
+        cat: "Công dân số",
+        level: 1,
+        q: "Thông tin nào không nên công khai tùy tiện?",
+        a: ["Một bài viết công khai", "Mật khẩu và mã xác thực",
+            "Địa chỉ website chính thức", "Hướng dẫn sử dụng công khai"],
+        c: 1,
+        e: "Mật khẩu và mã xác thực cần được bảo vệ."
+    },
+    {
+        cat: "Công dân số",
+        level: 2,
+        q: "Khi sử dụng hình ảnh của người khác trong báo cáo, cần chú ý gì?",
+        a: ["Nguồn, quyền sử dụng và điều kiện giấy phép",
+            "Chỉ cần ảnh đẹp", "Luôn xóa tên tác giả",
+            "Mọi ảnh trên Internet đều miễn phí"],
+        c: 0,
+        e: "Nội dung trực tuyến vẫn có thể được bảo hộ bản quyền."
+    },
+    {
+        cat: "Công dân số",
+        level: 2,
+        q: "Khi bất đồng ý kiến trên mạng, cách ứng xử phù hợp là:",
+        a: ["Công kích cá nhân", "Phát tán thông tin riêng tư",
+            "Trao đổi tôn trọng và dựa trên bằng chứng",
+            "Tạo tin giả về người khác"],
+        c: 2,
+        e: "Giao tiếp văn minh cần tôn trọng người khác và tránh phát tán thông tin sai."
+    },
+
+    // KỸ NĂNG XỬ LÝ TÌNH HUỐNG
+    {
+        cat: "Tình huống số",
+        level: 1,
+        q: "Máy tính xuất hiện cảnh báo bảo mật bất thường. Bạn nên:",
+        a: ["Bấm mọi nút hiện ra", "Làm theo hướng dẫn từ cửa sổ lạ",
+            "Không vội bấm, kiểm tra bằng công cụ bảo mật đáng tin cậy",
+            "Nhập mật khẩu ngân hàng"],
+        c: 2,
+        e: "Cảnh báo giả có thể dùng để lừa người dùng cài phần mềm hoặc cung cấp dữ liệu."
+    },
+    {
+        cat: "Tình huống số",
+        level: 2,
+        q: "Bạn phát hiện đã gửi nhầm tệp chứa dữ liệu nhạy cảm. Nên:",
+        a: ["Giấu sự việc", "Báo ngay theo quy trình xử lý sự cố và hạn chế quyền truy cập",
+            "Tiếp tục chia sẻ", "Đăng lên mạng để hỏi"],
+        c: 1,
+        e: "Báo cáo nhanh theo quy trình giúp giảm rủi ro và xử lý sự cố đúng cách."
+    },
+    {
+        cat: "Tình huống số",
+        level: 2,
+        q: "Một đồng nghiệp nhờ bạn gửi mật khẩu tài khoản chung qua tin nhắn. Nên:",
+        a: ["Gửi ngay", "Đăng lên nhóm đông người",
+            "Thực hiện quy trình cấp quyền an toàn, không chia sẻ mật khẩu cá nhân",
+            "Ghi lên giấy nơi công cộng"],
+        c: 2,
+        e: "Nên cấp quyền theo quy trình được phép thay vì chia sẻ mật khẩu cá nhân."
+    },
+    {
+        cat: "Tình huống số",
+        level: 2,
+        q: "Một tệp dữ liệu có nhiều dòng trùng lặp. Trước khi thống kê, nên:",
+        a: ["Xóa ngẫu nhiên", "Kiểm tra và xử lý bản ghi trùng theo quy tắc rõ ràng",
+            "Đổi tất cả thành số 0", "Bỏ qua mọi kiểm tra"],
+        c: 1,
+        e: "Cần xác định bản ghi trùng và quy tắc xử lý trước khi phân tích."
+    },
+    {
+        cat: "Tình huống số",
+        level: 3,
+        q: "Bạn cần chia sẻ báo cáo cho một nhóm nhỏ. Cách phù hợp hơn là:",
+        a: ["Đăng công khai trên Internet",
+            "Gửi cho mọi địa chỉ tìm thấy",
+            "Dùng kênh được phép và chỉ cấp quyền cho người cần xem",
+            "Đặt tệp ở nơi không có kiểm soát"],
+        c: 2,
+        e: "Dùng kênh được phê duyệt và giới hạn quyền truy cập theo nhu cầu."
+    }
+];
+
+/* Chọn 20 câu ngẫu nhiên trong ngân hàng */
+let bbb11LabCurrentQuestions = [];
+
+function bbb11LabShuffle(items) {
+    const result = [...items];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
+
+/* GIAO DIỆN BÀI KIỂM TRA */
+
+function bbb11LabQuizView() {
+    bbb11LabCurrentQuestions = bbb11LabShuffle(
+        bbb11LabQuestionBank
+    ).slice(0, 20);
+
+    return `
+    <div class="lab-card">
+        <span class="lab-badge">NGÂN HÀNG ${bbb11LabQuestionBank.length} CÂU</span>
+
+        <h3>🧠 THỬ THÁCH KỸ NĂNG SỐ BBB11</h3>
+
+        <p class="lab-muted">
+            Bài kiểm tra gồm 20 câu ngẫu nhiên từ nhiều chủ đề.
+            Mỗi câu đúng được 5 điểm. Điểm tối đa 100.
+        </p>
+
+        <div class="lab-progress">
+            <span style="width:100%"></span>
+        </div>
+
+        <form id="bbb11LabQuizForm"
+            onsubmit="return bbb11LabGradeQuiz(event)">
+
+            ${bbb11LabCurrentQuestions.map((q, i) => `
+                <div class="lab-section"
+                    style="border-bottom:1px solid #475569;padding-bottom:15px">
+
+                    <span class="lab-badge">
+                        ${bbb11LabEscape(q.cat)} ·
+                        ${q.level === 1 ? "Cơ bản" :
+                          q.level === 2 ? "Trung bình" : "Nâng cao"}
+                    </span>
+
+                    <h4>Câu ${i + 1}: ${bbb11LabEscape(q.q)}</h4>
+
+                    ${q.a.map((answer, j) => `
+                        <label class="lab-choice">
+                            <input type="radio"
+                                name="bbb11LabAnswer${i}"
+                                value="${j}">
+                            ${String.fromCharCode(65 + j)}.
+                            ${bbb11LabEscape(answer)}
+                        </label>
+                    `).join("")}
+
+                    <div id="bbb11LabExplain${i}"></div>
+                </div>
+            `).join("")}
+
+            <button type="submit" class="lab-button">
+                NỘP BÀI VÀ CHẤM ĐIỂM
+            </button>
+
+            <button type="button" class="lab-button secondary"
+                onclick="bbb11LabOpen('quiz')">
+                LÀM ĐỀ MỚI
+            </button>
+        </form>
+
+        <div id="bbb11LabQuizResult" class="lab-output"
+            style="margin-top:16px">
+            Hoàn thành câu hỏi rồi nhấn NỘP BÀI.
+        </div>
+    </div>`;
+}
+
+/* CHẤM ĐIỂM VÀ HIỆN GIẢI THÍCH */
+
+function bbb11LabGradeQuiz(event) {
+    if (event) event.preventDefault();
+
+    const questions = bbb11LabCurrentQuestions;
+
+    if (!questions.length) {
+        alert("Vui lòng mở bài kiểm tra mới.");
+        return false;
+    }
+
+    let score = 0;
+    let correct = 0;
+    let unanswered = 0;
+    const categoryStats = {};
+
+    questions.forEach((q, i) => {
+        const selected = document.querySelector(
+            'input[name="bbb11LabAnswer' + i + '"]:checked'
+        );
+
+        if (!categoryStats[q.cat]) {
+            categoryStats[q.cat] = { correct: 0, total: 0 };
+        }
+
+        categoryStats[q.cat].total++;
+
+        const explain = document.getElementById(
+            "bbb11LabExplain" + i
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === q.c) {
+            correct++;
+            categoryStats[q.cat].correct++;
+        }
+
+        const isCorrect = selected &&
+            Number(selected.value) === q.c;
+
+        if (explain) {
+            explain.className = "lab-output";
+            explain.style.marginTop = "8px";
+            explain.textContent =
+                (isCorrect ? "✅ ĐÚNG. " :
+                    "❌ CHƯA ĐÚNG. Đáp án: " +
+                    String.fromCharCode(65 + q.c) + ". ") +
+                q.a[q.c] + "\nGiải thích: " + q.e;
+        }
     });
 
-    localStorage.setItem(
-        "bbb11_attendance",
-        JSON.stringify(danhSach)
+    score = correct * 5;
+
+    const result = document.getElementById(
+        "bbb11LabQuizResult"
     );
 
-    alert("Đã lưu điểm danh thành công!");
+    const rank = score >= 90 ? "XUẤT SẮC" :
+        score >= 75 ? "TỐT" :
+        score >= 50 ? "ĐẠT" : "CẦN LUYỆN THÊM";
 
-    hienThiThongKeDiemDanh();
-    hienThiLichSuDiemDanh();
-}
+    const breakdown = Object.entries(categoryStats)
+        .map(([category, stat]) =>
+            category + ": " + stat.correct + "/" + stat.total
+        ).join("\n");
 
-// THỐNG KÊ
-function hienThiThongKeDiemDanh() {
+    result.textContent =
+        "KẾT QUẢ: " + score + "/100 điểm\n" +
+        "Số câu đúng: " + correct + "/" + questions.length + "\n" +
+        "Chưa trả lời: " + unanswered + "\n" +
+        "XẾP LOẠI: " + rank + "\n\n" +
+        "KẾT QUẢ THEO CHỦ ĐỀ:\n" + breakdown +
+        "\n\nHãy đọc phần giải thích dưới từng câu để củng cố kiến thức.";
 
-    const date = document.getElementById("attendanceDate")?.value;
-
-    if (!date) return;
-
-    const members = layThanhVienDiemDanh();
-
-    const records = layDuLieuDiemDanh().filter(
-        item => item.date === date
-    );
-
-    const count = status =>
-        records.filter(item => item.status === status).length;
-
-    document.getElementById("attTotal").textContent = members.length;
-
-    document.getElementById("attPresent").textContent =
-        count("present");
-
-    document.getElementById("attAbsent").textContent =
-        count("absent");
-
-    document.getElementById("attLeave").textContent =
-        count("leave") + count("duty");
-}
-
-// LỊCH SỬ
-function hienThiLichSuDiemDanh() {
-
-    const khung = document.getElementById("attendanceHistory");
-
-    if (!khung) return;
-
-    const date = document.getElementById(
-        "attendanceHistoryDate"
-    ).value;
-
-    let records = layDuLieuDiemDanh();
-
-    if (date) {
-        records = records.filter(item => item.date === date);
+    if (score >= 75) {
+        bbb11LabAward("quiz", 10);
     }
 
-    records.sort((a, b) => b.date.localeCompare(a.date));
+    const stats = bbb11LabStats();
+    stats.scores = stats.scores || {};
+    stats.scores.lastQuiz = score;
+    stats.scores.lastQuizDate = new Date().toISOString();
+    stats.scores.lastQuizCorrect = correct;
 
-    khung.innerHTML = records.length
-        ? records.map(item => `
-            <div class="list-item">
+    bbb11LabSave("bbb11_lab_stats", stats);
 
-                <strong>${escapeHTML(item.name)}</strong>
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
-                <p>Mã số: ${escapeHTML(item.code)}</p>
+    return false;
+}
 
-                <p>Ngày: ${escapeHTML(item.date)}</p>
+function bbb11DigitalOpenLesson(id) {
+    const lesson = bbb11DigitalLessons.find(
+        item => item.id === id
+    );
 
-                <p>Trạng thái:
-                    ${({
-                        present: "Có mặt",
-                        absent: "Vắng mặt",
-                        leave: "Nghỉ phép",
-                        duty: "Đi công tác"
-                    })[item.status] || "Chưa xác định"}
-                </p>
+    const khung = document.getElementById(
+        "bbb11DigitalLessonDetail"
+    );
 
-                <p>Ghi chú: ${escapeHTML(item.note)}</p>
+    if (!lesson || !khung) return;
 
-            </div>
-        `).join("")
-        : "<p>Chưa có lịch sử điểm danh.</p>";
+    khung.innerHTML = `
+        <div class="list-item" style="margin-top:24px">
+            <h3>
+                <i class="fa-solid ${lesson.icon}"></i>
+                ${lesson.title.toUpperCase()}
+            </h3>
+
+            <p>${lesson.description}</p>
+
+            <h4>NỘI DUNG THỰC HÀNH</h4>
+
+            <ol>
+                ${lesson.steps.map(step => `
+                    <li style="margin-bottom:10px">${step}</li>
+                `).join("")}
+            </ol>
+
+            <hr>
+
+            <h4>KIỂM TRA KIẾN THỨC</h4>
+
+            <p>${lesson.question}</p>
+
+            ${lesson.options.map((option, index) => `
+                <label style="
+                    display:block;
+                    padding:10px;
+                    margin:8px 0;
+                    border:1px solid #ddd;
+                    border-radius:8px;
+                    cursor:pointer">
+
+                    <input type="radio"
+                        name="bbb11DigitalAnswer"
+                        value="${index}">
+
+                    ${option}
+                </label>
+            `).join("")}
+
+            <div id="bbb11DigitalQuizResult"></div>
+
+            <button class="action-button"
+                onclick="bbb11DigitalCheckAnswer('${lesson.id}')">
+                KIỂM TRA KẾT QUẢ
+            </button>
+
+            <button class="action-button"
+                onclick="document.getElementById('bbb11DigitalLessonDetail').innerHTML=''">
+                ĐÓNG CHUYÊN ĐỀ
+            </button>
+        </div>
+    `;
+
+    khung.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function bbb11DigitalCheckAnswer(id) {
+    const lesson = bbb11DigitalLessons.find(
+        item => item.id === id
+    );
+
+    const selected = document.querySelector(
+        'input[name="bbb11DigitalAnswer"]:checked'
+    );
+
+    const result = document.getElementById(
+        "bbb11DigitalQuizResult"
+    );
+
+    if (!lesson || !result) return;
+
+    if (!selected) {
+        alert("Vui lòng chọn một đáp án!");
+        return;
+    }
+
+    const correct = Number(selected.value) === lesson.answer;
+
+    if (correct) {
+        bbb11DigitalSaveProgress(id);
+    }
+
+    result.innerHTML = `
+        <div class="list-item" style="margin:12px 0">
+            <h4>${correct ? "CHÍNH XÁC!" : "CHƯA CHÍNH XÁC"}</h4>
+            <p>${lesson.explanation}</p>
+            <p>
+                ${correct
+                    ? "Bạn đã hoàn thành chuyên đề này."
+                    : "Hãy đọc lại hướng dẫn và thử trả lời lần nữa."}
+            </p>
+        </div>
+    `;
+
+    if (correct) {
+        const khung = document.querySelector(".digital-page");
+
+        if (khung) {
+            khung.innerHTML = attendancePage();
+        }
+    }
 }
 
 
@@ -8213,165 +9646,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 });
-// ======================================
-// HỌC TẬP NGHỊ QUYẾT BBB11
 
-function resolutionPage() {
-    const danhSach = typeof danhSachNghiQuyetBBB11 !== "undefined"
-        ? danhSachNghiQuyetBBB11
-        : [];
 
-    const layNam = item => {
-        const match = String(item.date || "").match(
-            /\d{2}\/\d{2}\/(\d{4})/
-        );
-        return match ? match[1] : "Chưa xác minh";
-    };
 
-    const layChuDe = item => {
-        const text = (
-            (item.title || "") + " " +
-            (item.description || "")
-        ).toLowerCase();
-
-        if (/765|1657|1659|huấn luyện|đào tạo/.test(text))
-            return "Huấn luyện, giáo dục và đào tạo";
-
-        if (/1652|1656|3488|57-nq\/tw|khoa học|kỹ thuật|công nghệ|chuyển đổi số/.test(text))
-            return "Khoa học, kỹ thuật và công nghệ";
-
-        if (/1658|1661|hậu cần|tài chính/.test(text))
-            return "Hậu cần, tài chính";
-
-        if (/847|676|1161|76\/ct-bqp|bộ đội cụ hồ|tư tưởng|kỷ luật/.test(text))
-            return "Chính trị, tư tưởng và kỷ luật";
-
-        if (/29-nq\/tw|30-nq\/tw|31-nq\/tw|đại hội.*xiii|xây dựng đảng|hệ thống chính trị/.test(text))
-            return "Xây dựng Đảng và hệ thống chính trị";
-
-        if (/05-nq\/tw|44-nq\/tw|quốc phòng|bảo vệ tổ quốc|quân sự/.test(text))
-            return "Quân sự, quốc phòng và bảo vệ Tổ quốc";
-
-        return "Văn bản khác, đang xác minh";
-    };
-
-    const danhSachGop = [];
-    const daGap = new Set();
-
-    danhSach.forEach(item => {
-        const khoa = (item.title || "").trim().toLowerCase();
-
-        if (!khoa || daGap.has(khoa)) return;
-
-        daGap.add(khoa);
-        danhSachGop.push({
-            ...item,
-            nam: layNam(item),
-            chuDe: layChuDe(item)
-        });
-    });
-
-    const cacNam = [...new Set(danhSachGop.map(item => item.nam))]
-        .sort((a, b) => b.localeCompare(a));
-
-    const cacChuDe = [...new Set(danhSachGop.map(item => item.chuDe))];
-
- 
-return `
-    <div class="page-box resolution-modern">
-
-        <section class="resolution-hero">
-            <div class="resolution-eyebrow">
-                TIỂU ĐOÀN 3 • ĐẠI ĐỘI 11
-            </div>
-
-            <h1>
-                <i class="fa-solid fa-book-open"></i>
-                HỌC TẬP NGHỊ QUYẾT
-            </h1>
-
-            <p>
-                Nâng cao nhận thức chính trị, phát huy trách nhiệm,
-                giữ vững kỷ luật và quyết tâm hoàn thành nhiệm vụ.
-            </p>
-
-            <div class="resolution-hero-line"></div>
-        </section>
-
-        <section class="resolution-purpose">
-            <div class="resolution-purpose-icon">
-                <i class="fa-solid fa-medal"></i>
-            </div>
-
-            <div>
-                <h2>MỤC ĐÍCH HỌC TẬP</h2>
-                <p>
-                    Chủ động nghiên cứu, nắm vững nội dung nghị quyết,
-                    liên hệ thực tiễn và vận dụng vào quá trình công tác,
-                    học tập, rèn luyện tại đơn vị.
-                </p>
-            </div>
-        </section>
-
-        <section class="resolution-filter-panel">
-            <h2 class="resolution-section-title">
-                <i class="fa-solid fa-layer-group"></i>
-                PHÂN LOẠI TÀI LIỆU
-            </h2>
-
-            <div class="resolution-filters">
-                <label for="locNamNQ">
-                    <i class="fa-regular fa-calendar"></i>
-                    Năm ban hành
-                </label>
-
-                <select id="locNamNQ"
-                    onchange="locHienThiNghiQuyetBBB11()">
-                    <option value="Tất cả">Tất cả các năm</option>
-                    ${cacNam.map(nam =>
-                        `<option value="${escapeHTML(nam)}">${escapeHTML(nam)}</option>`
-                    ).join("")}
-                </select>
-
-                <label for="locChuDeNQ">
-                    <i class="fa-solid fa-folder-open"></i>
-                    Chủ đề nghị quyết
-                </label>
-
-                <select id="locChuDeNQ"
-                    onchange="locHienThiNghiQuyetBBB11()">
-                    <option value="Tất cả">Tất cả chủ đề</option>
-                    ${cacChuDe.map(chuDe =>
-                        `<option value="${escapeHTML(chuDe)}">${escapeHTML(chuDe)}</option>`
-                    ).join("")}
-                </select>
-            </div>
-
-            <div class="resolution-count">
-                <i class="fa-solid fa-book-bookmark"></i>
-                <span id="demNghiQuyetBBB11">
-                    Danh sách tài liệu nghị quyết
-                </span>
-            </div>
-        </section>
-
-        <section class="resolution-results">
-            <h2 class="resolution-section-title">
-                <i class="fa-solid fa-book-open-reader"></i>
-                DANH SÁCH NGHỊ QUYẾT
-            </h2>
-
-            <div id="resolutionList" class="resolution-list"></div>
-        </section>
-
-        <footer class="resolution-footer">
-            HỌC TẬP NGHIÊM TÚC • NHẬN THỨC ĐÚNG • HÀNH ĐỘNG ĐÚNG
-        </footer>
-
-    </div>
-`;
-
-}
 
 function locHienThiNghiQuyetBBB11() {
     const danhSach = typeof danhSachNghiQuyetBBB11 !== "undefined"
@@ -8471,6 +9748,313 @@ const danhSachNghiQuyetBBB11 = [
     `,
     url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/nang-cao-hieu-qua-cong-tac-tu-tuong-trong-quan-doi-thoi-ky-moi/26797.html?utm_source=chatgpt.com"
   },
+  {
+    title: "Chỉ thị số 899-CT/QUTW về đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong Đảng bộ Quân đội và toàn quân",
+    date: "",
+    agency: "Ban Thường vụ Quân ủy Trung ương",
+    description: "Đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong Đảng bộ Quân đội và toàn quân.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Tăng cường lãnh đạo, chỉ đạo việc học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh.
+    - Phát huy phẩm chất, giá trị văn hóa Bộ đội Cụ Hồ thời kỳ mới.
+    - Nêu cao trách nhiệm nêu gương của cán bộ, đảng viên, nhất là cán bộ chủ trì.
+    - Đổi mới công tác tuyên truyền, giáo dục; ứng dụng công nghệ số và trí tuệ nhân tạo trong xây dựng học liệu số.
+    - Tăng cường kiểm tra, giám sát việc thực hiện nhiệm vụ chính trị.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chi-thi-899.pdf.pdf"
+},
+
+{
+    title: "Nghị quyết số 18-NQ/TW về xây dựng xã hội kỷ cương, an toàn, văn minh, hài hòa, phát triển",
+    date: "28/07/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Xây dựng xã hội kỷ cương, an toàn, văn minh, hài hòa, phát triển; lấy con người làm trung tâm, bảo đảm cuộc sống an toàn, hạnh phúc và phát triển toàn diện cho Nhân dân.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức và trách nhiệm của cả hệ thống chính trị, các tổ chức và toàn dân trong xây dựng xã hội kỷ cương, an toàn, văn minh.
+    - Hoàn thiện hệ thống pháp luật, tăng cường kỷ luật, kỷ cương và nâng cao ý thức chấp hành pháp luật.
+    - Chủ động phòng ngừa, đấu tranh với tội phạm, tệ nạn xã hội và các hành vi vi phạm pháp luật.
+    - Bảo đảm an ninh con người, trật tự, an toàn xã hội và môi trường sống lành mạnh.
+    - Phát triển kinh tế gắn với tiến bộ, công bằng xã hội, bảo vệ môi trường và nâng cao chất lượng cuộc sống.
+    - Nâng cao chất lượng giáo dục, y tế, việc làm, an sinh xã hội và đời sống văn hóa của Nhân dân.
+    - Phát huy vai trò của gia đình, cộng đồng và các tổ chức xã hội trong xây dựng nếp sống văn minh.
+    - Tăng cường ứng dụng khoa học, công nghệ và chuyển đổi số trong quản lý xã hội.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/1.%20NQ%2018.pdf"
+},
+
+{
+    title: "Nghị quyết số 19-NQ/TW ngày 28/07/2026 về đổi mới mô hình phát triển Việt Nam",
+    date: "28/07/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Đổi mới toàn diện mô hình phát triển Việt Nam, nâng cao năng suất, chất lượng, hiệu quả và sức cạnh tranh của nền kinh tế; phát huy nguồn lực con người, khoa học, công nghệ, đổi mới sáng tạo và bảo đảm phát triển nhanh, bền vững.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Đổi mới tư duy và mô hình phát triển đất nước, hướng tới mục tiêu Việt Nam trở thành quốc gia phát triển, có thu nhập cao vào năm 2045.
+    - Lấy con người làm trung tâm, chủ thể, mục tiêu và động lực của sự phát triển.
+    - Phát triển kinh tế gắn với tiến bộ, công bằng xã hội, bảo vệ môi trường và bảo đảm an sinh xã hội.
+    - Đẩy mạnh khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số, nâng cao năng suất lao động.
+    - Phát huy văn hóa, con người Việt Nam và khát vọng cống hiến, tự lực, tự cường dân tộc.
+    - Nâng cao năng lực tự chủ chiến lược, sức cạnh tranh và khả năng thích ứng của nền kinh tế.
+    - Đổi mới quản trị quốc gia theo hướng kiến tạo, hiện đại, hiệu lực và hiệu quả.
+    - Kết hợp chặt chẽ phát triển kinh tế - xã hội với bảo đảm quốc phòng, an ninh và bảo vệ Tổ quốc.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-so19.pdf.pdf"
+},
+
+{
+    title: "Nghị quyết số 20-NQ/TW về xây dựng và phát triển Việt Nam trở thành quốc gia biển mạnh",
+    date: "28/07/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Phát huy tiềm năng, lợi thế của biển; phát triển kinh tế biển bền vững gắn với bảo vệ môi trường, bảo đảm quốc phòng, an ninh và chủ quyền biển, đảo của Tổ quốc.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức về vị trí, vai trò và tầm quan trọng chiến lược của biển đối với sự nghiệp xây dựng và bảo vệ Tổ quốc.
+    - Phát triển kinh tế biển theo hướng xanh, bền vững, hiện đại, có năng suất và sức cạnh tranh cao.
+    - Phát triển các ngành kinh tế biển trọng điểm, nâng cao hiệu quả khai thác tài nguyên và tiềm năng biển, đảo.
+    - Đẩy mạnh khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số trong quản lý, khai thác và phát triển kinh tế biển.
+    - Tăng cường bảo vệ môi trường biển, phục hồi hệ sinh thái, bảo tồn đa dạng sinh học và chủ động ứng phó với biến đổi khí hậu.
+    - Phát triển kết cấu hạ tầng ven biển, cảng biển, vận tải biển và tăng cường kết nối các vùng kinh tế.
+    - Kết hợp chặt chẽ phát triển kinh tế biển với củng cố quốc phòng, an ninh và bảo vệ vững chắc chủ quyền biển, đảo.
+    - Nâng cao đời sống vật chất, tinh thần của Nhân dân vùng biển, đảo; xây dựng cộng đồng ven biển phát triển bền vững.
+    - Mở rộng hợp tác quốc tế về biển trên cơ sở tôn trọng luật pháp quốc tế, bảo vệ lợi ích quốc gia, dân tộc.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-20.pdf"
+},
+
+{
+    title: "Nghị quyết số 21-NQ/TW về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan",
+    date: "28/07/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Tiếp tục hoàn thiện thể chế, chính sách pháp luật về đất đai theo hướng đồng bộ, minh bạch, khả thi; khơi thông nguồn lực đất đai phục vụ phát triển kinh tế - xã hội, bảo đảm quyền và lợi ích hợp pháp của người sử dụng đất.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Hoàn thiện hệ thống pháp luật về đất đai, bảo đảm đồng bộ với các luật có liên quan.
+    - Tháo gỡ những khó khăn, vướng mắc trong quy hoạch, kế hoạch sử dụng đất và quản lý đất đai.
+    - Đổi mới cơ chế thu hồi đất, bồi thường, hỗ trợ, tái định cư, bảo đảm quyền và lợi ích hợp pháp của người dân.
+    - Hoàn thiện cơ chế giao đất, cho thuê đất, chuyển mục đích sử dụng đất và đấu giá quyền sử dụng đất.
+    - Đổi mới chính sách tài chính đất đai, định giá đất theo nguyên tắc công khai, minh bạch và phù hợp với thực tiễn.
+    - Nâng cao hiệu lực, hiệu quả quản lý nhà nước; tăng cường thanh tra, kiểm tra và phòng, chống tham nhũng, lãng phí, tiêu cực trong quản lý đất đai.
+    - Xây dựng cơ sở dữ liệu đất đai đồng bộ, đẩy mạnh chuyển đổi số và cải cách thủ tục hành chính.
+    - Khơi thông nguồn lực đất đai cho phát triển nhanh, bền vững, đồng thời bảo vệ môi trường và bảo đảm quốc phòng, an ninh.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-21.pdf"
+},
+
+{
+    title: "Nghị quyết số 22-NQ/TW về Chiến lược An ninh quốc gia",
+    date: "28/07/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Tăng cường bảo vệ an ninh quốc gia trong tình hình mới; chủ động nhận diện, phòng ngừa và xử lý các nguy cơ, thách thức an ninh truyền thống và phi truyền thống; bảo vệ lợi ích quốc gia, dân tộc và giữ vững môi trường hòa bình, ổn định để phát triển đất nước.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức, trách nhiệm của cấp ủy, tổ chức đảng, cán bộ, đảng viên và Nhân dân về nhiệm vụ bảo vệ an ninh quốc gia.
+    - Chủ động nghiên cứu, dự báo tình hình, nhận diện sớm các nguy cơ, thách thức đối với an ninh quốc gia.
+    - Kết hợp chặt chẽ phát triển kinh tế, văn hóa, xã hội với bảo đảm quốc phòng, an ninh.
+    - Củng cố thế trận an ninh nhân dân gắn với thế trận quốc phòng toàn dân và thế trận lòng dân vững chắc.
+    - Nâng cao hiệu quả phòng ngừa, phát hiện, đấu tranh với các hành vi xâm phạm an ninh quốc gia và trật tự, an toàn xã hội.
+    - Tăng cường bảo vệ an ninh chính trị nội bộ, an ninh kinh tế, an ninh mạng, an ninh dữ liệu và các lĩnh vực trọng yếu.
+    - Chủ động ứng phó với các thách thức an ninh phi truyền thống, bảo đảm an toàn cho người dân và hoạt động phát triển đất nước.
+    - Nâng cao năng lực phối hợp giữa các cơ quan, lực lượng chức năng; đẩy mạnh ứng dụng khoa học, công nghệ trong bảo vệ an ninh quốc gia.
+    - Mở rộng hợp tác quốc tế về an ninh trên cơ sở bảo đảm độc lập, chủ quyền, lợi ích quốc gia, dân tộc.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-22.pdf"
+},
+
+{
+    title: "Nghị quyết số 23-NQ/TW về công tác người Việt Nam ở nước ngoài",
+    date: "02/08/2026",
+    agency: "Bộ Chính trị",
+    description: "Tiếp tục đổi mới, nâng cao hiệu quả công tác người Việt Nam ở nước ngoài; phát huy nguồn lực, trí tuệ và vai trò của cộng đồng người Việt Nam ở nước ngoài trong xây dựng, phát triển và bảo vệ Tổ quốc.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức và tăng cường sự lãnh đạo của Đảng đối với công tác người Việt Nam ở nước ngoài.
+    - Xây dựng cộng đồng người Việt Nam ở nước ngoài đoàn kết, phát triển, gắn bó với quê hương, đất nước.
+    - Phát huy tiềm năng, trí tuệ, nguồn lực của người Việt Nam ở nước ngoài phục vụ phát triển đất nước.
+    - Giữ gìn tiếng Việt, bản sắc văn hóa dân tộc và truyền thống đoàn kết dân tộc.
+    - Hoàn thiện cơ chế, chính sách và tăng cường kết nối cộng đồng người Việt Nam ở nước ngoài.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Chyen-de-23.pdf.pdf"
+},
+{
+    title: "Nghị quyết số 24-NQ/TW về phát huy tính tiên phong, gương mẫu, tinh thần đổi mới, dám nghĩ, dám làm, dám chịu trách nhiệm của đội ngũ cán bộ, đảng viên trong kỷ nguyên mới",
+    date: "22/08/2026",
+    agency: "Bộ Chính trị",
+    description: "Phát huy tính tiên phong, gương mẫu, tinh thần đổi mới, dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung của đội ngũ cán bộ, đảng viên trong kỷ nguyên mới.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức và trách nhiệm của cấp ủy, tổ chức đảng, cán bộ, đảng viên về tinh thần tiên phong, gương mẫu và đổi mới sáng tạo.
+    - Khắc phục tình trạng e ngại, sợ sai, né tránh, đùn đẩy trách nhiệm trong thực hiện nhiệm vụ.
+    - Hoàn thiện cơ chế, chính sách nhằm khuyến khích, trọng dụng và bảo vệ cán bộ năng động, sáng tạo vì lợi ích chung.
+    - Tăng cường kiểm soát quyền lực, quản trị rủi ro, bảo đảm công khai, minh bạch và trách nhiệm giải trình.
+    - Đánh giá cán bộ dựa trên kết quả thực chất, hiệu quả công việc và khả năng giải quyết những vấn đề khó khăn.
+    - Phát huy vai trò nêu gương của người đứng đầu, xây dựng đội ngũ cán bộ có bản lĩnh, năng lực và tinh thần trách nhiệm.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Chuyen-de-24.pdf.pdf"
+},
+{
+    title: "Nghị quyết số 25-NQ/TW về Chiến lược công tác tư tưởng trong bối cảnh mới",
+    date: "22/08/2026",
+    agency: "Bộ Chính trị",
+    description: "Đổi mới và nâng cao chất lượng, hiệu quả công tác tư tưởng; củng cố nền tảng tư tưởng, nâng cao năng lực định hướng nhận thức và đáp ứng yêu cầu công tác tư tưởng trong bối cảnh mới.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức, trách nhiệm của cấp ủy, tổ chức đảng và cán bộ, đảng viên về vai trò của công tác tư tưởng.
+    - Đổi mới nội dung, phương thức công tác tư tưởng phù hợp với tình hình mới.
+    - Chủ động nắm bắt tình hình tư tưởng, dư luận xã hội và định hướng thông tin.
+    - Nâng cao hiệu quả tuyên truyền, giáo dục chính trị, tư tưởng trong môi trường số.
+    - Tăng cường đấu tranh phản bác thông tin sai lệch, góp phần bảo vệ nền tảng tư tưởng của Đảng.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-25.pdf.pdf"
+},
+
+{
+    title: "Nghị quyết số 26-NQ/TW về phát triển du lịch Việt Nam trở thành ngành kinh tế mũi nhọn trong kỷ nguyên mới",
+    date: "22/08/2026",
+    agency: "Bộ Chính trị",
+    description: "Phát triển du lịch Việt Nam trở thành ngành kinh tế mũi nhọn, tạo động lực tăng trưởng mới, nâng cao chất lượng dịch vụ, sức cạnh tranh và quảng bá hình ảnh đất nước.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức về vị trí, vai trò của du lịch trong phát triển kinh tế - xã hội.
+    - Phát triển du lịch theo hướng chuyên nghiệp, hiện đại, bền vững và có sức cạnh tranh quốc tế.
+    - Đổi mới sản phẩm du lịch, nâng cao chất lượng dịch vụ và trải nghiệm của du khách.
+    - Đẩy mạnh ứng dụng khoa học, công nghệ, chuyển đổi số và chuyển đổi xanh trong lĩnh vực du lịch.
+    - Tăng cường liên kết vùng, liên kết ngành và huy động hiệu quả các nguồn lực phát triển du lịch.
+    - Bảo tồn, phát huy giá trị văn hóa, di sản và tài nguyên thiên nhiên gắn với phát triển du lịch.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-26.pdf"
+},
+
+{
+    title: "Nghị quyết số 27-NQ/TW về phát triển các vùng và tổ chức không gian phát triển quốc gia trong giai đoạn mới",
+    date: "28/08/2026",
+    agency: "Bộ Chính trị",
+    description: "Phát triển các vùng kinh tế - xã hội đồng bộ, tăng cường liên kết vùng, phát huy tiềm năng và lợi thế từng địa phương, tổ chức không gian phát triển quốc gia hiệu quả, bền vững.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức về vai trò của liên kết vùng và tổ chức không gian phát triển quốc gia.
+    - Phát huy tiềm năng, lợi thế của từng vùng kinh tế - xã hội và địa phương.
+    - Phát triển kết cấu hạ tầng kinh tế - xã hội hiện đại, đồng bộ, tăng cường kết nối liên vùng.
+    - Thúc đẩy khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số và chuyển đổi xanh.
+    - Kết hợp chặt chẽ phát triển kinh tế - xã hội với bảo đảm quốc phòng, an ninh và bảo vệ môi trường.
+    - Nâng cao hiệu quả phối hợp giữa các địa phương, huy động và sử dụng hiệu quả các nguồn lực phát triển.
+    - Tăng cường kiểm tra, giám sát và trách nhiệm của các cấp trong tổ chức thực hiện nghị quyết.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-27.pdf"
+},
+
+{
+    title: "Nghị quyết số 29-NQ/TW về tiếp tục đổi mới, hoàn thiện phương thức lãnh đạo, cầm quyền của Đảng trong kỷ nguyên mới",
+    date: "15/10/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Tiếp tục đổi mới phương thức lãnh đạo, cầm quyền của Đảng theo hướng khoa học, dân chủ, pháp quyền và hiện đại; nâng cao hiệu lực, hiệu quả hoạt động của hệ thống chính trị.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Đổi mới tư duy, thống nhất nhận thức và nâng cao hiệu quả phương thức lãnh đạo, cầm quyền của Đảng.
+    - Nâng cao chất lượng hoạch định chủ trương, ban hành nghị quyết và tổ chức thực hiện.
+    - Phân định rõ chức năng, nhiệm vụ, thẩm quyền và trách nhiệm của từng tổ chức, cá nhân.
+    - Đổi mới công tác tuyên truyền, giáo dục chính trị, tư tưởng; phát huy dân chủ và quyền làm chủ của Nhân dân.
+    - Tăng cường kiểm tra, giám sát, kiểm soát quyền lực; phòng, chống tham nhũng, lãng phí và tiêu cực.
+    - Phát huy vai trò tiên phong, gương mẫu, trách nhiệm nêu gương của cán bộ, đảng viên.
+    - Đẩy mạnh cải cách hành chính trong Đảng, chuyển đổi số và ứng dụng dữ liệu trong công tác lãnh đạo, điều hành.
+    - Nâng cao chất lượng đội ngũ cán bộ, xây dựng hệ thống chính trị tinh gọn, hoạt động hiệu năng, hiệu lực, hiệu quả.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/2.%20NQ%2029.pdf"
+},
+
+{
+    title: "Nghị quyết số 30-NQ/TW về tiếp tục xây dựng đội ngũ cán bộ các cấp và đổi mới căn bản, toàn diện công tác cán bộ đáp ứng yêu cầu phát triển đất nước trong kỷ nguyên mới",
+    date: "15/10/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Tiếp tục xây dựng đội ngũ cán bộ các cấp có phẩm chất, năng lực, uy tín; đổi mới căn bản, toàn diện công tác cán bộ, đáp ứng yêu cầu phát triển đất nước trong kỷ nguyên mới.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao nhận thức, trách nhiệm của cấp ủy, tổ chức đảng và người đứng đầu về vị trí, vai trò then chốt của công tác cán bộ.
+    - Xây dựng đội ngũ cán bộ có bản lĩnh chính trị vững vàng, đạo đức cách mạng, năng lực chuyên môn và tinh thần phụng sự Tổ quốc, phục vụ Nhân dân.
+    - Đổi mới công tác tuyển chọn, quy hoạch, đào tạo, bồi dưỡng, luân chuyển, bố trí và sử dụng cán bộ.
+    - Đánh giá cán bộ thực chất, khách quan, dựa trên phẩm chất, năng lực, kết quả công việc, hiệu quả thực hiện nhiệm vụ và uy tín.
+    - Phát hiện, thu hút, trọng dụng nhân tài; khuyến khích cán bộ đổi mới, sáng tạo, dám nghĩ, dám làm và dám chịu trách nhiệm vì lợi ích chung.
+    - Tăng cường kiểm soát quyền lực, kiểm tra, giám sát; phòng, chống tham nhũng, lãng phí, tiêu cực trong công tác cán bộ.
+    - Đẩy mạnh chuyển đổi số, chuẩn hóa và quản lý dữ liệu cán bộ, nâng cao hiệu quả quản trị đội ngũ.
+    - Kịp thời thay thế cán bộ không đáp ứng yêu cầu nhiệm vụ; xây dựng đội ngũ kế cận có chất lượng, bảo đảm tính kế thừa và phát triển.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/3.%20NQ%2030.pdf"
+},
+
+{
+    title: "Nghị quyết số 31-NQ/TW về tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh toàn diện, đáp ứng yêu cầu phát triển của đất nước trong kỷ nguyên mới",
+    date: "15/10/2026",
+    agency: "Ban Chấp hành Trung ương Đảng",
+    description: "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh toàn diện; nâng cao năng lực lãnh đạo, sức chiến đấu và hiệu quả hoạt động, đáp ứng yêu cầu phát triển đất nước trong kỷ nguyên mới.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nâng cao năng lực tự đổi mới, tự chỉnh đốn và tự hoàn thiện của Đảng.
+    - Tăng cường xây dựng Đảng về chính trị, tư tưởng, đạo đức, tổ chức và cán bộ.
+    - Nâng cao chất lượng tổ chức cơ sở đảng, sinh hoạt chi bộ và chất lượng đội ngũ đảng viên.
+    - Đổi mới phương thức lãnh đạo, nâng cao chất lượng ban hành chủ trương và hiệu quả tổ chức thực hiện.
+    - Hoàn thiện cơ chế phân công, phân cấp, phân quyền gắn với kiểm soát quyền lực và trách nhiệm giải trình.
+    - Đẩy mạnh phòng, chống tham nhũng, lãng phí, tiêu cực; chủ động phát hiện và xử lý vi phạm từ sớm.
+    - Xây dựng đội ngũ cán bộ có bản lĩnh chính trị, đạo đức trong sáng, năng lực thực tiễn và tinh thần trách nhiệm.
+    - Phát huy vai trò nêu gương của cán bộ, đảng viên; thực hiện tự phê bình, phê bình và khắc phục khuyết điểm thực chất.
+    - Đẩy mạnh chuyển đổi số, ứng dụng khoa học và công nghệ trong công tác xây dựng Đảng và quản lý hệ thống chính trị.
+    - Lấy hiệu quả công việc, chất lượng phục vụ Nhân dân và niềm tin của Nhân dân làm thước đo quan trọng.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/1.%20NQ%2031.pdf"
+},
+
+{
+    title: "Nghị quyết số 105/NQ-CP về tiếp tục xây dựng, hoàn thiện tổ chức bộ máy của hệ thống chính trị trong thời gian tới",
+    date: "08/04/2026",
+    agency: "Chính phủ",
+    description: "Ban hành Chương trình hành động của Chính phủ thực hiện Kết luận số 210-KL/TW ngày 12/11/2025 về tiếp tục xây dựng, hoàn thiện tổ chức bộ máy của hệ thống chính trị.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Tiếp tục rà soát, sắp xếp tổ chức bộ máy theo hướng tinh gọn, hoạt động hiệu năng, hiệu lực, hiệu quả.
+    - Hoàn thiện chức năng, nhiệm vụ, quyền hạn của các cơ quan, đơn vị; khắc phục tình trạng chồng chéo hoặc bỏ sót nhiệm vụ.
+    - Đẩy mạnh phân cấp, phân quyền gắn với trách nhiệm của người đứng đầu và tăng cường kiểm tra, giám sát.
+    - Tiếp tục sắp xếp các cơ quan, đơn vị sự nghiệp công lập và tổ chức bên trong phù hợp với yêu cầu thực tiễn.
+    - Cải cách thủ tục hành chính, đẩy mạnh chuyển đổi số và nâng cao chất lượng phục vụ Nhân dân.
+    - Bố trí, quản lý và sử dụng hiệu quả nguồn lực, tài sản công và cơ sở vật chất.
+    - Tăng cường phối hợp giữa các bộ, ngành, địa phương trong tổ chức thực hiện.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-105.pdf"
+},
+
+{
+    title: "Nghị định số 244/2026/NĐ-CP quy định chi tiết việc phát ngôn và cung cấp thông tin cho báo chí của các cơ quan hành chính nhà nước",
+    date: "26/06/2026",
+    agency: "Chính phủ",
+    description: "Quy định về người phát ngôn, hình thức phát ngôn, chế độ cung cấp thông tin cho báo chí và trách nhiệm của các cơ quan hành chính nhà nước trong việc cung cấp thông tin chính xác, kịp thời, công khai.",
+    content: `
+    NỘI DUNG HỌC TẬP:
+
+    - Nắm vững quy định về người phát ngôn và trách nhiệm cung cấp thông tin cho báo chí của cơ quan hành chính nhà nước.
+    - Thực hiện đúng các hình thức phát ngôn, gồm tổ chức họp báo, đăng tải thông tin trên các kênh chính thức, trả lời phỏng vấn, gửi thông cáo báo chí và cung cấp thông tin bằng văn bản.
+    - Bảo đảm cung cấp thông tin chính xác, kịp thời, đầy đủ và đúng thẩm quyền.
+    - Thực hiện nghiêm chế độ cung cấp thông tin định kỳ và phát ngôn trong các trường hợp đột xuất, bất thường.
+    - Chủ động phối hợp giữa các cơ quan, đơn vị trong xử lý thông tin liên quan đến nhiều lĩnh vực hoặc địa phương.
+    - Khi phát hiện thông tin báo chí sai sự thật thuộc lĩnh vực quản lý, thực hiện phản hồi bằng văn bản, nêu rõ căn cứ và đề nghị cải chính theo quy định.
+    - Nâng cao trách nhiệm của người phát ngôn, người được ủy quyền phát ngôn và các đơn vị liên quan.
+    - Bảo đảm việc cung cấp thông tin tuân thủ quy định pháp luật, góp phần nâng cao tính minh bạch và hiệu quả quản lý nhà nước.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-kinh-te.pdf"
+},
+
    {
     title: "Chỉ thị số 1161-CT/QUTW về tăng cường lãnh đạo, chỉ đạo công tác quản lý tư tưởng, chấp hành kỷ luật, pháp luật trong toàn quân",
     date: "03/11/2026",
@@ -8490,60 +10074,7 @@ const danhSachNghiQuyetBBB11 = [
     `,
     url: "https://www.qdnd.vn/?utm_source=chatgpt.com"
   },
-   {
-    title: "Nghị quyết số 31-NQ/TW về tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị",
-    date: "15/10/2026",
-    agency: "Ban Chấp hành Trung ương Đảng",
-    description: "Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị trong sạch, vững mạnh toàn diện, đáp ứng yêu cầu phát triển đất nước trong kỷ nguyên mới.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Tăng cường xây dựng, chỉnh đốn Đảng trong sạch, vững mạnh.
-    - Nâng cao năng lực lãnh đạo và sức chiến đấu của tổ chức Đảng.
-    - Chủ động phòng ngừa suy thoái về tư tưởng chính trị, đạo đức, lối sống.
-    - Kiên quyết đấu tranh phòng, chống tham nhũng, lãng phí, tiêu cực.
-    - Tăng cường kiểm soát quyền lực và trách nhiệm giải trình.
-    - Phát huy vai trò giám sát của Nhân dân.
-    - Xây dựng đội ngũ cán bộ, đảng viên có phẩm chất và năng lực.
-    `,
-    url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/cu-the-hoa-nghi-quyet-trung-uong-4-khoa-xiv-bang-ke-hoach-chuong-trinh-hanh-dong-thiet-thuc-hieu-qua-phu-hop-voi-chuc-nang-nhiem-vu-quan-doi-1061589"
-  },
-  {
-    title: "Nghị quyết số 29-NQ/TW về tiếp tục đổi mới, hoàn thiện phương thức lãnh đạo, cầm quyền của Đảng",
-    date: "15/10/2026",
-    agency: "Ban Chấp hành Trung ương Đảng",
-    description: "Tiếp tục đổi mới phương thức lãnh đạo, cầm quyền của Đảng trong kỷ nguyên mới, nâng cao hiệu quả hoạt động của hệ thống chính trị.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Đổi mới phương thức lãnh đạo và cầm quyền của Đảng.
-    - Nâng cao chất lượng xây dựng và tổ chức thực hiện nghị quyết.
-    - Phát huy vai trò, trách nhiệm của cấp ủy và người đứng đầu.
-    - Tăng cường công tác kiểm tra, giám sát.
-    - Đẩy mạnh cải cách hành chính và chuyển đổi số trong Đảng.
-    - Phát huy dân chủ, trách nhiệm và tính chủ động của các tổ chức.
-    - Nâng cao hiệu lực, hiệu quả hoạt động của hệ thống chính trị.
-    `,
-    url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/cu-the-hoa-nghi-quyet-trung-uong-4-khoa-xiv-bang-ke-hoach-chuong-trinh-hanh-dong-thiet-thuc-hieu-qua-phu-hop-voi-chuc-nang-nhiem-vu-quan-doi-1061589https://www.qdnd.vn/chinh-tri/cac-van-de/bo-chinh-tri-ban-hanh-chuong-trinh-hanh-dong-thuc-hien-ba-nghi-quyet-ve-xay-dung-dang-1060883"
-  },
-  {
-    title: "Nghị quyết số 30-NQ/TW về tiếp tục xây dựng đội ngũ cán bộ các cấp",
-    date: "15/10/2026",
-    agency: "Ban Chấp hành Trung ương Đảng",
-    description: "Tiếp tục xây dựng đội ngũ cán bộ các cấp và đổi mới căn bản, toàn diện công tác cán bộ, đáp ứng yêu cầu phát triển đất nước trong kỷ nguyên mới.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Xây dựng đội ngũ cán bộ có phẩm chất chính trị, đạo đức và năng lực.
-    - Đổi mới căn bản, toàn diện công tác cán bộ.
-    - Nâng cao chất lượng đánh giá, quy hoạch và đào tạo cán bộ.
-    - Tăng cường trách nhiệm nêu gương của cán bộ lãnh đạo.
-    - Kiểm soát quyền lực trong công tác cán bộ.
-    - Kiên quyết phòng, chống chạy chức, chạy quyền.
-    - Xây dựng đội ngũ cán bộ đáp ứng yêu cầu nhiệm vụ trong tình hình mới.
-    `,
-    url: "https://www.qdnd.vn/chinh-tri/cac-van-de/bo-chinh-tri-ban-hanh-chuong-trinh-hanh-dong-thuc-hien-ba-nghi-quyet-ve-xay-dung-dang-1060883"
-  },
+   
   {
     title: "Chỉ thị số 76/CT-BQP về tăng cường công tác giáo dục chính trị, quản lý tư tưởng, duy trì kỷ luật và bảo đảm an toàn trong Quân đội nhân dân Việt Nam",
     date: "28/04/2026",
@@ -8564,147 +10095,9 @@ const danhSachNghiQuyetBBB11 = [
     url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/nang-cao-hieu-qua-cong-tac-tu-tuong-trong-quan-doi-thoi-ky-moi/26797.html?utm_source=chatgpt.com"
  },
 
-
-
-    {
-        title: "Nghị quyết 847-NQ/QUTW",
-        date: "28/12/2021",
-        agency: "Quân ủy Trung ương",
-        description: "Phát huy phẩm chất cao đẹp Bộ đội Cụ Hồ, kiên quyết chống chủ nghĩa cá nhân trong tình hình mới.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Giữ gìn và phát huy phẩm chất Bộ đội Cụ Hồ.
-        - Tuyệt đối trung thành với Đảng, Tổ quốc và Nhân dân.
-        - Nêu cao tinh thần trách nhiệm trong thực hiện nhiệm vụ.
-        - Kiên quyết đấu tranh chống chủ nghĩa cá nhân.
-        - Xây dựng đoàn kết nội bộ, chấp hành nghiêm kỷ luật.
-        - Tích cực tu dưỡng, rèn luyện đạo đức, lối sống.
-        `,
-        url: "https://tapchiqptd.vn/vi/quan-triet-thuc-hien-nghi-quyet/quan-doan-2-tap-trung-lanh-dao-thuc-hien-nghi-quyet-so-847nqqutw-cua-quan-uy-trung-uong/18677.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 05-NQ/TW",
-        date: "17/01/2022",
-        agency: "Bộ Chính trị",
-        description: "Về tổ chức Quân đội nhân dân Việt Nam giai đoạn 2021–2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Xây dựng Quân đội nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại.
-        - Điều chỉnh tổ chức lực lượng theo hướng tinh, gọn, mạnh.
-        - Nâng cao chất lượng tổng hợp và sức mạnh chiến đấu.
-        - Xây dựng đội ngũ cán bộ đáp ứng yêu cầu nhiệm vụ.
-        - Tăng cường xây dựng chính quy và quản lý kỷ luật.
-        `,
-        url: "https://tapchiqptd.vn/vi/dua-nghi-quyet-cua-dang-vao-cuoc-song/ve-to-chuc-xay-dung-quan-doi-giai-doan-2021-2030-theo-dinh-huong-cua-dang/20093.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1652-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về lãnh đạo công tác khoa học quân sự đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng nghiên cứu khoa học quân sự.
-        - Đẩy mạnh ứng dụng khoa học vào thực tiễn.
-        - Phát triển đội ngũ cán bộ nghiên cứu khoa học.
-        - Gắn nghiên cứu với yêu cầu xây dựng Quân đội.
-        `,
-        url: "https://tapchiqptd.vn/vi/bao-ve-to-quoc/chu-truong-giai-phap-dot-pha-nang-cao-chat-luong-hieu-qua-cong-tac-nghien-cuu-khoa-hoc-quan-su/20094.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1656-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về lãnh đạo công tác kỹ thuật đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng công tác kỹ thuật quân sự.
-        - Bảo đảm trang bị kỹ thuật cho nhiệm vụ.
-        - Tăng cường quản lý, bảo quản và sử dụng trang bị.
-        - Phát triển đội ngũ cán bộ, nhân viên kỹ thuật.
-        `,
-        url: "https://www.qdnd.vn/chinh-tri/tin-tuc/dang-uy-binh-doan-15-quan-triet-trien-khai-thuc-hien-cac-nghi-quyet-cua-quan-uy-trung-uong-721057"
-    },
-
-    {
-        title: "Nghị quyết 1657-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về đổi mới công tác giáo dục và đào tạo, đáp ứng yêu cầu nhiệm vụ xây dựng Quân đội trong tình hình mới.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Đổi mới nội dung và phương pháp giáo dục, đào tạo.
-        - Nâng cao chất lượng đội ngũ giáo viên, cán bộ quản lý.
-        - Gắn đào tạo với yêu cầu thực tiễn của đơn vị.
-        - Nâng cao chất lượng đào tạo cán bộ.
-        - Xây dựng môi trường giáo dục chính quy, hiện đại.
-        `,
-        url: "https://tapchiqptd.vn/vi/quan-triet-thuc-hien-nghi-quyet/quan-triet-nghi-quyet-so-1657nqqutw-hoc-vien-phong-khong-khong-quan-doi-moi-cong-tac-giao-/22259.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1658-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về công tác hậu cần Quân đội đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng công tác hậu cần.
-        - Bảo đảm đời sống vật chất, tinh thần bộ đội.
-        - Chủ động bảo đảm hậu cần cho các nhiệm vụ.
-        - Quản lý và sử dụng hiệu quả nguồn lực hậu cần.
-        `,
-        url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/p/238"
-    },
-    {
-        title: "Nghị quyết 847-NQ/QUTW",
-        date: "28/12/2021",
-        agency: "Quân ủy Trung ương",
-        description: "Phát huy phẩm chất cao đẹp Bộ đội Cụ Hồ, kiên quyết chống chủ nghĩa cá nhân trong tình hình mới.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Giữ gìn và phát huy phẩm chất Bộ đội Cụ Hồ.
-        - Tuyệt đối trung thành với Đảng, Tổ quốc và Nhân dân.
-        - Nêu cao tinh thần trách nhiệm trong thực hiện nhiệm vụ.
-        - Kiên quyết đấu tranh chống chủ nghĩa cá nhân.
-        - Xây dựng đoàn kết nội bộ, chấp hành nghiêm kỷ luật.
-        - Tích cực tu dưỡng, rèn luyện đạo đức, lối sống.
-        `,
-        url: "https://tapchiqptd.vn/vi/quan-triet-thuc-hien-nghi-quyet/quan-doan-2-tap-trung-lanh-dao-thuc-hien-nghi-quyet-so-847nqqutw-cua-quan-uy-trung-uong/18677.html?utm_source=chatgpt.com"
-    },
-     
-   
+  {
  
-
-  {
-    title: "Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIII của Đảng",
-    date: "01/02/2021",
-    agency: "Đại hội đại biểu toàn quốc lần thứ XIII của Đảng",
-    description: "Định hướng phát triển đất nước, xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh; phát huy sức mạnh đại đoàn kết toàn dân tộc.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Kiên định mục tiêu độc lập dân tộc gắn liền với chủ nghĩa xã hội.
-    - Tăng cường xây dựng, chỉnh đốn Đảng và hệ thống chính trị.
-    - Phát huy sức mạnh đại đoàn kết toàn dân tộc.
-    - Đẩy mạnh phát triển kinh tế, văn hóa, xã hội.
-    - Kết hợp chặt chẽ nhiệm vụ xây dựng và bảo vệ Tổ quốc.
-    - Xây dựng nền quốc phòng toàn dân và thế trận an ninh nhân dân.
-    - Phấn đấu thực hiện các mục tiêu phát triển đất nước đến năm 2030 và tầm nhìn 2045.
-    `,
-    url: "https://tulieuvankien.dangcongsan.vn/?utm_source=chatgpt.com"
-  },
-  {
+  
     title: "Nghị quyết số 847-NQ/QUTW về phát huy phẩm chất Bộ đội Cụ Hồ",
     date: "28/12/2021",
     agency: "Quân ủy Trung ương",
@@ -8719,266 +10112,11 @@ const danhSachNghiQuyetBBB11 = [
     - Xây dựng đoàn kết nội bộ, chấp hành nghiêm kỷ luật.
     - Tích cực tu dưỡng, rèn luyện đạo đức, lối sống.
     `,
-    url: "https://tulieuvankien.dangcongsan.vn/?utm_source=chatgpt.com"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-847.pdf.pdf"
   },
-  {
-    title: "Nghị quyết số 765-NQ/QUTW về nâng cao chất lượng huấn luyện trong tình hình mới",
-    date: "20/12/2012",
-    agency: "Quân ủy Trung ương",
-    description: "Định hướng nâng cao chất lượng huấn luyện quân sự, giáo dục chính trị và khả năng sẵn sàng chiến đấu của Quân đội trong tình hình mới.",
-    content: `
-    NỘI DUNG HỌC TẬP:
+  
 
-    - Nâng cao chất lượng huấn luyện chiến đấu.
-    - Đổi mới nội dung, chương trình và phương pháp huấn luyện.
-    - Kết hợp huấn luyện với giáo dục chính trị.
-    - Tăng cường huấn luyện làm chủ vũ khí, trang bị kỹ thuật.
-    - Xây dựng chính quy, rèn luyện kỷ luật.
-    - Nâng cao trình độ, năng lực của đội ngũ cán bộ huấn luyện.
-    - Gắn huấn luyện với yêu cầu nhiệm vụ và thực tiễn đơn vị.
-    `,
-    url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/phat-huy-ket-qua-10-nam-thuc-hien-nghi-quyet-so-765nqqutw-toan-quan-tiep-tuc-doi-moi-sang-/19787.html?utm_source=chatgpt.com"
-  },
- 
-  {
-    title: "Nghị quyết số 224/2025/QH15",
-    date: "Chưa xác minh",
-    agency: "Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam",
-    description: "Văn bản thuộc hệ thống nghị quyết của Quốc hội khóa XV; cần đối chiếu toàn văn để xác định chính xác nội dung và phạm vi áp dụng.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Tìm hiểu mục tiêu và phạm vi điều chỉnh của nghị quyết.
-    - Nghiên cứu các nhiệm vụ và giải pháp được đề ra.
-    - Nắm vững trách nhiệm của các cơ quan, tổ chức liên quan.
-    - Tìm hiểu yêu cầu tổ chức triển khai thực hiện.
-    - Liên hệ trách nhiệm cá nhân trong thực hiện chủ trương, chính sách.
-    `,
-    url: "https://vanban.chinhphu.vn/?classid=1&docid=214384&pageid=27160&utm_source=chatgpt.com"
-  },
-  {
-    title: "Quyết định số 3089/QĐ-TLĐ của Đoàn Chủ tịch Tổng Liên đoàn Lao động Việt Nam",
-    date: "Chưa xác minh",
-    agency: "Đoàn Chủ tịch Tổng Liên đoàn Lao động Việt Nam",
-    description: "Văn bản liên quan đến các chính sách hỗ trợ người lao động trong bối cảnh dịch bệnh và hoạt động sản xuất tại doanh nghiệp.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Tìm hiểu chủ trương chăm lo, bảo vệ quyền lợi người lao động.
-    - Nghiên cứu các chính sách hỗ trợ người lao động.
-    - Phát huy vai trò của tổ chức công đoàn tại cơ sở.
-    - Quan tâm điều kiện làm việc và đời sống người lao động.
-    - Tăng cường trách nhiệm của doanh nghiệp và tổ chức công đoàn.
-    - Thực hiện các quy định về hỗ trợ theo đúng đối tượng và điều kiện.
-    `,
-    url: "https://congdoanvietnam.vn/"
-  },
-  {
-    title: "Nghị quyết về nhiệm vụ quân sự, quốc phòng",
-    date: "Tùy theo văn bản cụ thể",
-    agency: "Quân ủy Trung ương / Bộ Quốc phòng",
-    description: "Định hướng thực hiện nhiệm vụ quân sự, quốc phòng, xây dựng Quân đội và bảo vệ vững chắc Tổ quốc.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Quán triệt đường lối, quan điểm của Đảng về quốc phòng.
-    - Nâng cao chất lượng tổng hợp và sức mạnh chiến đấu của Quân đội.
-    - Xây dựng nền quốc phòng toàn dân vững mạnh.
-    - Kết hợp phát triển kinh tế - xã hội với củng cố quốc phòng.
-    - Chủ động nắm chắc tình hình, không để bị động, bất ngờ.
-    - Nâng cao tinh thần cảnh giác và trách nhiệm bảo vệ Tổ quốc.
-    - Xây dựng đơn vị vững mạnh toàn diện.
-    `,
-    url: "https://www.qdnd.vn/?utm_source=chatgpt.com"
-  },
-  {
-    title: "Văn kiện và nghị quyết của Đảng",
-    date: "Theo từng văn bản",
-    agency: "Ban Chấp hành Trung ương Đảng và các cơ quan có thẩm quyền",
-    description: "Hệ thống văn kiện, nghị quyết và tài liệu chính thức phục vụ nghiên cứu, học tập và quán triệt đường lối, chủ trương của Đảng.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Nghiên cứu chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh.
-    - Nắm vững đường lối, chủ trương của Đảng.
-    - Tìm hiểu các nghị quyết, chỉ thị và kết luận của Trung ương.
-    - Nâng cao nhận thức chính trị và tư tưởng.
-    - Vận dụng nội dung văn kiện vào thực tiễn công tác.
-    - Tăng cường trách nhiệm của cán bộ, đảng viên.
-    `,
-    url: "https://mod.gov.vn/?utm_source=chatgpt.com"
-  },
-  {
-    title: "Tài liệu tuyên truyền, giáo dục chính trị trong Quân đội",
-    date: "Theo từng tài liệu",
-    agency: "Bộ Quốc phòng và các cơ quan chính trị trong Quân đội",
-    description: "Tài liệu phục vụ công tác giáo dục chính trị, tư tưởng, xây dựng bản lĩnh chính trị và phẩm chất đạo đức cho cán bộ, chiến sĩ.",
-    content: `
-    NỘI DUNG HỌC TẬP:
-
-    - Giáo dục truyền thống vẻ vang của Quân đội nhân dân Việt Nam.
-    - Nâng cao bản lĩnh chính trị cho cán bộ, chiến sĩ.
-    - Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh.
-    - Phát huy phẩm chất Bộ đội Cụ Hồ.
-    - Chấp hành nghiêm pháp luật Nhà nước và kỷ luật Quân đội.
-    - Xây dựng đoàn kết nội bộ và đoàn kết quân dân.
-    - Nâng cao tinh thần trách nhiệm trong thực hiện nhiệm vụ.
-    `,
-    url: "https://tulieuvankien.dangcongsan.vn/?utm_source=chatgpt.com"
-  },
-
-
-    {
-        title: "Nghị quyết 1652-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về lãnh đạo công tác khoa học quân sự đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng nghiên cứu khoa học quân sự.
-        - Đẩy mạnh ứng dụng khoa học vào thực tiễn.
-        - Phát triển đội ngũ cán bộ nghiên cứu khoa học.
-        - Gắn nghiên cứu với yêu cầu xây dựng Quân đội.
-        `,
-        url: "https://hcmcpv.org.vn/tin-tuc/dang-uy-quan-khu-7-quan-triet-trien-khai-thuc-hien-cac-nghi-quyet-cua-quan-uy-trung-uong-1491905850?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1656-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về lãnh đạo công tác kỹ thuật đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng công tác kỹ thuật quân sự.
-        - Bảo đảm trang bị kỹ thuật cho nhiệm vụ.
-        - Tăng cường quản lý, bảo quản và sử dụng trang bị.
-        - Phát triển đội ngũ cán bộ, nhân viên kỹ thuật.
-        `,
-        url: "https://tapchiqptd.vn/vi/bao-ve-to-quoc/chu-truong-giai-phap-dot-pha-nang-cao-chat-luong-hieu-qua-cong-tac-nghien-cuu-khoa-hoc-quan-su/20094.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1657-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về đổi mới công tác giáo dục và đào tạo, đáp ứng yêu cầu nhiệm vụ xây dựng Quân đội trong tình hình mới.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Đổi mới nội dung và phương pháp giáo dục, đào tạo.
-        - Nâng cao chất lượng đội ngũ giáo viên, cán bộ quản lý.
-        - Gắn đào tạo với yêu cầu thực tiễn của đơn vị.
-        - Nâng cao chất lượng đào tạo cán bộ.
-        - Xây dựng môi trường giáo dục chính quy, hiện đại.
-        `,
-        url: "https://tapchiqptd.vn/vi/bao-ve-to-quoc/chu-truong-giai-phap-dot-pha-nang-cao-chat-luong-hieu-qua-cong-tac-nghien-cuu-khoa-hoc-quan-su/20094.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1658-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về công tác hậu cần Quân đội đến năm 2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng công tác hậu cần.
-        - Bảo đảm đời sống vật chất, tinh thần bộ đội.
-        - Chủ động bảo đảm hậu cần cho các nhiệm vụ.
-        - Quản lý và sử dụng hiệu quả nguồn lực hậu cần.
-        `,
-        url: "https://tapchiqptd.vn/vi/bao-ve-to-quoc/chu-truong-giai-phap-dot-pha-nang-cao-chat-luong-hieu-qua-cong-tac-nghien-cuu-khoa-hoc-quan-su/20094.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1659-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về nâng cao chất lượng huấn luyện giai đoạn 2023–2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao chất lượng huấn luyện quân sự.
-        - Huấn luyện sát thực tế nhiệm vụ.
-        - Kết hợp huấn luyện quân sự với giáo dục chính trị.
-        - Nâng cao trình độ và khả năng thực hiện nhiệm vụ.
-        - Bảo đảm an toàn trong huấn luyện và diễn tập.
-        `,
-        url: "https://tapchiqptd.vn/vi/bao-ve-to-quoc/chu-truong-giai-phap-dot-pha-nang-cao-chat-luong-hieu-qua-cong-tac-nghien-cuu-khoa-hoc-quan-su/20094.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 1661-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về lãnh đạo công tác tài chính Quân đội đến năm 2030.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Nâng cao hiệu quả quản lý tài chính.
-        - Bảo đảm ngân sách thực hiện nhiệm vụ.
-        - Thực hành tiết kiệm, chống lãng phí.
-        - Tăng cường công khai, minh bạch và kiểm tra tài chính.
-        `,
-        url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/trien-khai-thuc-hien-co-hieu-qua-cong-tac-tai-chinh-quan-doi-nam-2025/23781.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 44-NQ/TW",
-        date: "24/11/2023",
-        agency: "Ban Chấp hành Trung ương Đảng",
-        description: "Về Chiến lược bảo vệ Tổ quốc trong tình hình mới.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Bảo vệ vững chắc độc lập, chủ quyền và toàn vẹn lãnh thổ.
-        - Bảo vệ Đảng, Nhà nước, Nhân dân và chế độ xã hội chủ nghĩa.
-        - Xây dựng nền quốc phòng toàn dân vững mạnh.
-        - Kết hợp chặt chẽ nhiệm vụ xây dựng và bảo vệ Tổ quốc.
-        - Xây dựng lực lượng vũ trang nhân dân vững mạnh.
-        `,
-        url: "https://tapchiqptd.vn/vi/quan-triet-thuc-hien-nghi-quyet/nhung-noi-dung-co-ban-cua-nghi-quyet-trung-uong-8-khoa-xiii-ve-chien-luoc-bao-ve-to-quoc-t/21360.html?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 57-NQ/TW",
-        date: "22/12/2024",
-        agency: "Bộ Chính trị",
-        description: "Về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Đẩy mạnh phát triển khoa học và công nghệ.
-        - Thúc đẩy đổi mới sáng tạo.
-        - Phát triển hạ tầng số và dữ liệu số.
-        - Nâng cao năng lực chuyển đổi số.
-        - Ứng dụng công nghệ vào quản lý và thực hiện nhiệm vụ.
-        `,
-        url: "https://baochinhphu.vn/nghi-quyet-so-57-tu-tam-nhin-den-hanh-dong-de-tang-toc-trong-ky-nguyen-so-102241227194540796.htm?utm_source=chatgpt.com"
-    },
-
-    {
-        title: "Nghị quyết 3488-NQ/QUTW",
-        date: "29/01/2025",
-        agency: "Quân ủy Trung ương",
-        description: "Về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số trong Quân đội.",
-        content: `
-        NỘI DUNG HỌC TẬP:
-
-        - Phát triển khoa học và công nghệ trong Quân đội.
-        - Đẩy mạnh đổi mới sáng tạo.
-        - Tăng cường ứng dụng công nghệ số.
-        - Nâng cao năng lực nghiên cứu và làm chủ công nghệ.
-        - Thúc đẩy chuyển đổi số trong các cơ quan, đơn vị.
-        `,
-        url: "https://www.qdnd.vn/giao-duc-khoa-hoc/nha-truong-quan-doi/hoc-vien-quan-y-quan-triet-trien-khai-thuc-hien-nghi-quyet-so-3488-nq-qutw-818493"
-    
-
- },
-
+  
     {
         title: "Nghị quyết 1659-NQ/QUTW",
         date: "20/12/2022",
@@ -8997,15 +10135,40 @@ const danhSachNghiQuyetBBB11 = [
     },
 ];
 
+// =====================================================
+// BBB11 - HỌC TẬP NGHỊ QUYẾT
+// BẢN GHÉP THỐNG NHẤT
+// =====================================================
+
+// 1. KIỂM TRA DỮ LIỆU VÀ HÀM HỖ TRỢ
+// Giữ nguyên danhSachNghiQuyetBBB11 đã khai báo trong dự án.
+
+if (typeof window.escapeHTML !== "function") {
+    window.escapeHTML = function (value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    };
+}
+
 function layNamNghiQuyetBBB11(vanBan) {
-    const ngay = (vanBan.date || "").match(/\d{2}\/\d{2}\/(\d{4})/);
+    const ngay = String(vanBan?.date || "").match(
+        /\d{2}\/\d{2}\/(\d{4})/
+    );
+
     return ngay ? ngay[1] : "Chưa xác minh";
 }
 
 function layChuDeNghiQuyetBBB11(vanBan) {
     const noiDung = (
-        (vanBan.title || "") + " " +
-        (vanBan.description || "")
+        (vanBan?.title || "") + " " +
+        (vanBan?.description || "")
     ).toLowerCase();
 
     if (/765|1657|1659|huấn luyện|đào tạo/.test(noiDung))
@@ -9030,35 +10193,49 @@ function layChuDeNghiQuyetBBB11(vanBan) {
 }
 
 function locNghiQuyetBBB11(nam, chuDe) {
-    return danhSachNghiQuyetBBB11.filter(function(vanBan) {
-        const dungNam = !nam || nam === "Tất cả" ||
+    if (!Array.isArray(window.danhSachNghiQuyetBBB11)) {
+        return [];
+    }
+
+    return window.danhSachNghiQuyetBBB11.filter(function (vanBan) {
+        const dungNam =
+            !nam ||
+            nam === "Tất cả" ||
             layNamNghiQuyetBBB11(vanBan) === nam;
 
-        const dungChuDe = !chuDe || chuDe === "Tất cả" ||
+        const dungChuDe =
+            !chuDe ||
+            chuDe === "Tất cả" ||
             layChuDeNghiQuyetBBB11(vanBan) === chuDe;
 
         return dungNam && dungChuDe;
     });
 }
 
+// Hỗ trợ dữ liệu được khai báo bằng let/const trong script hiện tại.
+// Nếu mảng đã được khai báo ở phạm vi toàn cục, hàm dưới đây
+// lấy dữ liệu từ chính mảng đó.
+function layDuLieuNghiQuyetBBB11() {
+    if (typeof danhSachNghiQuyetBBB11 !== "undefined" &&
+        Array.isArray(danhSachNghiQuyetBBB11)) {
+        return danhSachNghiQuyetBBB11;
+    }
 
+    if (Array.isArray(window.danhSachNghiQuyetBBB11)) {
+        return window.danhSachNghiQuyetBBB11;
+    }
 
- // =============================================
- // GIAO DIỆN TRANG NGHỊ QUYẾT
- // =============================================
-
-/* =========================================
-   HỌC TẬP NGHỊ QUYẾT BBB11
-========================================= */
-
+    return null;
+}
 
 let nghiQuyetDangXemBBB11 = 0;
+
+// 2. GIAO DIỆN TRANG NGHỊ QUYẾT
 
 window.resolutionPage = function () {
     return `
         <div class="page-box resolution-app resolution-unit-theme">
 
-            <!-- BANNER HỌC TẬP NGHỊ QUYẾT -->
             <section class="res-hero-banner manual-hero-banner">
                 <img
                     src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/hoc-tap-nghi-quyet2.png"
@@ -9072,7 +10249,6 @@ window.resolutionPage = function () {
                 </p>
             </section>
 
-            <!-- MỤC ĐÍCH HỌC TẬP -->
             <div class="notice-card res-purpose-box">
                 <h3>🎖️ MỤC ĐÍCH HỌC TẬP</h3>
                 <p>
@@ -9081,141 +10257,293 @@ window.resolutionPage = function () {
                 </p>
             </div>
 
-            <div class="res-section-bar">
-                <h3>📖 DANH SÁCH NGHỊ QUYẾT</h3>
+            <!-- CẢNH BÁO AN TOÀN THÔNG TIN -->
+            <div id="bbb11ResolutionSecurityNotice"></div>
+
+            <!-- CHỈ HIỆN DANH SÁCH SAU KHI XÁC NHẬN -->
+            <div id="bbb11ResolutionDocuments" style="display:none;">
+
+                <div class="res-section-bar">
+                    <h3>📖 DANH SÁCH NGHỊ QUYẾT</h3>
+                </div>
+
+                <div id="resolutionList" class="res-list-grid"></div>
+
+                <div class="resolution-reader-card res-panel">
+
+                    <div class="res-panel-head">
+                        <h3 id="resolutionReaderTitle">
+                            📖 KHUNG ĐỌC TÀI LIỆU
+                        </h3>
+                    </div>
+
+                    <p id="resolutionReaderDescription" class="res-reader-desc">
+                        Chọn nghị quyết để xem nội dung học tập.
+                    </p>
+
+                    <div id="resolutionReaderContent" class="res-reader-summary">
+                        <p>Vui lòng chọn một tài liệu ở danh sách bên trên.</p>
+                    </div>
+
+                    <div class="resolution-reader-actions res-actions">
+
+                        <button type="button"
+                            class="action-button res-btn-primary"
+                            onclick="window.taiLaiNghiQuyet()">
+                            🔄 TẢI LẠI
+                        </button>
+
+                        <button type="button"
+                            class="action-button res-btn-secondary"
+                            onclick="window.moNghiQuyetBenNgoai()">
+                            🌐 MỞ VĂN BẢN GỐC
+                        </button>
+
+                    </div>
+
+                    <iframe
+                        id="resolutionReader"
+                        class="res-iframe"
+                        title="Khung đọc nghị quyết"
+                        src="about:blank"
+                        loading="lazy">
+                    </iframe>
+
+                    <p id="resolutionReaderNote" class="res-note">
+                        Nếu website nguồn chặn nhúng, hãy sử dụng nút
+                        mở văn bản gốc để truy cập tài liệu.
+                    </p>
+
+                </div>
+
+                <div class="resolution-web-box res-panel">
+                    <div class="res-panel-head">
+                        <h3>🌐 XEM TÀI LIỆU TRỰC TIẾP</h3>
+                    </div>
+
+                    <iframe
+                        id="resolutionWebFrame"
+                        class="res-iframe"
+                        src="about:blank"
+                        title="Nội dung nghị quyết"
+                        loading="lazy">
+                    </iframe>
+
+                    <p id="resolutionWebNote" class="res-note">
+                        Chọn nghị quyết để xem tài liệu tại đây.
+                    </p>
+                </div>
+
             </div>
-
-            <div id="resolutionList" class="res-list-grid"></div>
-
-            <div class="resolution-reader-card res-panel">
-
-                <div class="res-panel-head">
-                    <h3 id="resolutionReaderTitle">
-                        📖 KHUNG ĐỌC TÀI LIỆU
-                    </h3>
-                </div>
-
-                <p id="resolutionReaderDescription" class="res-reader-desc">
-                    Chọn nghị quyết để xem nội dung học tập.
-                </p>
-
-                <div id="resolutionReaderContent" class="res-reader-summary">
-                    <p>Vui lòng chọn một tài liệu ở danh sách bên trên.</p>
-                </div>
-
-                <div class="resolution-reader-actions res-actions">
-
-                    <button class="action-button res-btn-primary"
-                        onclick="taiLaiNghiQuyet()">
-                        🔄 TẢI LẠI
-                    </button>
-
-                    <button class="action-button res-btn-secondary"
-                        onclick="moNghiQuyetBenNgoai()">
-                        🌐 MỞ VĂN BẢN GỐC
-                    </button>
-
-                </div>
-
-                <iframe
-                    id="resolutionReader"
-                    class="res-iframe"
-                    title="Khung đọc nghị quyết"
-                    src="about:blank"
-                    loading="lazy">
-                </iframe>
-
-                <p id="resolutionReaderNote" class="res-note">
-                    Nếu website nguồn chặn nhúng, bạn vẫn có thể
-                    đọc phần nội dung học tập tóm tắt ở phía trên.
-                </p>
-
-            </div>
-
-            <div class="resolution-web-box res-panel">
-                <div class="res-panel-head">
-                    <h3>🌐 XEM TÀI LIỆU TRỰC TIẾP</h3>
-                </div>
-
-                <iframe
-                    id="resolutionWebFrame"
-                    class="res-iframe"
-                    src="about:blank"
-                    title="Nội dung nghị quyết"
-                    loading="lazy">
-                </iframe>
-
-                <p id="resolutionWebNote" class="res-note">
-                    Chọn nghị quyết để xem tài liệu tại đây.
-                </p>
-            </div>
-
         </div>
     `;
 };
-/* =========================================
-   HIỂN THỊ DANH SÁCH NGHỊ QUYẾT
-========================================= */
 
-window.hienThiTaiLieuNghiQuyet = function () {
-    const list = document.getElementById("resolutionList");
+// 3. HIỂN THỊ CẢNH BÁO AN TOÀN THÔNG TIN
 
-    if (!list) return;
+window.hienThiCanhBaoNghiQuyet = function () {
+    const notice = document.getElementById(
+        "bbb11ResolutionSecurityNotice"
+    );
 
-    if (!Array.isArray(danhSachNghiQuyetBBB11)) {
-        list.innerHTML = "<p>Không tìm thấy dữ liệu nghị quyết.</p>";
+    const documents = document.getElementById(
+        "bbb11ResolutionDocuments"
+    );
+
+    if (!notice || !documents) {
+        console.error(
+            "BBB11: Không tìm thấy khu vực cảnh báo hoặc tài liệu nghị quyết."
+        );
         return;
     }
 
-    list.innerHTML = danhSachNghiQuyetBBB11.map((item, index) => `
-        <div class="list-item">
-            <h3>${index + 1}. ${escapeHTML(item.title)}</h3>
+    documents.style.display = "none";
 
-            <p><strong>Ngày ban hành:</strong>
-                ${escapeHTML(item.date || "Chưa cập nhật")}
+    notice.innerHTML = `
+        <div class="notice-card" style="
+            margin:20px 0;
+            padding:22px;
+            border:2px solid #c62828;
+            border-radius:12px;
+            background:#fff8e1;
+            color:#222;
+        ">
+            <h3 style="color:#b71c1c">
+                ⚠️ CẢNH BÁO AN TOÀN THÔNG TIN
+            </h3>
+
+            <p>
+                Tài liệu được sử dụng phục vụ mục đích học tập,
+                nghiên cứu và giáo dục chính trị tại đơn vị.
             </p>
 
-            <p><strong>Cơ quan:</strong>
-                ${escapeHTML(item.agency || "Chưa cập nhật")}
+            <ul>
+                <li>Không tự ý sao chép, chụp ảnh hoặc phát tán
+                    tài liệu khi chưa được phép.</li>
+                <li>Không đưa thông tin nội bộ, bí mật quân sự hoặc
+                    tài liệu mật lên dịch vụ trực tuyến công cộng.</li>
+                <li>Bảo vệ tài khoản, mật khẩu và thông tin đăng nhập.</li>
+                <li>Báo cáo ngay khi phát hiện nguy cơ lộ lọt thông tin.</li>
+            </ul>
+
+            <p>
+                <strong>
+                    Bạn cần đọc và chấp hành các quy định
+                    bảo đảm an toàn thông tin.
+                </strong>
             </p>
 
-            <p>${escapeHTML(item.description || "")}</p>
+            <button type="button"
+                class="action-button res-btn-primary"
+                onclick="window.xacNhanCanhBaoNghiQuyet()">
+                Tôi đã đọc và đồng ý
+            </button>
 
-            <button class="action-button"
-                onclick="chonNghiQuyetBBB11(${index})">
-                📖 XEM NỘI DUNG
+            <button type="button"
+                class="action-button res-btn-secondary"
+                onclick="window.quayLaiTuCanhBaoNghiQuyet()">
+                Quay lại
             </button>
         </div>
-    `).join("");
+    `;
 };
 
+// 4. XÁC NHẬN CẢNH BÁO
 
+window.xacNhanCanhBaoNghiQuyet = function () {
+    const notice = document.getElementById(
+        "bbb11ResolutionSecurityNotice"
+    );
 
-/* =========================================
-   CHỌN NGHỊ QUYẾT ĐỂ ĐỌC
-========================================= */
+    const documents = document.getElementById(
+        "bbb11ResolutionDocuments"
+    );
+
+    if (!notice || !documents) return;
+
+    notice.innerHTML = "";
+    documents.style.display = "block";
+
+    window.hienThiTaiLieuNghiQuyet();
+};
+
+// 5. QUAY LẠI TRANG CHÍNH
+
+window.quayLaiTuCanhBaoNghiQuyet = function () {
+    if (typeof window.showHome === "function") {
+        window.showHome();
+    } else {
+        alert("Bạn có thể chọn một chức năng khác trên menu.");
+    }
+};
+
+// 6. HIỂN THỊ DANH SÁCH NGHỊ QUYẾT
+// Chỉ sử dụng MỘT hàm duy nhất.
+
+window.hienThiTaiLieuNghiQuyet = function (danhSachLoc) {
+    const list = document.getElementById("resolutionList");
+
+    if (!list) {
+        console.error("BBB11: Không tìm thấy resolutionList.");
+        return;
+    }
+
+    const duLieu = layDuLieuNghiQuyetBBB11();
+
+    if (!duLieu) {
+        list.textContent =
+            "Không tìm thấy dữ liệu nghị quyết. Hãy kiểm tra khai báo mảng dữ liệu.";
+        console.error(
+            "BBB11: danhSachNghiQuyetBBB11 chưa được khai báo hoặc không phải mảng."
+        );
+        return;
+    }
+
+    const danhSach = Array.isArray(danhSachLoc)
+        ? danhSachLoc
+        : duLieu;
+
+    if (danhSach.length === 0) {
+        list.innerHTML =
+            "<p>Không tìm thấy nghị quyết phù hợp.</p>";
+        return;
+    }
+
+    list.innerHTML = danhSach.map(function (item) {
+        const indexGoc = duLieu.indexOf(item);
+
+        return `
+            <div class="list-item resolution-card">
+                <h3>
+                    📘 ${window.escapeHTML(item.title || "Nghị quyết chưa có tiêu đề")}
+                </h3>
+
+                <p>
+                    <strong>Ngày ban hành:</strong>
+                    ${window.escapeHTML(item.date || "Chưa cập nhật")}
+                </p>
+
+                <p>
+                    <strong>Cơ quan:</strong>
+                    ${window.escapeHTML(item.agency || "Chưa cập nhật")}
+                </p>
+
+                <p>
+                    <strong>Chủ đề:</strong>
+                    ${window.escapeHTML(layChuDeNghiQuyetBBB11(item))}
+                </p>
+
+                <p>
+                    <strong>Trích yếu:</strong>
+                    ${window.escapeHTML(item.description || "Chưa có trích yếu")}
+                </p>
+
+                <button type="button"
+                    class="action-button"
+                    onclick="window.chonNghiQuyetBBB11(${indexGoc})">
+                    📖 XEM NỘI DUNG
+                </button>
+            </div>
+        `;
+    }).join("");
+};
+
+// 7. LỌC NGHỊ QUYẾT THEO NĂM VÀ CHỦ ĐỀ
+// Có thể gọi từ các bộ lọc nếu giao diện đã có.
+
+window.apDungLocNghiQuyetBBB11 = function (nam, chuDe) {
+    const danhSach = locNghiQuyetBBB11(nam, chuDe);
+    window.hienThiTaiLieuNghiQuyet(danhSach);
+};
+
+// 8. CHỌN NGHỊ QUYẾT ĐỂ ĐỌC
 
 window.chonNghiQuyetBBB11 = function (index) {
-    const item = danhSachNghiQuyetBBB11[index];
+    const duLieu = layDuLieuNghiQuyetBBB11();
 
-    if (!item) {
+    if (!duLieu || !duLieu[index]) {
         alert("Không tìm thấy nghị quyết!");
         return;
     }
 
+    const item = duLieu[index];
     nghiQuyetDangXemBBB11 = index;
 
-    // Hiển thị tiêu đề
     const title = document.getElementById("resolutionReaderTitle");
     const description = document.getElementById("resolutionReaderDescription");
     const content = document.getElementById("resolutionReaderContent");
+    const reader = document.getElementById("resolutionReader");
+    const webFrame = document.getElementById("resolutionWebFrame");
+    const readerNote = document.getElementById("resolutionReaderNote");
+    const webNote = document.getElementById("resolutionWebNote");
 
     if (title) {
-        title.textContent = item.title || "Nghị quyết";
+        title.textContent = "📖 " + (item.title || "Nghị quyết");
     }
 
     if (description) {
-        description.textContent = item.description || "";
+        description.textContent =
+            item.description || "Chưa có trích yếu.";
     }
 
     if (content) {
@@ -9223,32 +10551,42 @@ window.chonNghiQuyetBBB11 = function (index) {
             item.content || "Chưa có nội dung văn bản được lưu.";
     }
 
-    // Hiển thị đường link trực tiếp trong trang
-    const frame = document.getElementById("resolutionWebFrame");
-    const note = document.getElementById("resolutionWebNote");
+    const url = typeof item.url === "string" ? item.url.trim() : "";
 
-    if (frame) {
-        if (item.url) {
-            frame.src = item.url;
+    const urlHopLe = /^https?:\/\/\S+$/i.test(url);
 
-            if (note) {
-                note.textContent =
-                    "Đang thử tải tài liệu. Nếu không hiển thị, website nguồn có thể chặn khung xem trực tiếp.";
-            }
-        } else {
-            frame.src = "about:blank";
+    if (urlHopLe) {
+        if (reader) reader.src = url;
+        if (webFrame) webFrame.src = url;
 
-            if (note) {
-                note.textContent = "Nghị quyết này chưa có đường link tài liệu.";
-            }
+        if (readerNote) {
+            readerNote.textContent =
+                "Nếu tài liệu không hiển thị, website nguồn có thể chặn nhúng.";
+        }
+
+        if (webNote) {
+            webNote.textContent =
+                "Đang tải tài liệu. Nếu khung trống, hãy mở văn bản gốc.";
+        }
+    } else {
+        if (reader) reader.src = "about:blank";
+        if (webFrame) webFrame.src = "about:blank";
+
+        if (readerNote) {
+            readerNote.textContent = "Tài liệu chưa có đường dẫn hợp lệ.";
+        }
+
+        if (webNote) {
+            webNote.textContent =
+                "Nghị quyết này chưa có đường dẫn HTTPS hoặc HTTP hợp lệ.";
         }
     }
 
-    // Hiện khu vực đọc nghị quyết nếu đang bị ẩn
-    const reader = document.getElementById("resolutionReader");
-
     if (reader) {
         reader.style.display = "block";
+    }
+
+    if (reader && typeof reader.scrollIntoView === "function") {
         reader.scrollIntoView({
             behavior: "smooth",
             block: "start"
@@ -9256,101 +10594,52 @@ window.chonNghiQuyetBBB11 = function (index) {
     }
 };
 
-
-/* =========================================
-   TẢI LẠI NGHỊ QUYẾT
-========================================= */
+// 9. TẢI LẠI NGHỊ QUYẾT ĐANG XEM
 
 window.taiLaiNghiQuyet = function () {
-    chonNghiQuyetBBB11(nghiQuyetDangXemBBB11);
+    window.chonNghiQuyetBBB11(nghiQuyetDangXemBBB11);
 };
 
-
-/* =========================================
-   MỞ VĂN BẢN GỐC
-========================================= */
+// 10. MỞ VĂN BẢN GỐC
 
 window.moNghiQuyetBenNgoai = function () {
-    const item = danhSachNghiQuyetBBB11[nghiQuyetDangXemBBB11];
+    const duLieu = layDuLieuNghiQuyetBBB11();
 
-    if (!item || !item.url) {
-        alert("Tài liệu chưa có đường dẫn!");
+    const item = duLieu
+        ? duLieu[nghiQuyetDangXemBBB11]
+        : null;
+
+    const url = typeof item?.url === "string"
+        ? item.url.trim()
+        : "";
+
+    if (!item || !/^https?:\/\/\S+$/i.test(url)) {
+        alert("Tài liệu chưa có đường dẫn hợp lệ!");
         return;
     }
 
-    window.open(item.url, "_blank", "noopener,noreferrer");
+    window.open(url, "_blank", "noopener,noreferrer");
 };
 
+// 11. GHI NHẬN LỖI PROMISE ĐỂ HỖ TRỢ KIỂM TRA
 
-// =============================================
-// HIỂN THỊ TOÀN BỘ NGHỊ QUYẾT
-// =============================================
-
-window.hienThiTaiLieuNghiQuyet = function () {
-    const khung = document.getElementById("resolutionList");
-
-    if (!khung) return;
-
-    if (!Array.isArray(danhSachNghiQuyetBBB11)) {
-        khung.textContent = "Không tìm thấy dữ liệu nghị quyết.";
-        return;
-    }
-
-    khung.innerHTML = danhSachNghiQuyetBBB11.map((item, index) => `
-        <div class="list-item resolution-card">
-            <h3>${index + 1}. 📘 ${escapeHTML(item.title || "")}</h3>
-
-            <p><strong>Ngày ban hành:</strong>
-                ${escapeHTML(item.date || "Chưa cập nhật")}
-            </p>
-
-            <p><strong>Cơ quan:</strong>
-                ${escapeHTML(item.agency || "Chưa cập nhật")}
-            </p>
-
-            <p><strong>Trích yếu:</strong>
-                ${escapeHTML(item.description || "")}
-            </p>
-
-            <button
-                type="button"
-                class="action-button"
-                onclick="window.chonNghiQuyetBBB11(${index})">
-                📖 XEM NỘI DUNG
-            </button>
-        </div>
-    `).join("");
-};
-
-console.log("BBB11: Đã tải script.js");
-console.log("showPage:", typeof window.showPage);
-console.log("resolutionPage:", typeof window.resolutionPage);
-console.log("hienThiTaiLieuNghiQuyet:",
-    typeof window.hienThiTaiLieuNghiQuyet);
-    // BẮT LỖI PROMISE TOÀN HỆ THỐNG BBB11
-window.addEventListener("unhandledrejection", function(event) {
+window.addEventListener("unhandledrejection", function (event) {
     console.error("BBB11 - LỖI PROMISE:", event.reason);
-
-    if (event.reason === undefined) {
-        console.error("Promise bị từ chối nhưng không có thông tin lỗi.");
-    }
 });
 
-// MÃ HÓA HTML ĐỂ HIỂN THỊ NỘI DUNG AN TOÀN
-function educationEscapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+// 12. KIỂM TRA TẢI MÃ
+console.log("BBB11: Đã nạp mã học tập nghị quyết.");
+console.log("resolutionPage:", typeof window.resolutionPage);
+console.log(
+    "hienThiTaiLieuNghiQuyet:",
+    typeof window.hienThiTaiLieuNghiQuyet
+);
+console.log(
+    "hienThiCanhBaoNghiQuyet:",
+    typeof window.hienThiCanhBaoNghiQuyet
+);
 
-
-window.capNhatDanhSachBaiHocChinhTri =
-    capNhatDanhSachBaiHocChinhTri;
-
+ 
 /* =========================================
    TRANG QUẢN LÝ THÀNH VIÊN BBB11
    ========================================= */
