@@ -10298,7 +10298,37 @@ window.resolutionPage = function () {
                             onclick="window.moNghiQuyetBenNgoai()">
                             🌐 MỞ VĂN BẢN GỐC
                         </button>
+<!-- THANH THU PHÓNG TRÊN ĐIỆN THOẠI -->
+<div class="resolution-zoom-toolbar" id="resolutionZoomToolbar">
 
+    <button type="button"
+        onclick="window.bbb11DoiZoom(-10)">
+        A−
+    </button>
+
+    <input
+        type="range"
+        id="resolutionZoomRange"
+        min="50"
+        max="200"
+        step="10"
+        value="100"
+        oninput="window.bbb11DatZoom(this.value)"
+        aria-label="Thu phóng tài liệu">
+
+    <button type="button"
+        onclick="window.bbb11DoiZoom(10)">
+        A+
+    </button>
+
+    <span id="resolutionZoomLabel">100%</span>
+
+    <button type="button"
+        onclick="window.bbb11DatZoom(100)">
+        ĐẶT LẠI
+    </button>
+
+</div>
                     </div>
 
                     <iframe
@@ -13070,5 +13100,37 @@ window.moGameNgoaiBBB11 = function () {
         "noopener,noreferrer"
     );
 };
+// THU PHÓNG NỘI DUNG NGHỊ QUYẾT BBB11
+window.bbb11MucZoomNghiQuyet = 100;
 
+window.bbb11DatZoom = function (value) {
+    const zoom = Math.max(
+        50,
+        Math.min(200, Number(value) || 100)
+    );
+
+    window.bbb11MucZoomNghiQuyet = zoom;
+
+    const range = document.getElementById("resolutionZoomRange");
+    const label = document.getElementById("resolutionZoomLabel");
+    const content = document.getElementById("resolutionReaderContent");
+
+    if (range) range.value = zoom;
+    if (label) label.textContent = zoom + "%";
+
+    // Phóng to phần văn bản HTML đã lưu trong hệ thống
+    if (content) {
+        content.style.fontSize = (16 * zoom / 100) + "px";
+    }
+
+    // Lưu ý: không thể ép PDF bên trong iframe của website
+    // bên ngoài thay đổi mức zoom do giới hạn bảo mật trình duyệt.
+};
+
+window.bbb11DoiZoom = function (delta) {
+    const range = document.getElementById("resolutionZoomRange");
+    const current = range ? Number(range.value) : 100;
+
+    window.bbb11DatZoom(current + delta);
+};
 })();
