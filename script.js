@@ -10230,7 +10230,7 @@ function layDuLieuNghiQuyetBBB11() {
 
 let nghiQuyetDangXemBBB11 = 0;
 
-// 2. GIAO DIỆN TRANG NGHỊ QUYẾT
+// 2. GIAO DIỆN TRANG NGHỊ QUYẾT (ĐÃ TỐI ƯU GỌN CHO ĐIỆN THOẠI)
 
 window.resolutionPage = function () {
     return `
@@ -10269,12 +10269,18 @@ window.resolutionPage = function () {
 
                 <div id="resolutionList" class="res-list-grid"></div>
 
-                <div class="resolution-reader-card res-panel">
+                <div id="resolutionReaderPanel" class="resolution-reader-card res-panel">
 
-                    <div class="res-panel-head">
+                    <div class="res-panel-head res-panel-head-row">
                         <h3 id="resolutionReaderTitle">
                             📖 KHUNG ĐỌC TÀI LIỆU
                         </h3>
+                        <button type="button"
+                            id="btnToggleReaderSize"
+                            class="action-button res-btn-expand"
+                            onclick="window.bbb11MoRongKhungDoc()">
+                            🔍 Phóng to khung
+                        </button>
                     </div>
 
                     <p id="resolutionReaderDescription" class="res-reader-desc">
@@ -10286,7 +10292,6 @@ window.resolutionPage = function () {
                     </div>
 
                     <div class="resolution-reader-actions res-actions">
-
                         <button type="button"
                             class="action-button res-btn-primary"
                             onclick="window.taiLaiNghiQuyet()">
@@ -10298,37 +10303,36 @@ window.resolutionPage = function () {
                             onclick="window.moNghiQuyetBenNgoai()">
                             🌐 MỞ VĂN BẢN GỐC
                         </button>
-<!-- THANH THU PHÓNG TRÊN ĐIỆN THOẠI -->
-<div class="resolution-zoom-toolbar" id="resolutionZoomToolbar">
+                    </div>
 
-    <button type="button"
-        onclick="window.bbb11DoiZoom(-10)">
-        A−
-    </button>
+                    <!-- THANH THU PHÓNG TÁCH RIÊNG GỌN GÀNG -->
+                    <div class="resolution-zoom-toolbar" id="resolutionZoomToolbar">
+                        <button type="button"
+                            onclick="window.bbb11DoiZoom(-10)">
+                            A−
+                        </button>
 
-    <input
-        type="range"
-        id="resolutionZoomRange"
-        min="50"
-        max="200"
-        step="10"
-        value="100"
-        oninput="window.bbb11DatZoom(this.value)"
-        aria-label="Thu phóng tài liệu">
+                        <input
+                            type="range"
+                            id="resolutionZoomRange"
+                            min="50"
+                            max="200"
+                            step="10"
+                            value="100"
+                            oninput="window.bbb11DatZoom(this.value)"
+                            aria-label="Thu phóng tài liệu">
 
-    <button type="button"
-        onclick="window.bbb11DoiZoom(10)">
-        A+
-    </button>
+                        <button type="button"
+                            onclick="window.bbb11DoiZoom(10)">
+                            A+
+                        </button>
 
-    <span id="resolutionZoomLabel">100%</span>
+                        <span id="resolutionZoomLabel">100%</span>
 
-    <button type="button"
-        onclick="window.bbb11DatZoom(100)">
-        ĐẶT LẠI
-    </button>
-
-</div>
+                        <button type="button"
+                            onclick="window.bbb11DatZoom(100)">
+                            ĐẶT LẠI
+                        </button>
                     </div>
 
                     <iframe
@@ -10369,6 +10373,19 @@ window.resolutionPage = function () {
     `;
 };
 
+// Hàm phóng to / thu nhỏ khung đọc nghị quyết trên màn hình điện thoại
+window.bbb11MoRongKhungDoc = function () {
+    const panel = document.getElementById("resolutionReaderPanel");
+    const btn = document.getElementById("btnToggleReaderSize");
+    if (!panel) return;
+
+    const expanded = panel.classList.toggle("res-panel-expanded");
+    document.body.style.overflow = expanded ? "hidden" : "";
+
+    if (btn) {
+        btn.textContent = expanded ? "🔽 Thu gọn khung" : "🔍 Phóng to khung";
+    }
+};
 // 3. HIỂN THỊ CẢNH BÁO AN TOÀN THÔNG TIN
 
 window.hienThiCanhBaoNghiQuyet = function () {
@@ -13146,21 +13163,4 @@ window.bbb11DoiZoom = function (delta) {
 
     window.bbb11DatZoom(current + delta);
 };
-    // THU GỌN / MỞ RỘNG MENU TRÊN ĐIỆN THOẠI
-function toggleMenuBBB11() {
-    const sidebar = document.querySelector(".sidebar");
-    const toggle = sidebar?.querySelector(".sidebar-toggle");
-
-    if (!sidebar || !toggle) return;
-
-    const isCollapsed =
-        sidebar.classList.toggle("menu-collapsed");
-
-    toggle.setAttribute(
-        "aria-expanded",
-        String(!isCollapsed)
-    );
-
-    toggle.textContent = isCollapsed ? "MỞ" : "THU GỌN";
-}
 })();
