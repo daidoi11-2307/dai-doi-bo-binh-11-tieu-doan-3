@@ -19227,6 +19227,356 @@ body .manual-app #manualReader {
         font-size: 18px !important;
     }
 }
+/* =====================================================
+   BBB11 - GIAO DIỆN ĐIỆN THOẠI
+===================================================== */
+@media screen and (max-width: 700px) {
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    .app {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .main-content,
+    #mainContent,
+    #pageContent,
+    .content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+        margin: 0 !important;
+    }
+
+    #pageContent {
+        overflow-wrap: anywhere;
+    }
+
+    #pageContent .page-box,
+    .page-box {
+        padding: 12px !important;
+        margin: 0 0 10px !important;
+    }
+}
+/* MENU ĐIỆN THOẠI */
+@media screen and (max-width: 700px) {
+
+    .sidebar {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-height: 245px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 8px !important;
+    }
+
+    .sidebar-title {
+        font-size: 16px !important;
+        padding: 7px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .sidebar:has(.menu-btn) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+    }
+
+    .sidebar .menu-btn,
+    .sidebar button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 39px !important;
+        padding: 8px 7px !important;
+        margin: 0 !important;
+        border-radius: 7px !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        white-space: normal !important;
+        text-align: left !important;
+    }
+
+    .sidebar .menu-btn i,
+    .sidebar button i {
+        width: 16px !important;
+        font-size: 13px !important;
+        flex: 0 0 16px !important;
+    }
+}
+/* CÁC Ô CHỨC NĂNG TRANG CHỦ */
+@media screen and (max-width: 700px) {
+
+    .card-grid,
+    .dashboard,
+    .manual-grid,
+    .gallery-grid,
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 112px !important;
+        height: auto !important;
+        padding: 10px 7px !important;
+        margin: 0 !important;
+    }
+
+    .card i {
+        font-size: 25px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .card h3 {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+
+    .card p {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+    }
+}
+/* CHỮ - NÚT - Ô NHẬP */
+@media screen and (max-width: 700px) {
+
+    #pageContent h1,
+    .page-box h1 {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+    }
+
+    #pageContent h2,
+    .page-box h2 {
+        font-size: 18px !important;
+        line-height: 1.35 !important;
+    }
+
+    #pageContent h3,
+    .page-box h3 {
+        font-size: 15px !important;
+        line-height: 1.35 !important;
+    }
+
+    #pageContent p,
+    .page-box p {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+    }
+
+    #pageContent button,
+    .page-box button,
+    .action-button,
+    .back-button {
+        max-width: 100% !important;
+        min-height: 40px !important;
+        padding: 9px 11px !important;
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+        white-space: normal !important;
+        touch-action: manipulation;
+    }
+
+    #pageContent input,
+    #pageContent select,
+    #pageContent textarea,
+    .page-box input,
+    .page-box select,
+    .page-box textarea {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        font-size: 16px !important;
+        padding: 10px !important;
+    }
+}
+/* =====================================================
+   HỌC TẬP NGHỊ QUYẾT - TÀI LIỆU TRÊN ĐIỆN THOẠI
+===================================================== */
+@media screen and (max-width: 700px) {
+
+    .resolution-app {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+        border-radius: 10px !important;
+    }
+
+    .resolution-app iframe,
+    .resolution-app embed,
+    .resolution-app object,
+    #pageContent iframe,
+    #pageContent embed,
+    #pageContent object,
+    .noi-dung-tai-lieu iframe,
+    .noi-dung-tai-lieu embed,
+    .noi-dung-tai-lieu object {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 58vh !important;
+        min-height: 300px !important;
+        max-height: 620px !important;
+        border: 0 !important;
+    }
+
+    .noi-dung-tai-lieu {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .resolution-app img,
+    .noi-dung-tai-lieu img {
+        max-width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+    }
+}
+/* NÚT THU PHÓNG TÀI LIỆU */
+.nut-thu-phong-tai-lieu {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    padding: 7px !important;
+    background: #fffdf5 !important;
+    border-radius: 9px !important;
+}
+
+.nut-thu-phong-tai-lieu button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    font-size: 19px !important;
+    touch-action: manipulation;
+}
+
+.nut-thu-phong-tai-lieu button:active {
+    transform: scale(0.95);
+}
+/* =====================================================
+   LOGO ĐĂNG NHẬP TRÊN ĐIỆN THOẠI
+===================================================== */
+@media screen and (max-width: 700px) {
+
+    html body.login-page #loginPage.login-container {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        justify-content: flex-start !important;
+        padding: 12px 10px 18px !important;
+    }
+
+    #loginPage img.login-emblem,
+    #loginPage .login-emblem {
+        display: block !important;
+        width: 76px !important;
+        height: 76px !important;
+        max-width: 76px !important;
+        max-height: 76px !important;
+        object-fit: contain !important;
+        margin: 0 auto 5px !important;
+    }
+
+    #loginPage .login-logo h1 {
+        font-size: 21px !important;
+        line-height: 1.2 !important;
+        margin: 4px 0 !important;
+    }
+
+    #loginPage .login-logo h2,
+    #loginPage .login-logo h3 {
+        font-size: 14px !important;
+        line-height: 1.25 !important;
+        margin: 4px 0 !important;
+    }
+
+    #loginPage .login-box,
+    #loginPage form {
+        width: 100% !important;
+        max-width: 390px !important;
+        padding: 16px !important;
+        margin: 0 auto !important;
+        border-radius: 12px !important;
+    }
+
+    #loginPage .login-box input,
+    #loginPage form input {
+        font-size: 16px !important;
+        padding: 11px !important;
+    }
+
+    #loginPage .login-box button,
+    #loginPage form button {
+        min-height: 42px !important;
+        padding: 10px !important;
+    }
+}
+/* ĐIỆN THOẠI MÀN HÌNH NHỎ */
+@media screen and (max-width: 380px) {
+
+    .sidebar {
+        max-height: 220px !important;
+    }
+
+    .sidebar .menu-btn,
+    .sidebar button {
+        font-size: 11px !important;
+        padding: 7px 5px !important;
+    }
+
+    .card {
+        min-height: 100px !important;
+    }
+
+    .card h3 {
+        font-size: 11px !important;
+    }
+
+    #loginPage img.login-emblem,
+    #loginPage .login-emblem {
+        width: 64px !important;
+        height: 64px !important;
+        max-width: 64px !important;
+        max-height: 64px !important;
+    }
+
+    #loginPage .login-logo h1 {
+        font-size: 18px !important;
+    }
+}
 
 /* =========================================
    BBB11 - CHỈ CHỈNH GIAO DIỆN ĐIỆN THOẠI
@@ -19398,6 +19748,8 @@ body .manual-app #manualReader {
         min-height: 300px !important;
     }
 }
+
+
 /* THANH THU PHÓNG NGHỊ QUYẾT */
 #bbb11ResolutionDocuments .resolution-zoom-toolbar {
     display: flex !important;
@@ -19523,227 +19875,6 @@ body .manual-app #manualReader {
     #resolutionWebFrame {
         height: 70vh;
         min-height: 400px;
-    }
-}
-/* SỬA KHUNG ĐỌC NGHỊ QUYẾT TRÊN ĐIỆN THOẠI */
-@media screen and (max-width: 600px) {
-    #bbb11ResolutionPage {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: hidden !important;
-        box-sizing: border-box !important;
-    }
-
-    #bbb11ResolutionPage * {
-        box-sizing: border-box;
-        max-width: 100%;
-    }
-
-    #bbb11ResolutionPage iframe {
-        display: block;
-        width: 100% !important;
-        height: 75vh !important;
-        border: none;
-    }
-
-    #bbb11ResolutionPage img {
-        height: auto;
-        object-fit: contain;
-    }
-
-    #bbb11ResolutionPage p,
-    #bbb11ResolutionPage h2,
-    #bbb11ResolutionPage h3 {
-        overflow-wrap: anywhere;
-    }
-}
-/* BBB11 - PHÓNG TO KHUNG XEM VIDEO TRUYỀN THỐNG */
-#bbb11ResolutionPage .video-container,
-#bbb11ResolutionPage .video-wrapper,
-#bbb11ResolutionPage .traditional-video,
-#bbb11ResolutionPage .video-box {
-    width: 100% !important;
-    max-width: 100% !important;
-}
-
-/* Khung video YouTube */
-#bbb11ResolutionPage iframe,
-#pageContent iframe {
-    max-width: 100%;
-}
-
-/* Giao diện điện thoại */
-@media screen and (max-width: 600px) {
-    #bbb11ResolutionPage .video-container,
-    #bbb11ResolutionPage .video-wrapper,
-    #bbb11ResolutionPage .traditional-video,
-    #bbb11ResolutionPage .video-box {
-        width: 100% !important;
-        margin: 10px 0 !important;
-    }
-
-    #bbb11ResolutionPage iframe,
-    #pageContent .video-container iframe,
-    #pageContent .video-wrapper iframe {
-        display: block;
-        width: 100% !important;
-        height: 56.25vw !important;
-        min-height: 220px !important;
-        max-height: 75vh;
-    }
-}
-/* BBB11 - FIX GIAO DIỆN TRÊN ĐIỆN THOẠI */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    overflow-x: hidden;
-}
-
-#homePage,
-#functionPage,
-#pageContent,
-#mainContent,
-.main-content,
-.page-box {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box;
-}
-
-@media screen and (max-width: 600px) {
-    #homePage,
-    #functionPage,
-    #pageContent,
-    #mainContent,
-    .main-content,
-    .page-box {
-        width: 100% !important;
-        min-width: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-
-    img,
-    video,
-    iframe {
-        max-width: 100%;
-    }
-
-    pre,
-    table {
-        max-width: 100%;
-        overflow-x: auto;
-    }
-}
-/* ==========================================
-   BBB11 - TỐI ƯU MENU VÀ Ô CHỨC NĂNG ĐIỆN THOẠI
-========================================== */
-
-@media screen and (max-width: 700px) {
-
-    /* MENU */
-    .sidebar {
-        width: 100% !important;
-        max-height: none !important;
-        min-height: 0 !important;
-        overflow: visible !important;
-        padding: 7px !important;
-    }
-
-    .sidebar-title {
-        grid-column: 1 / -1 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 8px !important;
-        margin: 0 !important;
-        padding: 8px !important;
-        font-size: 14px !important;
-    }
-
-    .sidebar .sidebar-toggle {
-        width: auto !important;
-        min-width: 65px !important;
-        min-height: 32px !important;
-        padding: 6px 10px !important;
-        font-size: 11px !important;
-        border: 1px solid #c5a044 !important;
-        border-radius: 6px !important;
-        color: white !important;
-        background: #315b43 !important;
-    }
-
-    .sidebar.menu-collapsed > :not(.sidebar-title) {
-        display: none !important;
-    }
-
-    .sidebar:not(.menu-collapsed) {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        align-content: start !important;
-        gap: 5px !important;
-    }
-
-    .sidebar .menu-heading {
-        grid-column: 1 / -1 !important;
-        margin: 4px 0 !important;
-        padding: 5px !important;
-    }
-
-    .sidebar .menu-btn,
-    .sidebar button:not(.sidebar-toggle) {
-        width: 100% !important;
-        min-width: 0 !important;
-        min-height: 34px !important;
-        padding: 6px !important;
-        margin: 0 !important;
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-        white-space: normal !important;
-    }
-
-    /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-    #homePage .card-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 7px !important;
-    }
-
-    #homePage .card-grid .card {
-        width: 100% !important;
-        min-width: 0 !important;
-        min-height: 88px !important;
-        height: auto !important;
-        padding: 8px 6px !important;
-        margin: 0 !important;
-    }
-
-    #homePage .card-grid .card i {
-        font-size: 21px !important;
-        margin-bottom: 5px !important;
-    }
-
-    #homePage .card-grid .card h3 {
-        font-size: 11px !important;
-        line-height: 1.3 !important;
-    }
-
-    #homePage .card-grid .card p {
-        font-size: 10px !important;
-        line-height: 1.35 !important;
     }
 }
 /* Tách hàng nút hành động và thanh zoom cho gọn */
