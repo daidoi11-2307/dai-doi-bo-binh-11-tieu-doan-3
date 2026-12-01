@@ -10585,45 +10585,58 @@ window.chonNghiQuyetBBB11 = function (index) {
 
     const urlHopLe = /^https?:\/\/\S+$/i.test(url);
 
-    if (urlHopLe) {
-        if (reader) reader.src = url;
-        if (webFrame) webFrame.src = url;
+    
+if (urlHopLe) {
+    // Chuẩn hóa đường dẫn PDF và yêu cầu vừa chiều ngang
+    const laPDF = /\.pdf(?:$|[?#])/i.test(url);
+    let urlHienThi = url;
 
-        if (readerNote) {
-            readerNote.textContent =
-                "Nếu tài liệu không hiển thị, website nguồn có thể chặn nhúng.";
-        }
-
-        if (webNote) {
-            webNote.textContent =
-                "Đang tải tài liệu. Nếu khung trống, hãy mở văn bản gốc.";
-        }
-    } else {
-        if (reader) reader.src = "about:blank";
-        if (webFrame) webFrame.src = "about:blank";
-
-        if (readerNote) {
-            readerNote.textContent = "Tài liệu chưa có đường dẫn hợp lệ.";
-        }
-
-        if (webNote) {
-            webNote.textContent =
-                "Nghị quyết này chưa có đường dẫn HTTPS hoặc HTTP hợp lệ.";
+    if (laPDF) {
+        // Không ghi đè fragment nếu đường dẫn đã có cấu hình riêng
+        if (!url.includes("#")) {
+            urlHienThi = url + "#view=FitH";
         }
     }
 
-    if (reader) {
-        reader.style.display = "block";
+    if (reader) reader.src = urlHienThi;
+    if (webFrame) webFrame.src = urlHienThi;
+
+    if (readerNote) {
+        readerNote.textContent =
+            "PDF được yêu cầu hiển thị vừa chiều ngang. Nếu vẫn khó đọc, hãy dùng công cụ zoom của trình xem PDF.";
     }
 
-    if (reader && typeof reader.scrollIntoView === "function") {
-        reader.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+    if (webNote) {
+        webNote.textContent =
+            "Đang tải tài liệu. Nếu khung trống, website nguồn có thể chặn nhúng.";
     }
-};
+} else {
+    if (reader) reader.src = "about:blank";
+    if (webFrame) webFrame.src = "about:blank";
 
+    if (readerNote) {
+        readerNote.textContent = "Tài liệu chưa có đường dẫn hợp lệ.";
+    }
+
+    if (webNote) {
+        webNote.textContent =
+            "Nghị quyết này chưa có đường dẫn HTTPS hoặc HTTP hợp lệ.";
+    }
+}
+
+if (reader) {
+    reader.style.display = "block";
+    reader.style.width = "100%";
+    reader.style.maxWidth = "100%";
+}
+
+if (reader && typeof reader.scrollIntoView === "function") {
+    reader.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+}
 // 9. TẢI LẠI NGHỊ QUYẾT ĐANG XEM
 
 window.taiLaiNghiQuyet = function () {
