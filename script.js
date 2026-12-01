@@ -1511,6 +1511,10 @@ if (page === "members") {
         "taiLieuThanhVien"
     );
 }
+if (page === "aiGenerator") {
+    content.innerHTML = window.aiGeneratorPage();
+    return;
+}
   // CẬP NHẬT THƯ VIỆN ẢNH
         if (
             page === "gallery" &&
@@ -13130,7 +13134,12 @@ window.moGameNgoaiBBB11 = function () {
         "noopener,noreferrer"
     );
 };
-// THU PHÓNG NỘI DUNG NGHỊ QUYẾT BBB11
+
+// ==========================================
+// THU PHÓNG NGHỊ QUYẾT BBB11
+// HỖ TRỢ ĐIỆN THOẠI VÀ MÁY TÍNH
+// ==========================================
+
 window.bbb11MucZoomNghiQuyet = 100;
 
 window.bbb11DatZoom = function (value) {
@@ -13148,19 +13157,283 @@ window.bbb11DatZoom = function (value) {
     if (range) range.value = zoom;
     if (label) label.textContent = zoom + "%";
 
-    // Phóng to phần văn bản HTML đã lưu trong hệ thống
+    // Phóng to văn bản HTML
     if (content) {
         content.style.fontSize = (16 * zoom / 100) + "px";
+        content.style.lineHeight = "1.6";
+        content.style.maxWidth = "100%";
+        content.style.boxSizing = "border-box";
+        content.style.overflowWrap = "anywhere";
     }
-
-    // Lưu ý: không thể ép PDF bên trong iframe của website
-    // bên ngoài thay đổi mức zoom do giới hạn bảo mật trình duyệt.
 };
 
 window.bbb11DoiZoom = function (delta) {
     const range = document.getElementById("resolutionZoomRange");
-    const current = range ? Number(range.value) : 100;
+    const current = range
+        ? Number(range.value)
+        : window.bbb11MucZoomNghiQuyet;
 
     window.bbb11DatZoom(current + delta);
 };
+
+// Đặt lại zoom
+window.bbb11DatLaiZoomNghiQuyet = function () {
+    window.bbb11DatZoom(100);
+};
+
+function aiGeneratorPage() {
+  return `
+    <div class="page-box" id="bbb11AIGenerator">
+      <h2>
+        <i class="fa-solid fa-brain"></i>
+        AI TẠO CÂU HỎI BBB11
+      </h2>
+
+      <p>
+        Nhập chủ đề để AI tự tạo 50 câu trắc nghiệm,
+        kèm đáp án đúng và giải thích.
+      </p>
+
+      <label for="bbb11QuizTopic">Chủ đề cần ôn tập</label>
+
+      <textarea
+        id="bbb11QuizTopic"
+        rows="3"
+        maxlength="500"
+        placeholder="Ví dụ: Kiến thức tin học cơ bản..."
+        style="width:100%;box-sizing:border-box;margin:10px 0;padding:12px;"
+      ></textarea>
+
+      <button
+        type="button"
+        class="menu-btn"
+        onclick="taoBoCauHoiBBB11()"
+      >
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        TẠO 50 CÂU HỎI
+      </button>
+
+      <p id="bbb11QuizStatus" role="status">
+        Sẵn sàng tạo câu hỏi.
+      </p>
+
+      <div id="bbb11QuizResults"></div>
+
+      <button
+        type="button"
+        class="menu-btn"
+        id="bbb11QuizGrade"
+        style="display:none"
+        onclick="chamDiemBBB11()"
+      >
+        CHẤM ĐIỂM VÀ XEM ĐÁP ÁN
+      </button>
+
+      <p id="bbb11QuizScore"></p>
+    </div>
+  `;
+}
+
+window.aiGeneratorPage = aiGeneratorPage;
+
+window.bbb11GeneratedQuestions = [];
+
+function escapeBBB11HTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function taoBoCauHoiBBB11() {
+  const topic = document
+    .getElementById("bbb11QuizTopic")?.value.trim();
+
+  const status = document.getElementById("bbb11QuizStatus");
+  const results = document.getElementById("bbb11QuizResults");
+  const gradeButton = document.getElementById("bbb11QuizGrade");
+  const score = document.getElementById("bbb11QuizScore");
+
+  if (!topic) {
+    alert("Bạn hãy nhập chủ đề cần tạo câu hỏi.");
+    return;
+  }
+
+  if (topic.length > 500) {
+    alert("Chủ đề không được vượt quá 500 ký tự.");
+    return;
+  }
+
+  const workerURL =
+    "https://bbb11-ai-assistant.ngvu26714.workers.dev/";
+
+  const questions = [];
+
+  window.bbb11GeneratedQuestions = [];
+  results.replaceChildren();
+  score.textContent = "";
+  gradeButton.style.display = "none";
+
+  const button = document.querySelector(
+    '#bbb11AIGenerator button[onclick="taoBoCauHoiBBB11()"]'
+  );
+
+  if (button) button.disabled = true;
+
+  try {
+    for (let batch = 0; batch < 5; batch++) {
+      status.textContent =
+        `Đang tạo câu hỏi: lượt ${batch + 1}/5...`;
+
+      const response = await fetch(workerURL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "generate_quiz",
+          topic,
+          batchIndex: batch
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || `Lỗi máy chủ: ${response.status}`
+        );
+      }
+
+      if (!Array.isArray(data.questions) ||
+          data.questions.length !== 10) {
+        throw new Error(
+          `Lượt ${batch + 1} không trả đủ 10 câu.`
+        );
+      }
+
+      questions.push(...data.questions);
+
+      status.textContent =
+        `Đã tạo ${questions.length}/50 câu hỏi.`;
+    }
+
+    window.bbb11GeneratedQuestions = questions;
+    hienThiCauHoiBBB11(questions);
+
+    status.textContent =
+      "Đã tạo xong 50 câu hỏi. Hãy chọn đáp án.";
+
+    gradeButton.style.display = "block";
+
+  } catch (error) {
+    window.bbb11GeneratedQuestions = questions;
+
+    status.textContent =
+      error.message +
+      (questions.length
+        ? ` Đã nhận được ${questions.length} câu.`
+        : "");
+
+    if (questions.length) {
+      hienThiCauHoiBBB11(questions);
+      gradeButton.style.display = "block";
+    }
+
+    console.error("BBB11 Quiz:", error);
+
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function hienThiCauHoiBBB11(questions) {
+  const results = document.getElementById("bbb11QuizResults");
+
+  results.innerHTML = questions.map((q, index) => `
+    <section class="page-box bbb11-ai-question"
+      style="margin:16px 0;padding:16px;">
+
+      <h3>
+        Câu ${index + 1}. ${escapeBBB11HTML(q.question)}
+      </h3>
+
+      ${q.options.map(option => `
+        <label style="
+          display:flex;
+          gap:10px;
+          align-items:flex-start;
+          padding:10px;
+          cursor:pointer;
+        ">
+          <input
+            type="radio"
+            name="bbb11-ai-q-${index}"
+            value="${option.label}"
+          >
+          <span>
+            <strong>${option.label}.</strong>
+            ${escapeBBB11HTML(option.text)}
+          </span>
+        </label>
+      `).join("")}
+
+      <div
+        id="bbb11-ai-explain-${index}"
+        style="display:none;margin-top:12px;padding:12px;"
+      ></div>
+    </section>
+  `).join("");
+}
+
+function chamDiemBBB11() {
+  const questions = window.bbb11GeneratedQuestions;
+  let correct = 0;
+
+  if (!questions.length) {
+    alert("Chưa có câu hỏi để chấm.");
+    return;
+  }
+
+  questions.forEach((q, index) => {
+    const selected = document.querySelector(
+      `input[name="bbb11-ai-q-${index}"]:checked`
+    );
+
+    const isCorrect = selected?.value === q.answer;
+
+    if (isCorrect) correct++;
+
+    const explanation = document.getElementById(
+      `bbb11-ai-explain-${index}`
+    );
+
+    explanation.style.display = "block";
+    explanation.textContent =
+      `Đáp án đúng: ${q.answer}. ` +
+      (isCorrect
+        ? "Bạn trả lời đúng. "
+        : "Bạn chưa trả lời đúng. ") +
+      `Giải thích: ${q.explanation}`;
+  });
+
+  const unanswered = questions.filter((q, index) =>
+    !document.querySelector(
+      `input[name="bbb11-ai-q-${index}"]:checked`
+    )
+  ).length;
+
+  document.getElementById("bbb11QuizScore").textContent =
+    `Kết quả: ${correct}/${questions.length} câu đúng` +
+    (unanswered ? `. Chưa trả lời: ${unanswered} câu.` : ".");
+}
+
+window.taoBoCauHoiBBB11 = taoBoCauHoiBBB11;
+window.hienThiCauHoiBBB11 = hienThiCauHoiBBB11;
+window.chamDiemBBB11 = chamDiemBBB11;
+
 })();
+
