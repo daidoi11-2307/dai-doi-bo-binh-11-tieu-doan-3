@@ -13146,4 +13146,21 @@ window.bbb11DoiZoom = function (delta) {
 
     window.bbb11DatZoom(current + delta);
 };
+    // THU GỌN / MỞ RỘNG MENU TRÊN ĐIỆN THOẠI
+function toggleMenuBBB11() {
+    const sidebar = document.querySelector(".sidebar");
+    const toggle = sidebar?.querySelector(".sidebar-toggle");
+
+    if (!sidebar || !toggle) return;
+
+    const isCollapsed =
+        sidebar.classList.toggle("menu-collapsed");
+
+    toggle.setAttribute(
+        "aria-expanded",
+        String(!isCollapsed)
+    );
+
+    toggle.textContent = isCollapsed ? "MỞ" : "THU GỌN";
+}
 })();
