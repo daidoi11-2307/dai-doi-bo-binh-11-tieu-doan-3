@@ -19746,3 +19746,204 @@ body {
         line-height: 1.35 !important;
     }
 }
+/* =========================================================
+   TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (MOBILE RESPONSIVE OVERRIDE)
+   Dán đoạn này vào CUỐI CÙNG của file style.css
+   ========================================================= */
+
+@media (max-width: 768px) {
+    /* 1. Thu gọn khoảng cách tổng thể để nội dung rộng rãi hơn */
+    .main-content,
+    .content {
+        padding: 10px !important;
+    }
+
+    #pageContent,
+    .page-box {
+        padding: 14px 12px !important;
+        border-radius: 10px !important;
+    }
+
+    /* 2. Biến Menu dọc dài lê thê thành thanh cuộn ngang gọn gàng */
+    .app,
+    .container {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        min-width: 100% !important;
+        min-height: auto !important;
+        max-height: none !important;
+        padding: 10px !important;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Ẩn tiêu đề phụ rườm rà trong menu trên điện thoại */
+    .sidebar-title,
+    .sidebar h3,
+    .menu-heading {
+        display: none !important;
+    }
+
+    /* Xếp các nút menu thành hàng ngang vuốt được */
+    .sidebar {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        gap: 8px !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        height: 4px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #d5a900;
+        border-radius: 4px;
+    }
+
+    .sidebar button,
+    .menu-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        flex-shrink: 0 !important;
+        padding: 9px 14px !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+        border-radius: 20px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        gap: 6px !important;
+    }
+
+    .sidebar button.active,
+    .menu-btn.active {
+        background: #b71c1c !important;
+        border-left: none !important;
+        border: 1px solid #ffd54a !important;
+    }
+
+    /* 3. Thu gọn Header & Banner trên cùng */
+    .top-header,
+    .header {
+        padding: 10px 12px !important;
+        margin-bottom: 14px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .logo h2 {
+        font-size: 15px !important;
+        line-height: 1.3 !important;
+    }
+
+    .logo p {
+        font-size: 11px !important;
+    }
+
+    .user {
+        display: flex !important;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        font-size: 12px !important;
+    }
+
+    /* 4. Tối ưu lưới thẻ chức năng (Card Grid) */
+    .card-grid,
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .card {
+        height: auto !important;
+        min-height: 115px !important;
+        padding: 14px 8px !important;
+        border-radius: 12px !important;
+    }
+
+    .card i {
+        font-size: 26px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .card h3 {
+        font-size: 12.5px !important;
+        margin-bottom: 4px !important;
+        line-height: 1.3 !important;
+    }
+
+    .card p {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* Giới hạn tối đa 2 dòng mô tả để thẻ không bị dài */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* 5. Tối ưu Form nhập liệu, Nút bấm & Chi tiết bên trong */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important; /* Chống tự động zoom màn hình trên iPhone */
+        padding: 10px 12px !important;
+    }
+
+    .action-button,
+    .btn-add,
+    .btn-edit,
+    .btn-delete {
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+        min-height: 40px; /* Dễ bấm bằng ngón tay */
+    }
+
+    /* 6. Xử lý Bảng dữ liệu (Table) không làm vỡ khung */
+    .table-wrapper {
+        margin: 10px -12px !important;
+        padding: 0 12px !important;
+        width: calc(100% + 24px) !important;
+    }
+
+    th, td {
+        padding: 8px 10px !important;
+        font-size: 12.5px !important;
+    }
+
+    /* 7. Thu gọn các khung đọc tài liệu / iframe */
+    iframe,
+    #resolutionReader,
+    #ctKhungDoc,
+    .manual-app iframe#manualReader {
+        height: 60vh !important;
+        min-height: 380px !important;
+    }
+}
+
+/* Tối ưu riêng cho màn hình điện thoại nhỏ (< 420px) */
+@media (max-width: 420px) {
+    .card-grid,
+    .dashboard,
+    .stats-grid,
+    #pageContent .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* Các mục danh sách dài chuyển thành 1 cột để dễ đọc chữ */
+    .bb11-targets,
+    .arcade-game-grid,
+    .manual-modern .manual-category-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
