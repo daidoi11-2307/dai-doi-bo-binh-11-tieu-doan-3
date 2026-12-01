@@ -20123,3 +20123,149 @@ body {
         grid-template-columns: 1fr !important;
     }
 }
+/* =========================================================
+   FIX THỰC TẾ CHO GIAO DIỆN ĐIỆN THOẠI (THEO ẢNH CHỤP)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    /* 1. Xếp dọc hoàn toàn: thanh menu lên trên, nội dung xuống dưới */
+    .app,
+    .container,
+    .layout,
+    .main-layout,
+    .wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 2. Thanh menu bên trái không còn bị ép thành cột hẹp dọc nữa */
+    .sidebar,
+    aside,
+    .nav-sidebar,
+    .left-menu {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 90 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        gap: 8px !important;
+        padding: 8px 10px !important;
+    }
+
+    .sidebar button,
+    .sidebar a,
+    aside button,
+    aside a,
+    .menu-btn {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        writing-mode: horizontal-tb !important;
+        transform: none !important;
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+
+    /* 3. Khung nội dung chính bung hết chiều ngang màn hình */
+    .main-content,
+    .content,
+    main,
+    #pageContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        padding: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Banner đầu trang gọn lại, không bị bóp hẹp */
+    .top-header,
+    .header,
+    .banner,
+    .hero-box {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+    }
+
+    .top-header img,
+    .header img,
+    .banner img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* 5. Lưới thẻ trang chủ & danh sách nghị quyết hiển thị chữ ngang rõ ràng */
+    .card-grid,
+    .dashboard,
+    .menu-grid,
+    .grid-cards {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .card,
+    .menu-card,
+    .dashboard-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 110px !important;
+        padding: 12px 10px !important;
+        writing-mode: horizontal-tb !important;
+        transform: none !important;
+    }
+
+    .card *,
+    .menu-card *,
+    .dashboard-card * {
+        writing-mode: horizontal-tb !important;
+        transform: none !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    /* Danh sách nghị quyết xếp 1 cột rộng rãi, dễ đọc */
+    .resolution-list,
+    .nghi-quyet-list,
+    .list-resolution,
+    #resolutionList {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .resolution-item,
+    .nghi-quyet-item,
+    .resolution-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 12px !important;
+    }
+
+    /* 6. Nút trợ lý nổi không che mất nội dung phía dưới */
+    .ai-assistant-btn,
+    .floating-ai,
+    [class*="assistant"],
+    [id*="assistant"] {
+        bottom: 14px !important;
+        right: 12px !important;
+        z-index: 95 !important;
+    }
+}
