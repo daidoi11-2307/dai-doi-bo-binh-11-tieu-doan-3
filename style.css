@@ -19467,3 +19467,62 @@ body .manual-app #manualReader {
     }
 }
 
+/* SỬA KHUNG XEM TÀI LIỆU NGHỊ QUYẾT */
+#bbb11ResolutionPage .resolution-reader-card,
+#bbb11ResolutionPage .resolution-web-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+#bbb11ResolutionPage .res-iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 75vh;
+    min-height: 500px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    transform: none;
+    zoom: 1;
+}
+
+#bbb11ResolutionPage #resolutionReaderContent {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    #bbb11ResolutionPage .res-iframe {
+        height: 65vh;
+        min-height: 400px;
+    }
+}
+
+/* KHUNG ĐỌC PDF NGHỊ QUYẾT BBB11 */
+#resolutionReader,
+#resolutionWebFrame {
+    display: block;
+    width: 100%;
+    height: 75vh;
+    min-height: 500px;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    background: #fff;
+    box-sizing: border-box;
+    transform: none !important;
+}
+
+@media (max-width: 768px) {
+    #resolutionReader,
+    #resolutionWebFrame {
+        height: 70vh;
+        min-height: 400px;
+    }
+}
+
