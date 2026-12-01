@@ -19228,4 +19228,175 @@ body .manual-app #manualReader {
     }
 }
 
+/* =========================================
+   BBB11 - CHỈ CHỈNH GIAO DIỆN ĐIỆN THOẠI
+   KHÔNG ẢNH HƯỞNG MÁY TÍNH
+========================================= */
+
+@media screen and (max-width: 700px) {
+
+    /* Bố cục tổng thể */
+    .app,
+    .main-content,
+    #mainContent,
+    #pageContent,
+    #homePage,
+    #functionPage {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 7px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Các ô chức năng: 2 cột */
+    .card-grid,
+    .dashboard,
+    .stats-grid,
+    .gallery-grid,
+    .manual-grid,
+    .form-grid,
+    #pageContent .res-list-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+        width: 100% !important;
+    }
+
+    /* Thu gọn từng ô */
+    .card,
+    .card-grid > *,
+    .dashboard > *,
+    .stats-grid > *,
+    .gallery-grid > *,
+    .manual-grid > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 9px !important;
+        margin: 0 !important;
+        overflow-wrap: anywhere !important;
+        box-sizing: border-box !important;
+    }
+
+    .card h3,
+    .card h4 {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
+
+    .card p {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Ô nội dung không bị kéo dài ngang */
+    #pageContent .page-box,
+    #pageContent .resolution-card,
+    #pageContent .resolution-reader-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+        margin: 8px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #pageContent img,
+    #pageContent video {
+        max-width: 100% !important;
+        height: auto;
+    }
+
+    #pageContent table {
+        display: block !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    #pageContent button {
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Học tập nghị quyết: khung PDF */
+    #pageContent #resolutionReader,
+    #pageContent .resolution-reader-card iframe,
+    #pageContent .resolution-unit-theme iframe,
+    #pageContent .resolution-unit-theme .res-iframe {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 65vh !important;
+        min-height: 350px !important;
+        max-height: 650px !important;
+        margin: 0 !important;
+        transform: none !important;
+        zoom: 1 !important;
+        box-sizing: border-box !important;
+    }
+
+    #pageContent .resolution-reader-content {
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 10px !important;
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Nút thao tác nghị quyết */
+    #pageContent .resolution-reader-actions,
+    #pageContent .resolution-unit-theme .res-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    /* Logo đăng nhập nhỏ trên điện thoại */
+    #loginPage .login-emblem {
+        width: 70px !important;
+        height: 70px !important;
+        max-width: 70px !important;
+        max-height: 70px !important;
+        object-fit: contain !important;
+    }
+}
+
+/* Điện thoại rất nhỏ */
+@media screen and (max-width: 380px) {
+    .card-grid,
+    .dashboard,
+    .stats-grid,
+    .gallery-grid,
+    .manual-grid,
+    .form-grid,
+    #pageContent .res-list-grid {
+        gap: 5px !important;
+    }
+
+    .card,
+    .card-grid > *,
+    .dashboard > *,
+    .stats-grid > *,
+    .gallery-grid > *,
+    .manual-grid > * {
+        padding: 7px !important;
+    }
+
+    .card h3,
+    .card h4 {
+        font-size: 11px !important;
+    }
+
+    #pageContent #resolutionReader,
+    #pageContent .resolution-reader-card iframe,
+    #pageContent .resolution-unit-theme iframe,
+    #pageContent .resolution-unit-theme .res-iframe {
+        height: 60vh !important;
+        min-height: 300px !important;
+    }
+}
+
 
