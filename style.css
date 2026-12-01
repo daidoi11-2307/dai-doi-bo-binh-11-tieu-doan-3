@@ -19648,4 +19648,101 @@ body {
         overflow-x: auto;
     }
 }
+/* ==========================================
+   BBB11 - TỐI ƯU MENU VÀ Ô CHỨC NĂNG ĐIỆN THOẠI
+========================================== */
 
+@media screen and (max-width: 700px) {
+
+    /* MENU */
+    .sidebar {
+        width: 100% !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding: 7px !important;
+    }
+
+    .sidebar-title {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 8px !important;
+        font-size: 14px !important;
+    }
+
+    .sidebar .sidebar-toggle {
+        width: auto !important;
+        min-width: 65px !important;
+        min-height: 32px !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        border: 1px solid #c5a044 !important;
+        border-radius: 6px !important;
+        color: white !important;
+        background: #315b43 !important;
+    }
+
+    .sidebar.menu-collapsed > :not(.sidebar-title) {
+        display: none !important;
+    }
+
+    .sidebar:not(.menu-collapsed) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-content: start !important;
+        gap: 5px !important;
+    }
+
+    .sidebar .menu-heading {
+        grid-column: 1 / -1 !important;
+        margin: 4px 0 !important;
+        padding: 5px !important;
+    }
+
+    .sidebar .menu-btn,
+    .sidebar button:not(.sidebar-toggle) {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 34px !important;
+        padding: 6px !important;
+        margin: 0 !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        white-space: normal !important;
+    }
+
+    /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
+    #homePage .card-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+
+    #homePage .card-grid .card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 88px !important;
+        height: auto !important;
+        padding: 8px 6px !important;
+        margin: 0 !important;
+    }
+
+    #homePage .card-grid .card i {
+        font-size: 21px !important;
+        margin-bottom: 5px !important;
+    }
+
+    #homePage .card-grid .card h3 {
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+    }
+
+    #homePage .card-grid .card p {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+    }
+}
