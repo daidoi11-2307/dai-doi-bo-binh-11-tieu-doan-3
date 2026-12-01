@@ -19936,3 +19936,74 @@ body .manual-app #manualReader {
         min-height: 360px !important;
     }
 }
+
+/* THANH ZOOM NGHỊ QUYẾT */
+#resolutionZoomToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#resolutionZoomToolbar button {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#resolutionZoomRange {
+    flex: 1 1 100px;
+    min-width: 80px;
+    max-width: 240px;
+    touch-action: pan-x;
+}
+
+#resolutionZoomLabel {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* VĂN BẢN NGHỊ QUYẾT */
+#resolutionReaderContent {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+/* MÀN HÌNH ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    #resolutionZoomToolbar {
+        gap: 6px;
+        padding: 8px 4px;
+    }
+
+    #resolutionZoomToolbar button {
+        min-height: 44px;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    #resolutionZoomRange {
+        flex-basis: 90px;
+    }
+
+    #resolutionReaderContent {
+        padding: 10px;
+    }
+
+    #resolutionReader,
+    #resolutionWebFrame {
+        width: 100%;
+        height: 70vh;
+        min-height: 300px;
+        box-sizing: border-box;
+    }
+}
+
