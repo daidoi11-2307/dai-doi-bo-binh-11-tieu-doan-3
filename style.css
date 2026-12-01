@@ -19592,4 +19592,60 @@ body .manual-app #manualReader {
         max-height: 75vh;
     }
 }
+/* BBB11 - FIX GIAO DIỆN TRÊN ĐIỆN THOẠI */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#homePage,
+#functionPage,
+#pageContent,
+#mainContent,
+.main-content,
+.page-box {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 600px) {
+    #homePage,
+    #functionPage,
+    #pageContent,
+    #mainContent,
+    .main-content,
+    .page-box {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    pre,
+    table {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
 
