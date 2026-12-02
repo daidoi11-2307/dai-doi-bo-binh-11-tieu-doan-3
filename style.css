@@ -1428,12 +1428,16 @@ footer {
 
 
 
+
 .app {
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    min-height: 100vh;
-    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
 }
 
 /* SIDEBAR */
@@ -1775,13 +1779,20 @@ footer {
 
 /* BBB11 - BO SUNG GIAO DIEN QUAN LY */
 
+
 #pageContent {
     background: white;
     border-radius: 10px;
-    padding: 25px;
-    min-height: 280px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    padding: 15px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow-wrap: anywhere;
 }
+
 
 #pageContent .page-box {
     box-shadow: none;
@@ -1854,13 +1865,17 @@ footer {
     border-radius: 8px;
 }
 
-@media(max-width:700px) {
+@media (max-width: 700px) {
     #pageContent {
-        padding: 15px;
+        padding: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
     }
 
     #pageContent .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -15875,19 +15890,43 @@ body .manual-app #manualReader {
     }
 }
 
+
 /* =====================================
    PHAN 4: DIEN THOAI MAN HINH NHO
 ===================================== */
 
 @media screen and (max-width: 420px) {
 
+    html,
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
     .main-content {
-        padding: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px !important;
     }
 
     #pageContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         padding: 8px !important;
     }
+}
 
     .card-grid,
     .dashboard-grid {
@@ -15930,13 +15969,19 @@ body .manual-app #manualReader {
         font-size: 12px !important;
     }
 
-    .app {
-        display: block !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
+    
+.app {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
 
     .sidebar {
         width: 100% !important;
@@ -15946,12 +15991,17 @@ body .manual-app #manualReader {
         padding: 6px !important;
     }
 
-    .main-content {
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 6px !important;
-        margin: 0 !important;
-    }
+   
+.main-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 6px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
 
     #pageContent {
         width: 100% !important;
