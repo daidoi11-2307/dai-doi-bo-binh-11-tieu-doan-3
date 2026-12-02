@@ -20175,7 +20175,7 @@ body .manual-app #manualReader {
    Chi sua giao dien, khong sua chuc nang
 ========================================= */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 400px) {
 
     /* Khung menu sau dang nhap */
     .sidebar {
@@ -20240,7 +20240,7 @@ body .manual-app #manualReader {
 }
 
 /* Dien thoai nho: 2 cot de chu de doc */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 250px) {
     .sidebar {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 7px !important;
