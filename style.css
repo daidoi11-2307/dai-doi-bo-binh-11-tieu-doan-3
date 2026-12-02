@@ -18928,7 +18928,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: px) {
+@media screen and (max-width:300px) {
 
     .sidebar {
         width: 100% !important;
@@ -18974,7 +18974,7 @@ body .manual-app #manualReader {
     }
 }
 /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-@media screen and (max-width: px) {
+@media screen and (max-width:300px) {
 
     .card-grid,
     .dashboard,
@@ -19278,7 +19278,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: px) {
+@media screen and (max-width:300px) {
 
     .sidebar {
         width: 100% !important;
@@ -19324,7 +19324,8 @@ body .manual-app #manualReader {
     }
 }
 /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-@media screen and (max-width: px) {
+@media screen and (max-width:300px) {
+
 
     .card-grid,
     .dashboard,
@@ -19584,7 +19585,7 @@ body .manual-app #manualReader {
    KHÔNG ẢNH HƯỞNG MÁY TÍNH
 ========================================= */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width:300px) {
 
     /* Bố cục tổng thể */
     .app,
