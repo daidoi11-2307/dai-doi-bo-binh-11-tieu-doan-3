@@ -20016,7 +20016,7 @@ body .manual-app #manualReader {
    Khong anh huong giao dien may tinh
 ========================================== */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 300px) {
 
     /* Bo cuc chinh sau dang nhap */
     .app {
@@ -20175,7 +20175,7 @@ body .manual-app #manualReader {
    Chi sua giao dien, khong sua chuc nang
 ========================================= */
 
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 300px) {
 
     /* Khung menu sau dang nhap */
     .sidebar {
