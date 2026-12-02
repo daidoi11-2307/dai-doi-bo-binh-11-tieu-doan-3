@@ -327,7 +327,7 @@ footer {
 }
 
 /* ĐIỆN THOẠI */
-@media(max-width: 150px) {
+@media(max-width: 100px) {
     .container {
         flex-direction: column;
     }
@@ -350,7 +350,7 @@ footer {
     }
 }
 
-@media(max-width: 150px) {
+@media(max-width: 500px) {
     .header {
         padding: 10px;
     }
