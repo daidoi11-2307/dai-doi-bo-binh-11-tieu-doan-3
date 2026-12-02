@@ -350,7 +350,7 @@ footer {
     }
 }
 
-@media(max-width: 100px) {
+@media(max-width: 250px) {
     .header {
         padding: 10px;
     }
@@ -648,7 +648,7 @@ footer {
     color: #666;
 }
 
-@media(max-width: 100px) {
+@media(max-width: 250px) {
     .manual-grid {
         grid-template-columns: 1fr;
     }
@@ -928,7 +928,7 @@ footer {
     }
 }
 
-@media (max-width:100px) {
+@media (max-width:px) {
     .app {
         display: block;
     }
@@ -1519,7 +1519,7 @@ footer {
     }
 }
 
-@media(max-width: 100px) {
+@media(max-width: px) {
     .header {
         padding: 10px;
     }
@@ -1817,7 +1817,7 @@ footer {
     color: #666;
 }
 
-@media(max-width: 100px) {
+@media(max-width: px) {
     .manual-grid {
         grid-template-columns: 1fr;
     }
@@ -2097,7 +2097,7 @@ footer {
     }
 }
 
-@media (max-width: 100px) {
+@media (max-width: px) {
     .app {
         display: block;
     }
@@ -3676,7 +3676,7 @@ body.login-page {
     line-height: 2;
 }
 
-@media (max-width: 100px) {
+@media (max-width: px) {
     .music-panel {
         padding: 16px;
     }
@@ -5366,7 +5366,7 @@ body.login-page {
     line-height: 2;
 }
 
-@media (max-width: 100px) {
+@media (max-width: px) {
     .music-panel {
         padding: 16px;
     }
@@ -6652,7 +6652,7 @@ html body.login-page #loginPage input {
 }
 
 /* Điện thoại và màn hình nhỏ */
-@media (max-width: 100px) {
+@media (max-width: px) {
     .manual-app {
         margin: 8px auto;
         padding: 14px;
@@ -14410,7 +14410,7 @@ body .manual-app #manualReader {
     text-align: center;
 }
 
-@media (max-width: 100px) {
+@media (max-width: px) {
     .bac-library .bac-hero {
         padding: 30px 18px;
         border-radius: 16px;
@@ -15263,7 +15263,7 @@ body .manual-app #manualReader {
     margin-right: 8px;
 }
 
-@media (max-width: 100px) {
+@media (max-width: px) {
     .bbb11-modern-game {
         padding: 18px !important;
     }
@@ -16110,7 +16110,7 @@ body .manual-app #manualReader {
    PHAN 1: BO CUC TONG THE
 ===================================== */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     * {
         box-sizing: border-box;
@@ -16166,7 +16166,7 @@ body .manual-app #manualReader {
    PHAN 2: THU NHO MENU VA CHU
 ===================================== */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .menu-btn {
         width: 100% !important;
@@ -16214,7 +16214,7 @@ body .manual-app #manualReader {
    PHAN 3: THE CHUC NANG
 ===================================== */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .card-grid,
     .dashboard-grid {
@@ -16250,7 +16250,7 @@ body .manual-app #manualReader {
    PHAN 4: DIEN THOAI MAN HINH NHO
 ===================================== */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .main-content {
         padding: 8px !important;
@@ -16291,7 +16291,7 @@ body .manual-app #manualReader {
 
 /* BBB11 - GIAO DIEN DIEN THOAI NHO NHAT */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     html, body {
         width: 100% !important;
@@ -16404,7 +16404,7 @@ body .manual-app #manualReader {
     }
 }
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .sidebar {
         max-height: 150px !important;
@@ -16441,7 +16441,7 @@ body .manual-app #manualReader {
 
 /* BBB11 - CHE DO SIEU NHO CHO DIEN THOAI */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     html {
         font-size: 10px !important;
@@ -16567,7 +16567,7 @@ body .manual-app #manualReader {
     }
 }
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .sidebar {
         max-height: 110px !important;
@@ -18505,7 +18505,7 @@ body .manual-app #manualReader {
    Chỉ áp dụng cho màn hình nhỏ
 ===================================== */
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     /* Giảm khoảng cách toàn trang */
     body {
@@ -18748,7 +18748,7 @@ body .manual-app #manualReader {
    BBB11 - BAN VA GIAO DIEN DIEN THOAI (OVERRIDE CUOI FILE)
    Giu nguyen giao dien may tinh; uu tien doc de, bam de.
 ===================================================== */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body { width: 100%; max-width: 100%; overflow-x: hidden !important; }
   body { font-size: 14px; }
@@ -18868,7 +18868,7 @@ body .manual-app #manualReader {
   #loginPage .login-footer { margin-top: 10px !important; font-size: 11px !important; }
 }
 
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
   .sidebar { max-height: 220px !important; }
   .sidebar .menu-btn, .sidebar button { font-size: 11px !important; padding: 7px 5px !important; }
   .card { min-height: 100px !important; }
@@ -18880,7 +18880,8 @@ body .manual-app #manualReader {
 /* =====================================================
    BBB11 - GIAO DIỆN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: 300
+                   px) {
 
     html {
         -webkit-text-size-adjust: 100%;
@@ -18927,7 +18928,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .sidebar {
         width: 100% !important;
@@ -18973,7 +18974,7 @@ body .manual-app #manualReader {
     }
 }
 /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .card-grid,
     .dashboard,
@@ -19010,7 +19011,7 @@ body .manual-app #manualReader {
     }
 }
 /* CHỮ - NÚT - Ô NHẬP */
-@media screen and (max-width: 150px) {
+@media screen and (max-width: px) {
 
     #pageContent h1,
     .page-box h1 {
@@ -19065,7 +19066,7 @@ body .manual-app #manualReader {
 /* =====================================================
    HỌC TẬP NGHỊ QUYẾT - TÀI LIỆU TRÊN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .resolution-app {
         width: 100% !important;
@@ -19195,7 +19196,7 @@ body .manual-app #manualReader {
     }
 }
 /* ĐIỆN THOẠI MÀN HÌNH NHỎ */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .sidebar {
         max-height: 220px !important;
@@ -19230,7 +19231,7 @@ body .manual-app #manualReader {
 /* =====================================================
    BBB11 - GIAO DIỆN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     html {
         -webkit-text-size-adjust: 100%;
@@ -19277,7 +19278,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .sidebar {
         width: 100% !important;
@@ -19323,7 +19324,7 @@ body .manual-app #manualReader {
     }
 }
 /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-@media screen and (max-width: 100px) {
+@media screen and (max-width: px) {
 
     .card-grid,
     .dashboard,
