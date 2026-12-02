@@ -20010,99 +20010,81 @@ body .manual-app #manualReader {
 }
 
 
-/* ==========================================
-   BBB11 - MENU CHUC NANG TREN DIEN THOAI
-   Them o CUOI FILE style.css
-   Khong anh huong giao dien may tinh
-========================================== */
 
-@media screen and (max-width: 300px) {
+/* =========================================
+   BBB11 - MENU 4 COT TREN DIEN THOAI
+   Cac o gon, han che chieu dai
+========================================= */
 
-    /* Bo cuc chinh sau dang nhap */
-    .app {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        min-height: 100vh !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow-x: hidden !important;
-    }
+@media screen and (max-width: 400px) {
 
     /* Khung menu */
     .sidebar {
-        display: block !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        align-content: start !important;
+        gap: 5px !important;
+
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        min-height: 0 !important;
-        max-height: 40vh !important;
+
+        max-height: 32vh !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
-        box-sizing: border-box !important;
-        padding: 10px !important;
+
+        padding: 6px !important;
         margin: 0 !important;
+        box-sizing: border-box !important;
     }
 
     /* Tieu de menu */
-    .sidebar-title,
+    .sidebar h2,
     .sidebar h3,
-    .sidebar .menu-heading {
-        box-sizing: border-box !important;
-        max-width: 100% !important;
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Xep cac nut menu thanh 2 cot */
-    .sidebar:has(.menu-btn) {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        align-content: start !important;
-        gap: 6px !important;
-    }
-
-    /* Tieu de chiem tron chieu ngang */
     .sidebar .sidebar-title,
-    .sidebar h3,
     .sidebar .menu-heading {
         grid-column: 1 / -1 !important;
-        margin: 0 0 5px !important;
-        padding: 8px !important;
-        font-size: 14px !important;
-        line-height: 1.4 !important;
+        margin: 0 0 3px 0 !important;
+        padding: 4px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
 
-    /* Nut menu */
-    .sidebar .menu-btn,
-    .sidebar button {
+    /* Moi chuc nang la mot o nho */
+    .sidebar .menu-btn {
         display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
         align-items: center !important;
-        gap: 7px !important;
+
         width: 100% !important;
         min-width: 0 !important;
-        min-height: 42px !important;
-        box-sizing: border-box !important;
+        height: 58px !important;
+        min-height: 58px !important;
+
         margin: 0 !important;
-        padding: 8px !important;
-        font-size: 12px !important;
-        line-height: 1.35 !important;
-        text-align: left !important;
+        padding: 4px 2px !important;
+        box-sizing: border-box !important;
+
+        text-align: center !important;
         white-space: normal !important;
         overflow-wrap: anywhere !important;
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+        border-radius: 7px !important;
     }
 
-    /* Bieu tuong trong nut */
-    .sidebar .menu-btn i,
-    .sidebar button i {
-        flex: 0 0 16px !important;
-        width: 16px !important;
-        margin: 0 !important;
-        text-align: center !important;
+    /* Bieu tuong */
+    .sidebar .menu-btn i {
+        display: block !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        margin: 0 0 3px 0 !important;
+        font-size: 16px !important;
     }
 
-    /* Khung noi dung ben phai ben duoi menu */
+    /* Noi dung ben duoi menu */
     .main-content,
     #mainContent,
     #pageContent,
@@ -20115,139 +20097,8 @@ body .manual-app #manualReader {
     }
 
     .main-content {
-        padding: 10px !important;
-        margin: 0 !important;
-    }
-
-    /* Dau trang */
-    .top-header {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        gap: 8px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-    }
-
-    .top-header h1,
-    .top-header h2,
-    .top-header p {
-        max-width: 100% !important;
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Khong de noi dung tran ngang dien thoai */
-    #pageContent *,
-    #mainContent * {
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    img,
-    video,
-    iframe {
-        max-width: 100%;
-    }
-}
-
-/* Dien thoai nho */
-@media screen and (max-width: 380px) {
-    .sidebar {
-        max-height: 38vh !important;
         padding: 7px !important;
-    }
-
-    .sidebar .menu-btn,
-    .sidebar button {
-        min-height: 38px !important;
-        padding: 6px !important;
-        font-size: 11px !important;
-    }
-
-    .main-content {
-        padding: 7px !important;
-    }
-}
-
-/* =========================================
-   BBB11 - MENU CAC O NGANG TREN DIEN THOAI
-   Chi sua giao dien, khong sua chuc nang
-========================================= */
-
-@media screen and (max-width: 300px) {
-
-    /* Khung menu sau dang nhap */
-    .sidebar {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        max-height: 42vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        padding: 10px !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Tieu de menu nam tren cung */
-    .sidebar h2,
-    .sidebar h3,
-    .sidebar .sidebar-title,
-    .sidebar .menu-heading {
-        grid-column: 1 / -1 !important;
         margin: 0 !important;
-        width: 100% !important;
-    }
-
-    /* Moi chuc nang la mot o */
-    .sidebar .menu-btn {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: center !important;
-        text-align: center !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        min-height: 76px !important;
-        margin: 0 !important;
-        padding: 8px 4px !important;
-        box-sizing: border-box !important;
-        white-space: normal !important;
-        overflow-wrap: anywhere !important;
-        font-size: 11px !important;
-        line-height: 1.35 !important;
-        border-radius: 10px !important;
-    }
-
-    /* Bieu tuong trong moi o */
-    .sidebar .menu-btn i {
-        display: block !important;
-        margin: 0 0 6px 0 !important;
-        font-size: 20px !important;
-        width: auto !important;
-    }
-
-    /* Khung noi dung ben duoi menu */
-    .main-content {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        padding: 10px !important;
-        box-sizing: border-box !important;
     }
 }
 
-/* Dien thoai nho: 2 cot de chu de doc */
-@media screen and (max-width: 250px) {
-    .sidebar {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 7px !important;
-    }
-
-    .sidebar .menu-btn {
-        min-height: 68px !important;
-        font-size: 11px !important;
-    }
-}
