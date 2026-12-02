@@ -97,7 +97,7 @@ button {
 
 /* MENU TRÁI */
 .sidebar {
-    width: 255px;
+    width: 150px;
     flex-shrink: 0;
     background: #28110b;
     color: white;
@@ -327,7 +327,7 @@ footer {
 }
 
 /* ĐIỆN THOẠI */
-@media(max-width: 850px) {
+@media(max-width: 150px) {
     .container {
         flex-direction: column;
     }
@@ -350,7 +350,7 @@ footer {
     }
 }
 
-@media(max-width: 500px) {
+@media(max-width: 150px) {
     .header {
         padding: 10px;
     }
@@ -862,7 +862,7 @@ button {
 /* BỐ CỤC */
 .container {
     display: flex;
-    min-height: 650px;
+    min-height:450px;
 }
 
 /* MENU TRÁI */
@@ -1097,7 +1097,7 @@ footer {
 }
 
 /* ĐIỆN THOẠI */
-@media(max-width: 850px) {
+@media(max-width: 150px) {
     .container {
         flex-direction: column;
     }
@@ -1120,7 +1120,7 @@ footer {
     }
 }
 
-@media(max-width: 500px) {
+@media(max-width: 150px) {
     .header {
         padding: 10px;
     }
@@ -2344,7 +2344,7 @@ body.login-page {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     #loginPage.login-container {
         padding: 16px;
         background-position: center;
@@ -2449,7 +2449,7 @@ body.login-page {
     --manual-gold: #d8b45a;
     --manual-text: #26352c;
 
-    max-width: 1250px;
+    max-width: 150px;
     margin: 22px auto;
     padding: 26px;
     box-sizing: border-box;
@@ -2731,7 +2731,7 @@ body.login-page {
 }
 
 /* ĐIỆN THOẠI */
-@media (max-width: 480px) {
+@media (max-width: 150px) {
     .manual-app {
         margin: 7px auto;
         padding: 12px;
@@ -2946,7 +2946,7 @@ body.login-page {
 }
 
 /* DANH MỤC TRÊN ĐIỆN THOẠI */
-@media (max-width: 480px) {
+@media (max-width: 150px) {
     .manual-app .news-tabs .action-button {
         min-height: 42px;
         padding: 10px 5px;
@@ -4421,7 +4421,7 @@ body.login-page {
 }
 
 /* ĐIỆN THOẠI */
-@media (max-width: 480px) {
+@media (max-width: 150px) {
     .manual-app {
         margin: 7px auto;
         padding: 12px;
@@ -5824,7 +5824,7 @@ html body.login-page #loginPage input {
 }
 
 /* Điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     html body.login-page {
         background-attachment: scroll !important;
     }
@@ -5981,7 +5981,7 @@ html body.login-page #loginPage input {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     #loginPage.login-container {
         padding: 16px 12px;
         gap: 12px;
@@ -6296,7 +6296,7 @@ html body.login-page #loginPage input {
 }
 
 /* Điện thoại và màn hình nhỏ */
-@media (max-width: 700px) {
+@media (max-width: 150px) {
     .manual-app {
         margin: 8px auto;
         padding: 14px;
@@ -7095,7 +7095,7 @@ body .manual-app #manualReader {
 }
 
 /* ĐIỆN THOẠI */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .tet-home-container { padding: 7px; }
 
     .tet-image-frame > img { max-height: 65vh; }
@@ -7374,7 +7374,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 500px) {
+@media (max-width: 150px) {
     .tt-page header.tradition-banner-fix {
         max-width: 90% !important;
     }
@@ -8207,7 +8207,7 @@ body .manual-app #manualReader {
 }
 
 /* Máy tính bảng */
-@media (max-width: 760px) {
+@media (max-width: 150px) {
     .manual-modern .manual-category-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
@@ -8270,7 +8270,7 @@ body .manual-app #manualReader {
 }
 
 /* Trên điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .manual-hero-banner .manual-banner-image {
         height: 120px;
     }
@@ -8736,7 +8736,7 @@ body .manual-app #manualReader {
 
 /* 8. MÁY TÍNH BẢNG */
 
-@media (max-width: 800px) {
+@media (max-width: 150px) {
     .resolution-unit-theme .res-list-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -8744,7 +8744,7 @@ body .manual-app #manualReader {
 
 /* 9. ĐIỆN THOẠI */
 
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .resolution-unit-theme {
         padding: 12px;
         border-radius: 12px;
@@ -8861,7 +8861,7 @@ body .manual-app #manualReader {
 
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .resolution-unit-theme {
         padding: 10px !important;
     }
@@ -9382,7 +9382,7 @@ body .manual-app #manualReader {
 }
 
 /* Màn hình điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .bbb11-music-app {
         padding: 11px;
         border-radius: 15px;
@@ -10056,7 +10056,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .education-unit-theme {
         padding: 10px;
         border-radius: 12px;
@@ -10115,7 +10115,7 @@ body .manual-app #manualReader {
 }
 
 /* ĐIỆN THOẠI */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .education-hero {
         padding: 6px;
     }
@@ -11536,7 +11536,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .bbb11-game-container {
         padding: 14px;
         border-radius: 15px;
@@ -13161,7 +13161,7 @@ body .manual-app #manualReader {
 }
 
 /* Hiển thị đẹp trên điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     #homePage {
         padding: 12px;
         min-height: 60vh;
@@ -13427,7 +13427,7 @@ body .manual-app #manualReader {
 }
 
 /* ĐIỆN THOẠI */
-@media (max-width: 520px) {
+@media (max-width: 150px) {
     #homePage {
         padding: 12px;
         border-radius: 12px;
@@ -13534,7 +13534,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     #homePage .welcome-banner {
         margin-bottom: 16px;
         border-radius: 12px;
@@ -13586,7 +13586,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     #homePage .welcome-banner {
         border-radius: 10px;
     }
@@ -14495,7 +14495,7 @@ body .manual-app #manualReader {
 }
 
 /* 9. Hiển thị tốt trên máy tính bảng và điện thoại */
-@media (max-width: 760px) {
+@media (max-width: 150px) {
     .bac-library {
         padding: 12px;
         border-radius: 16px;
@@ -14709,7 +14709,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .mini-game-page {
         padding: 16px !important;
         border-radius: 14px !important;
@@ -15098,7 +15098,7 @@ body .manual-app #manualReader {
 }
 
 /* Bố cục điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .mini-game-page {
         padding: 18px !important;
         border-radius: 16px !important;
@@ -15540,7 +15540,7 @@ body .manual-app #manualReader {
 
 /* ===== ĐIỆN THOẠI ===== */
 
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .tt-page {
         padding: 10px;
         border-radius: 13px;
@@ -15752,7 +15752,7 @@ body .manual-app #manualReader {
    PHAN 1: BO CUC TONG THE
 ===================================== */
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     * {
         box-sizing: border-box;
@@ -15895,7 +15895,7 @@ body .manual-app #manualReader {
    PHAN 4: DIEN THOAI MAN HINH NHO
 ===================================== */
 
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 150px) {
 
     html,
     body {
@@ -16120,7 +16120,7 @@ body .manual-app #manualReader {
 
 /* BBB11 - CHE DO SIEU NHO CHO DIEN THOAI */
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     html {
         font-size: 10px !important;
@@ -16427,7 +16427,7 @@ body .manual-app #manualReader {
 }
 
 /* Hiển thị trên điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .resolution-app {
         padding: 10px !important;
         border-radius: 10px !important;
@@ -16622,7 +16622,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 768px) {
+@media (max-width: 150px) {
     .resolution-app {
         padding: 12px !important;
         border-radius: 12px !important;
@@ -17128,7 +17128,7 @@ body .manual-app #manualReader {
 
 /* MÁY TÍNH BẢNG */
 
-@media (max-width: 900px) {
+@media (max-width: 150px) {
     .admin-hub-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -17142,7 +17142,7 @@ body .manual-app #manualReader {
 
 /* ĐIỆN THOẠI */
 
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .admin-hub {
         padding: 10px;
     }
@@ -17323,7 +17323,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .bbb-hero {
         min-height: 330px;
         background-position: center;
@@ -17374,7 +17374,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .bbb-hero-content {
         min-height: 220px;
     }
@@ -18003,7 +18003,7 @@ body .manual-app #manualReader {
    8. MÁY TÍNH BẢNG
    ================================================== */
 
-@media (max-width: 950px) {
+@media (max-width: 150px) {
     .admin-hub {
         padding: 15px;
     }
@@ -18027,7 +18027,7 @@ body .manual-app #manualReader {
    9. ĐIỆN THOẠI
    ================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     .admin-hub {
         padding: 9px;
     }
@@ -18184,7 +18184,7 @@ body .manual-app #manualReader {
    Chỉ áp dụng cho màn hình nhỏ
 ===================================== */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 150px) {
 
     /* Giảm khoảng cách toàn trang */
     body {
@@ -18335,7 +18335,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại rất nhỏ */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 150px) {
 
     .main-content,
     #mainContent,
@@ -18427,7 +18427,7 @@ body .manual-app #manualReader {
    BBB11 - BAN VA GIAO DIEN DIEN THOAI (OVERRIDE CUOI FILE)
    Giu nguyen giao dien may tinh; uu tien doc de, bam de.
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html, body { width: 100%; max-width: 100%; overflow-x: hidden !important; }
   body { font-size: 14px; }
@@ -18559,7 +18559,7 @@ body .manual-app #manualReader {
 /* =====================================================
    BBB11 - GIAO DIỆN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     html {
         -webkit-text-size-adjust: 100%;
@@ -18606,7 +18606,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     .sidebar {
         width: 100% !important;
@@ -18744,7 +18744,7 @@ body .manual-app #manualReader {
 /* =====================================================
    HỌC TẬP NGHỊ QUYẾT - TÀI LIỆU TRÊN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     .resolution-app {
         width: 100% !important;
@@ -18814,7 +18814,7 @@ body .manual-app #manualReader {
 /* =====================================================
    LOGO ĐĂNG NHẬP TRÊN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     html body.login-page #loginPage.login-container {
         position: fixed !important;
@@ -18874,7 +18874,7 @@ body .manual-app #manualReader {
     }
 }
 /* ĐIỆN THOẠI MÀN HÌNH NHỎ */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 150px) {
 
     .sidebar {
         max-height: 220px !important;
@@ -18909,7 +18909,7 @@ body .manual-app #manualReader {
 /* =====================================================
    BBB11 - GIAO DIỆN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     html {
         -webkit-text-size-adjust: 100%;
@@ -18956,7 +18956,7 @@ body .manual-app #manualReader {
     }
 }
 /* MENU ĐIỆN THOẠI */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     .sidebar {
         width: 100% !important;
@@ -19002,7 +19002,7 @@ body .manual-app #manualReader {
     }
 }
 /* CÁC Ô CHỨC NĂNG TRANG CHỦ */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     .card-grid,
     .dashboard,
@@ -19039,7 +19039,7 @@ body .manual-app #manualReader {
     }
 }
 /* CHỮ - NÚT - Ô NHẬP */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     #pageContent h1,
     .page-box h1 {
@@ -19094,7 +19094,7 @@ body .manual-app #manualReader {
 /* =====================================================
    HỌC TẬP NGHỊ QUYẾT - TÀI LIỆU TRÊN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     .resolution-app {
         width: 100% !important;
@@ -19164,7 +19164,7 @@ body .manual-app #manualReader {
 /* =====================================================
    LOGO ĐĂNG NHẬP TRÊN ĐIỆN THOẠI
 ===================================================== */
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 159px) {
 
     html body.login-page #loginPage.login-container {
         position: fixed !important;
@@ -19224,7 +19224,7 @@ body .manual-app #manualReader {
     }
 }
 /* ĐIỆN THOẠI MÀN HÌNH NHỎ */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 150px) {
 
     .sidebar {
         max-height: 220px !important;
@@ -19262,7 +19262,7 @@ body .manual-app #manualReader {
    KHÔNG ẢNH HƯỞNG MÁY TÍNH
 ========================================= */
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 150px) {
 
     /* Bố cục tổng thể */
     .app,
@@ -19394,7 +19394,7 @@ body .manual-app #manualReader {
 }
 
 /* Điện thoại rất nhỏ */
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 150px) {
     .card-grid,
     .dashboard,
     .stats-grid,
@@ -19657,7 +19657,7 @@ body .manual-app #manualReader {
 }
 
 /* MÀN HÌNH ĐIỆN THOẠI */
-@media (max-width: 600px) {
+@media (max-width: 150px) {
     #resolutionZoomToolbar {
         gap: 6px;
         padding: 8px 4px;
