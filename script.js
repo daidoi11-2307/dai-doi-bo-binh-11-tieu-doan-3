@@ -730,7 +730,7 @@ window.traditionPage = function () {
         }
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 150px) {
         .tt-page {
             padding: 10px;
             border-radius: 14px;
@@ -819,7 +819,7 @@ window.traditionPage = function () {
         }
     }
 
-    @media (max-width: 390px) {
+    @media (max-width: 150px) {
         .tt-page .tt-card {
             grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
         }
@@ -2375,7 +2375,7 @@ function attendancePage() {
             border-radius: 20px;
             font-size: 12px;
         }
-        @media(max-width:600px) {
+        @media(max-width:150px) {
             .lab-hero { padding: 19px; }
             .lab-hero h2 { font-size: 22px; }
             .lab-card { padding: 14px; }
@@ -12064,7 +12064,7 @@ function binhDanHocVuSoPage() {
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 150px) {
             .bdsv5 .bd-hero-actions {
                 flex-direction: column;
             }
