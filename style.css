@@ -97,7 +97,7 @@ button {
 
 /* MENU TRÁI */
 .sidebar {
-    width: 700px;
+    width: 255px;
     flex-shrink: 0;
     background: #28110b;
     color: white;
