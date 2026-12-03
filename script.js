@@ -1170,7 +1170,7 @@ window.bbb11ShowTraditionDetail = function(type) {
         return;
     }
 
-    const pdfUrl = "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/bai-thi-60-nam-truyen-thong-su-doan.pdf%20(1).pdf";
+    const pdfUrl = "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/truyen-thong-su-doan.pdf";
 
     const fbUrl = "https://www.facebook.com/trungdoanbobinh1";
     const fbVideoUrl = "https://www.facebook.com/reel/1829016894945257";
