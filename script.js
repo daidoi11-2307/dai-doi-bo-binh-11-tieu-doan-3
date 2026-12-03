@@ -10543,35 +10543,84 @@ window.hienThiCanhBaoNghiQuyet = function () {
             color:#222;
         ">
             <h3 style="color:#b71c1c">
-                ⚠️ CẢNH BÁO AN TOÀN THÔNG TIN
+               ⚠️ CẢNH BÁO AN TOÀN THÔNG TIN ⚠️
             </h3>
 
-            <p>
-                Tài liệu được sử dụng phục vụ mục đích học tập,
-                nghiên cứu và giáo dục chính trị tại đơn vị.
+            <p>Tài liệu và thông tin trên hệ thống được sử dụng phục vụ công tác học tập, nghiên cứu, giáo dục chính trị, quản lý và thực hiện nhiệm vụ tại đơn vị. Mỗi cán bộ, chiến sĩ cần nêu cao tinh thần trách nhiệm, chấp hành nghiêm các quy định về bảo vệ bí mật nhà nước, bí mật quân sự và an toàn thông tin mạng.
+
+.
             </p>
 
             <ul>
-                <li>Không tự ý sao chép, chụp ảnh hoặc phát tán
-                    tài liệu khi chưa được phép.</li>
-                <li>Không đưa thông tin nội bộ, bí mật quân sự hoặc
-                    tài liệu mật lên dịch vụ trực tuyến công cộng.</li>
-                <li>Bảo vệ tài khoản, mật khẩu và thông tin đăng nhập.</li>
-                <li>Báo cáo ngay khi phát hiện nguy cơ lộ lọt thông tin.</li>
+                <li>Không tự ý sao chép, chụp ảnh màn hình, tải xuống, in ấn hoặc phát tán tài liệu khi chưa được cấp có thẩm quyền cho phép.
+
+Không đăng tải tài liệu nội bộ, bí mật nhà nước, bí mật quân sự lên mạng xã hội, website công cộng, diễn đàn hoặc các dịch vụ trực tuyến không được phép.
+
+Không tự ý chia sẻ đường dẫn, tài khoản truy cập hoặc nội dung tài liệu cho người không có nhiệm vụ, không có thẩm quyền.
+
+Kiểm tra đối tượng nhận, phạm vi chia sẻ và quyền truy cập trước khi gửi bất kỳ tài liệu nào.
+
+Chỉ sử dụng tài liệu đúng mục đích, đúng phạm vi và theo quy định của đơn vị.</li>
+                <li>Không cung cấp mật khẩu, mã xác thực hoặc thông tin đăng nhập cho người khác.
+
+Sử dụng mật khẩu đủ mạnh, không dùng chung mật khẩu cho nhiều hệ thống và thay đổi khi có nguy cơ bị lộ.
+
+Không lưu mật khẩu trên thiết bị công cộng hoặc trình duyệt không được kiểm soát.
+
+Đăng xuất sau khi hoàn thành công việc, nhất là khi sử dụng máy tính dùng chung.
+
+Không tự ý sử dụng tài khoản của người khác hoặc cho người khác mượn tài khoản.
+
+Báo cáo ngay khi phát hiện đăng nhập bất thường, mất quyền kiểm soát tài khoản hoặc nghi ngờ bị đánh cắp thông tin..</li>
+                <li>Sử dụng hệ thống đúng mục đích học tập, nghiên cứu, giáo dục chính trị và quản lý được giao.
+
+Không tự ý sửa đổi, xóa, sao chép dữ liệu hoặc can thiệp vào chức năng của hệ thống khi không có thẩm quyền.
+
+Không dò quét, khai thác lỗ hổng, tìm cách vượt quyền hoặc truy cập trái phép vào các khu vực quản trị.
+
+Không chia sẻ tài khoản quản trị, mã nguồn, khóa truy cập hoặc thông tin cấu hình có thể làm ảnh hưởng đến an toàn hệ thống.
+
+Chỉ đưa dữ liệu lên hệ thống sau khi xác định rõ mức độ bảo mật và được phép sử dụng trên nền tảng đó.
+
+Chủ động phát hiện, ngăn ngừa và phản ánh những nguy cơ mất an toàn thông tin trong quá trình sử dụng</li>
+                <li>5 KHÔNG
+
+Không tiết lộ thông tin trái thẩm quyền.
+
+Không chia sẻ tài khoản và mật khẩu.
+
+Không mở tệp hoặc đường dẫn không rõ nguồn gốc.
+
+Không đưa tài liệu mật lên dịch vụ trực tuyến công cộng.
+
+Không im lặng khi phát hiện nguy cơ mất an toàn thông tin.</li>
+                <li>5 NÊN
+
+Nên kiểm tra trước khi truy cập và chia sẻ.
+
+Nên bảo vệ tài khoản, thiết bị và dữ liệu.
+
+Nên xác minh thông tin qua kênh chính thức.
+
+Nên tuân thủ quy định bảo mật của đơn vị.
+
+Nên báo cáo kịp thời khi phát hiện dấu hiệu bất thường..</li>
+                <li>An toàn thông tin mạng là trách nhiệm của mỗi cán bộ, chiến sĩ. Một thao tác thiếu thận trọng có thể dẫn đến nguy cơ lộ lọt dữ liệu, ảnh hưởng đến hoạt động của cá nhân và đơn vị.</li>
+                <li>Mỗi người sử dụng hệ thống cần tự giác chấp hành quy định, bảo vệ thông tin được giao và góp phần xây dựng môi trường học tập số an toàn, chính quy, hiệu quả..</li>
             </ul>
 
             <p>
                 <strong>
-                    Bạn cần đọc và chấp hành các quy định
-                    bảo đảm an toàn thông tin.
+                   Bạn cần đọc, hiểu và chấp hành nghiêm các quy định bảo đảm an toàn thông tin trước khi tiếp tục sử dụng hệ thống.
                 </strong>
             </p>
 
             <button type="button"
                 class="action-button res-btn-primary"
                 onclick="window.xacNhanCanhBaoNghiQuyet()">
-                Tôi đã đọc và đồng ý
+                Tôi đã đọc và đồng ý chấp hành nghiêm các quy định bảo đảm an toàn thông tin
             </button>
+
 
             <button type="button"
                 class="action-button res-btn-secondary"
