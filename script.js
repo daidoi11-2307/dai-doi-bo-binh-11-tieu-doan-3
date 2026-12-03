@@ -730,7 +730,7 @@ window.traditionPage = function () {
         }
     }
 
-    @media (max-width: 150px) {
+    @media (max-width: 700px) {
         .tt-page {
             padding: 10px;
             border-radius: 14px;
@@ -819,7 +819,7 @@ window.traditionPage = function () {
         }
     }
 
-    @media (max-width: 150px) {
+    @media (max-width: 390px) {
         .tt-page .tt-card {
             grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
         }
@@ -2375,7 +2375,7 @@ function attendancePage() {
             border-radius: 20px;
             font-size: 12px;
         }
-        @media(max-width:150px) {
+        @media(max-width:600px) {
             .lab-hero { padding: 19px; }
             .lab-hero h2 { font-size: 22px; }
             .lab-card { padding: 14px; }
@@ -9750,7 +9750,7 @@ const danhSachNghiQuyetBBB11 = [
     - Gắn phát huy phẩm chất Bộ đội Cụ Hồ với thực hiện nhiệm vụ.
     - Kiên quyết đấu tranh với những biểu hiện suy thoái về đạo đức, lối sống.
     `,
-    url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/nang-cao-hieu-qua-cong-tac-tu-tuong-trong-quan-doi-thoi-ky-moi/26797.html?utm_source=chatgpt.com"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Chi-thi-676%20QUTW.pdf"
   },
   {
     title: "Chỉ thị số 899-CT/QUTW về đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong Đảng bộ Quân đội và toàn quân",
@@ -9766,7 +9766,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đổi mới công tác tuyên truyền, giáo dục; ứng dụng công nghệ số và trí tuệ nhân tạo trong xây dựng học liệu số.
     - Tăng cường kiểm tra, giám sát việc thực hiện nhiệm vụ chính trị.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chi-thi-899.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/899.pdf"
 },
 
 {
@@ -9786,7 +9786,7 @@ const danhSachNghiQuyetBBB11 = [
     - Phát huy vai trò của gia đình, cộng đồng và các tổ chức xã hội trong xây dựng nếp sống văn minh.
     - Tăng cường ứng dụng khoa học, công nghệ và chuyển đổi số trong quản lý xã hội.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/1.%20NQ%2018.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%2018.pdf"
 },
 
 {
@@ -9806,7 +9806,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đổi mới quản trị quốc gia theo hướng kiến tạo, hiện đại, hiệu lực và hiệu quả.
     - Kết hợp chặt chẽ phát triển kinh tế - xã hội với bảo đảm quốc phòng, an ninh và bảo vệ Tổ quốc.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-so19.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%2019.pdf"
 },
 
 {
@@ -9827,7 +9827,7 @@ const danhSachNghiQuyetBBB11 = [
     - Nâng cao đời sống vật chất, tinh thần của Nhân dân vùng biển, đảo; xây dựng cộng đồng ven biển phát triển bền vững.
     - Mở rộng hợp tác quốc tế về biển trên cơ sở tôn trọng luật pháp quốc tế, bảo vệ lợi ích quốc gia, dân tộc.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-20.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%2020.pdf"
 },
 
 {
@@ -9847,7 +9847,7 @@ const danhSachNghiQuyetBBB11 = [
     - Xây dựng cơ sở dữ liệu đất đai đồng bộ, đẩy mạnh chuyển đổi số và cải cách thủ tục hành chính.
     - Khơi thông nguồn lực đất đai cho phát triển nhanh, bền vững, đồng thời bảo vệ môi trường và bảo đảm quốc phòng, an ninh.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-21.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%2021.pdf"
 },
 
 {
@@ -9868,7 +9868,7 @@ const danhSachNghiQuyetBBB11 = [
     - Nâng cao năng lực phối hợp giữa các cơ quan, lực lượng chức năng; đẩy mạnh ứng dụng khoa học, công nghệ trong bảo vệ an ninh quốc gia.
     - Mở rộng hợp tác quốc tế về an ninh trên cơ sở bảo đảm độc lập, chủ quyền, lợi ích quốc gia, dân tộc.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-22.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%2022.pdf"
 },
 
 {
@@ -9885,7 +9885,7 @@ const danhSachNghiQuyetBBB11 = [
     - Giữ gìn tiếng Việt, bản sắc văn hóa dân tộc và truyền thống đoàn kết dân tộc.
     - Hoàn thiện cơ chế, chính sách và tăng cường kết nối cộng đồng người Việt Nam ở nước ngoài.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Chyen-de-23.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Nghi%20quyet%20So%2023%20.pdf"
 },
 {
     title: "Nghị quyết số 24-NQ/TW về phát huy tính tiên phong, gương mẫu, tinh thần đổi mới, dám nghĩ, dám làm, dám chịu trách nhiệm của đội ngũ cán bộ, đảng viên trong kỷ nguyên mới",
@@ -9902,7 +9902,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đánh giá cán bộ dựa trên kết quả thực chất, hiệu quả công việc và khả năng giải quyết những vấn đề khó khăn.
     - Phát huy vai trò nêu gương của người đứng đầu, xây dựng đội ngũ cán bộ có bản lĩnh, năng lực và tinh thần trách nhiệm.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Chuyen-de-24.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq24.pdf"
 },
 {
     title: "Nghị quyết số 25-NQ/TW về Chiến lược công tác tư tưởng trong bối cảnh mới",
@@ -9918,7 +9918,7 @@ const danhSachNghiQuyetBBB11 = [
     - Nâng cao hiệu quả tuyên truyền, giáo dục chính trị, tư tưởng trong môi trường số.
     - Tăng cường đấu tranh phản bác thông tin sai lệch, góp phần bảo vệ nền tảng tư tưởng của Đảng.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-25.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Nghi%20quyet%20So%2025.pdf"
 },
 
 {
@@ -9936,7 +9936,7 @@ const danhSachNghiQuyetBBB11 = [
     - Tăng cường liên kết vùng, liên kết ngành và huy động hiệu quả các nguồn lực phát triển du lịch.
     - Bảo tồn, phát huy giá trị văn hóa, di sản và tài nguyên thiên nhiên gắn với phát triển du lịch.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-26.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq26.pdf"
 },
 
 {
@@ -9955,7 +9955,7 @@ const danhSachNghiQuyetBBB11 = [
     - Nâng cao hiệu quả phối hợp giữa các địa phương, huy động và sử dụng hiệu quả các nguồn lực phát triển.
     - Tăng cường kiểm tra, giám sát và trách nhiệm của các cấp trong tổ chức thực hiện nghị quyết.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-27.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq27.pdf"
 },
 
 {
@@ -9975,7 +9975,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đẩy mạnh cải cách hành chính trong Đảng, chuyển đổi số và ứng dụng dữ liệu trong công tác lãnh đạo, điều hành.
     - Nâng cao chất lượng đội ngũ cán bộ, xây dựng hệ thống chính trị tinh gọn, hoạt động hiệu năng, hiệu lực, hiệu quả.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/2.%20NQ%2029.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq29.pdf"
 },
 
 {
@@ -9995,7 +9995,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đẩy mạnh chuyển đổi số, chuẩn hóa và quản lý dữ liệu cán bộ, nâng cao hiệu quả quản trị đội ngũ.
     - Kịp thời thay thế cán bộ không đáp ứng yêu cầu nhiệm vụ; xây dựng đội ngũ kế cận có chất lượng, bảo đảm tính kế thừa và phát triển.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/3.%20NQ%2030.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq30.pdf"
 },
 
 {
@@ -10017,7 +10017,7 @@ const danhSachNghiQuyetBBB11 = [
     - Đẩy mạnh chuyển đổi số, ứng dụng khoa học và công nghệ trong công tác xây dựng Đảng và quản lý hệ thống chính trị.
     - Lấy hiệu quả công việc, chất lượng phục vụ Nhân dân và niềm tin của Nhân dân làm thước đo quan trọng.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/1.%20NQ%2031.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq31.pdf"
 },
 
 {
@@ -10036,7 +10036,7 @@ const danhSachNghiQuyetBBB11 = [
     - Bố trí, quản lý và sử dụng hiệu quả nguồn lực, tài sản công và cơ sở vật chất.
     - Tăng cường phối hợp giữa các bộ, ngành, địa phương trong tổ chức thực hiện.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-105.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nq105%20(1).pdf"
 },
 
 {
@@ -10056,7 +10056,7 @@ const danhSachNghiQuyetBBB11 = [
     - Nâng cao trách nhiệm của người phát ngôn, người được ủy quyền phát ngôn và các đơn vị liên quan.
     - Bảo đảm việc cung cấp thông tin tuân thủ quy định pháp luật, góp phần nâng cao tính minh bạch và hiệu quả quản lý nhà nước.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chuyen-de-kinh-te.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/244nq.pdf"
 },
 
    {
@@ -10076,7 +10076,7 @@ const danhSachNghiQuyetBBB11 = [
     - Chủ động phòng ngừa vi phạm và bảo đảm an toàn trong đơn vị.
     - Xây dựng cơ quan, đơn vị vững mạnh toàn diện.
     `,
-    url: "https://www.qdnd.vn/?utm_source=chatgpt.com"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/d3.%20Nq%201161.pdf"
   },
    
   {
@@ -10096,7 +10096,7 @@ const danhSachNghiQuyetBBB11 = [
     - Tăng cường kiểm tra, giám sát việc thực hiện nhiệm vụ.
     - Xây dựng đơn vị vững mạnh toàn diện, an toàn.
     `,
-    url: "https://tapchiqptd.vn/vi/chuyen-luan-chi-dao/nang-cao-hieu-qua-cong-tac-tu-tuong-trong-quan-doi-thoi-ky-moi/26797.html?utm_source=chatgpt.com"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%20%20CT%2076_c.pdf"
  },
 
   {
@@ -10116,27 +10116,150 @@ const danhSachNghiQuyetBBB11 = [
     - Xây dựng đoàn kết nội bộ, chấp hành nghiêm kỷ luật.
     - Tích cực tu dưỡng, rèn luyện đạo đức, lối sống.
     `,
-    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/nghi-quyet-847.pdf.pdf"
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/NQ%20847.pdf"
   },
   
 
-  
-    {
-        title: "Nghị quyết 1659-NQ/QUTW",
-        date: "20/12/2022",
-        agency: "Quân ủy Trung ương",
-        description: "Về nâng cao chất lượng huấn luyện giai đoạn 2023–2030 và những năm tiếp theo.",
-        content: `
-        NỘI DUNG HỌC TẬP:
+{
+    title: "Chỉ thị số 07-CT/TW",
+    date: "13/07/2026",
+    agency: "Bộ Chính trị",
+    description: "Về đẩy mạnh học tập, thực hành tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh trong giai đoạn phát triển mới.",
+    content: `
+NỘI DUNG HỌC TẬP:
 
-        - Nâng cao chất lượng huấn luyện quân sự.
-        - Huấn luyện sát thực tế nhiệm vụ.
-        - Kết hợp huấn luyện quân sự với giáo dục chính trị.
-        - Nâng cao trình độ và khả năng thực hiện nhiệm vụ.
-        - Bảo đảm an toàn trong huấn luyện và diễn tập.
+1. Nhận thức sâu sắc giá trị tư tưởng, đạo đức, phương pháp và phong cách Hồ Chí Minh.
+
+2. Chuyển mạnh từ học tập và làm theo sang học tập và thực hành, gắn với chức trách, nhiệm vụ của từng cán bộ, đảng viên và quân nhân.
+
+3. Rèn luyện đạo đức cách mạng, nâng cao tinh thần trách nhiệm, ý thức nêu gương và thực hiện nói đi đôi với làm.
+
+4. Vận dụng phương pháp Hồ Chí Minh vào thực tiễn công tác; phát huy tính chủ động, sáng tạo, dám nghĩ, dám làm, dám chịu trách nhiệm.
+
+5. Kiên quyết khắc phục bệnh hình thức, giáo điều, né tránh trách nhiệm; lấy kết quả thực hiện nhiệm vụ làm thước đo.
+
+6. Chủ động đấu tranh với các quan điểm sai trái, bảo vệ nền tảng tư tưởng của Đảng và nâng cao cảnh giác trước thông tin xấu độc trên không gian mạng.
+
+YÊU CẦU THỰC HIỆN:
+
+Mỗi cán bộ, chiến sĩ liên hệ nội dung Chỉ thị với chức trách, nhiệm vụ được giao; xây dựng kế hoạch tu dưỡng, rèn luyện và thực hành bằng những việc làm cụ thể, thiết thực.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/chi-thi07.pdf"
+},
+
+    {
+        title: "Thông tư 177/2026/TT-BQP",
+        date: "29/10/2026",
+        agency: "Bộ Quốc phòng",
+        description: "Quy định về giao dịch điện tử thuộc lĩnh vực bảo hiểm xã hội trong Bộ Quốc phòng.",
+        content: `
+NỘI DUNG HỌC TẬP:
+
+1. Phạm vi điều chỉnh: Giao dịch điện tử thuộc lĩnh vực bảo hiểm xã hội trong Bộ Quốc phòng.
+
+2. Đối tượng áp dụng: Người lao động, thân nhân người lao động và các cơ quan, đơn vị, doanh nghiệp có liên quan theo quy định.
+
+3. Thực hiện giao dịch điện tử trong việc tạo lập, quản lý, sử dụng sổ bảo hiểm xã hội và giải quyết các chế độ bảo hiểm xã hội.
+
+4. Bảo đảm việc xác thực, quản lý, lưu trữ và xử lý hồ sơ điện tử theo quy định.
+
+5. Chấp hành các yêu cầu về an toàn thông tin, bảo vệ bí mật quân sự và bí mật nhà nước.
+
+Thông tư gồm 4 chương, 15 điều.
         `,
-        url: "https://tapchiqptd.vn/vi/quan-triet-thuc-hien-nghi-quyet/binh-chung-thong-tin-lien-lac-day-manh-thuc-hien-nghi-quyet-so-1659-cua-quan-uy-trung-uong/23767.html?utm_source=chatgpt.com"
+        url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/177%20BQP..pdf"
     },
+    {
+        title: "Thông tư 176/2026/TT-BQP",
+        date: "29/10/2026",
+        agency: "Bộ Quốc phòng",
+        description: "Sửa đổi, bổ sung một số điều về chế độ trợ cấp một lần khi thôi phục vụ trong Quân đội đối với sĩ quan, quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng.",
+        content: `
+NỘI DUNG HỌC TẬP:
+
+1. Nắm những nội dung sửa đổi, bổ sung liên quan đến chế độ, chính sách đối với sĩ quan thôi phục vụ tại ngũ.
+
+2. Tìm hiểu quy định về tiền lương và thời gian công tác để tính hưởng chế độ.
+
+3. Nắm nguyên tắc xác định thời gian công tác có đóng bảo hiểm xã hội bắt buộc và thời gian được tính quy đổi theo quy định.
+
+4. Tìm hiểu cách tính các khoản trợ cấp theo từng trường hợp được văn bản quy định.
+
+5. Nâng cao trách nhiệm trong việc thực hiện, hướng dẫn và giải quyết chế độ, chính sách đúng quy định.
+
+Thông tư gồm 3 chương, 20 điều.
+        `,
+        url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/176%20-%20BQP..pdf"
+    },
+    {
+        title: "Thông tư 173/2026/TT-BQP",
+        date: "28/10/2026",
+        agency: "Bộ Quốc phòng",
+        description: "Sửa đổi, bổ sung một số quy định về tính tuổi quân; tuyển chọn, tuyển dụng; tuyển chọn và gọi công dân nhập ngũ; quản lý quân nhân và quân nhân dự bị.",
+        content: `
+NỘI DUNG HỌC TẬP:
+
+1. Nắm các nội dung sửa đổi về xác nhận tuổi quân và giấy tờ liên quan đến thời gian phục vụ trong Quân đội.
+
+2. Tìm hiểu những nội dung sửa đổi về tuyển chọn, tuyển dụng quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng.
+
+3. Nắm các quy định sửa đổi về tuyển chọn và gọi công dân nhập ngũ, trách nhiệm phối hợp giữa các cơ quan, đơn vị và địa phương.
+
+4. Tìm hiểu các nội dung liên quan đến cấp, quản lý, sử dụng giấy chứng minh, thẻ; phong, thăng, giáng cấp bậc và thực hiện xuất ngũ.
+
+5. Nắm những nội dung sửa đổi về hình thức, nội dung và thời gian sinh hoạt của quân nhân dự bị.
+
+Thông tư gồm 8 chương, 28 điều.
+        `,
+        url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/173-BQP.%20...pdf"
+    },
+    {
+        title: "Thông tư 166/2026/TT-BQP",
+        date: "19/10/2026",
+        agency: "Bộ Quốc phòng",
+        description: "Hướng dẫn, quản lý thu, chi bảo hiểm xã hội, bảo hiểm thất nghiệp và bảo hiểm y tế trong Bộ Quốc phòng.",
+        content: `
+NỘI DUNG HỌC TẬP:
+
+1. Nắm phạm vi điều chỉnh và các đối tượng áp dụng trong công tác quản lý thu, chi bảo hiểm xã hội, bảo hiểm thất nghiệp và bảo hiểm y tế.
+
+2. Tìm hiểu quy định về mức đóng, phương thức đóng, trách nhiệm đóng, truy thu, truy đóng và hoàn trả.
+
+3. Nắm quy định về lập và chấp hành dự toán thu, chi các quỹ bảo hiểm.
+
+4. Tìm hiểu công tác kế toán, quyết toán và công khai tài chính theo quy định của Thông tư.
+
+5. Nâng cao trách nhiệm của cơ quan, đơn vị và cá nhân liên quan trong quản lý, thực hiện các chế độ bảo hiểm.
+
+Thông tư gồm 4 chương, 19 điều.
+        `,
+        url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/166-BQP..pdf"
+    },
+    
+{
+    title: "Chỉ thị 3089/CT-QĐ",
+    date: "08/07/2026",
+    agency: "Quân đoàn 34",
+    description: "Về tăng cường công tác giáo dục chính trị, quản lý tư tưởng, chấp hành pháp luật, kỷ luật và bảo đảm an toàn trong Quân đoàn.",
+    content: `
+NỘI DUNG HỌC TẬP:
+
+1. Tăng cường sự lãnh đạo, chỉ đạo của cấp ủy, tổ chức đảng và trách nhiệm của người chỉ huy trong giáo dục chính trị, quản lý tư tưởng, chấp hành pháp luật, kỷ luật và bảo đảm an toàn.
+
+2. Đẩy mạnh giáo dục chính trị, tư tưởng, đạo đức cách mạng; nâng cao ý thức tự giác chấp hành pháp luật Nhà nước, kỷ luật Quân đội và quy định của đơn vị.
+
+3. Duy trì nghiêm chế độ chính quy; chủ động nắm bắt tình hình tư tưởng, quản lý các mối quan hệ của quân nhân và kịp thời phát hiện, ngăn ngừa vi phạm.
+
+4. Nâng cao trách nhiệm nêu gương của cán bộ, nhất là cán bộ chủ trì, chủ chốt các cấp; sâu sát, gần gũi bộ đội và xử lý kịp thời các vấn đề phát sinh.
+
+5. Tăng cường kiểm tra, giám sát, rút kinh nghiệm; biểu dương tập thể, cá nhân thực hiện tốt và xử lý nghiêm các hành vi vi phạm, che giấu khuyết điểm.
+
+6. Mỗi cán bộ, chiến sĩ nâng cao ý thức tự giác tu dưỡng, rèn luyện, làm chủ bản thân, giữ gìn phẩm chất Bộ đội Cụ Hồ và bảo đảm an toàn trong mọi hoạt động.
+    `,
+    url: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents/Ct.3089.pdf"
+},
+
+
 ];
 
 // =====================================================
@@ -12064,7 +12187,7 @@ function binhDanHocVuSoPage() {
             }
         }
 
-        @media (max-width: 150px) {
+        @media (max-width: 480px) {
             .bdsv5 .bd-hero-actions {
                 flex-direction: column;
             }
@@ -13436,4 +13559,3 @@ window.hienThiCauHoiBBB11 = hienThiCauHoiBBB11;
 window.chamDiemBBB11 = chamDiemBBB11;
 
 })();
-
