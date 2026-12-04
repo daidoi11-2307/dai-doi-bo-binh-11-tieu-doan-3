@@ -4485,27 +4485,27 @@ const TAI_LIEU_CAM_NANG = [
     },
     {
         id: "tl017",
-        title: "Quân đoàn 4 kỷ niệm ngày truyền thống",
+        title: "Trung đoàn 2, Sư đoàn 9 phát huy truyền thống, thi đua lập công",
         category: "Truyền thống đơn vị",
-        url: "https://baotintuc.vn/chinh-tri/quan-doan-4-ky-niem-45-nam-ngay-truyen-thong-20190719183104505.htm"
+        url: "https://baoquankhu7.vn/trung-doan-2-su-doan-9-phat-huy-truyen-thong-thi-dua-lap-cong-1392684830-0061767s36210gs"
     },
     {
         id: "tl018",
-        title: "Công tác tăng gia sản xuất của bộ đội Sư đoàn 9",
+        title: "Lan tỏa phong trào “Bình dân học vụ số” trong quân đội",
         category: "Hậu cần quân đội",
-        url: "https://baotintuc.vn/nhung-nguoi-linh-quan-doan-4-bai-cuoi-trong-rau-tren-da-nuoi-ca-tren-doi-post476258.html"
+        url: "https://baogialai.com.vn/lan-toa-phong-trao-binh-dan-hoc-vu-so-trong-quan-doi-post606239.html?gidzl=WTB3QPsq_1U4piPhawp-5Od0nsU9fgWTmSUMPjsah4YGnyLYtw6l7iV6bctHzwKUdiATC6OkL0jBdhx_40"
     },
     {
         id: "tl019",
-        title: "Hình ảnh chiến sĩ Sư đoàn 9 trong đời sống quân ngũ",
+        title: "Lữ đoàn 434, QD34 Huấn luyện giỏi, kỷ luật nghiêm, an toàn, vững mạnh",
         category: "Đời sống quân nhân",
-        url: "https://baotintuc.vn/tp-ho-chi-minh-tiem-vaccine-mui-thu-2-cho-cac-chien-si-tham-gia-phong-chong-dich-post597176.html"
+        url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/lu-doan-434-huan-luyen-gioi-ky-luat-nghiem-an-toan-vung-manh-1067142"
     },
     {
         id: "tl020",
-        title: "Tin tức và hoạt động liên quan đến Quân đoàn 4",
+        title: "Tiểu đoàn 1, Trung đoàn 1, Sư đoàn 9: Nâng cao hiệu quả công tác phổ biến, giáo dục pháp luật",
         category: "Tin tức quân đội",
-        url: "https://baotintuc.vn/tag/quan-doan-4-tag95245.html"
+        url: "https://baotintuc.vn/tag/quan-doan-4-tag95245.htmlhttps://baoquankhu7.vn/tieu-doan-1-trung-doan-1-su-doan-9-nang-cao-hieu-qua-cong-tac-pho-bien-giao-duc-phap-luat-260227576-0061448s36210gs"
     }
 ];
 
@@ -8041,7 +8041,7 @@ IV. CÂU HỎI ÔN TẬP
         title: "Trung thành với Tổ quốc, với Nhân dân",
         category: "Lý tưởng và trách nhiệm",
         description:"Bồi dưỡng lòng yêu nước và trách nhiệm phục vụ Nhân dân.",
-        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/trung-thanh-vo-han-voi-to-quoc-voi-dang-voi-nhan-dan-435225?utm_source=chatgpt.com",
+        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/trung-thanh-vo-han-voi-to-quoc-voi-dang-voi-nhan-dan-435225",
         content: `I. MỤC ĐÍCH, YÊU CẦU
 Nâng cao nhận thức về trách nhiệm của quân nhân đối với Tổ quốc và Nhân dân.
 
@@ -8065,7 +8065,7 @@ IV. CÂU HỎI ÔN TẬP
         title: "Xây dựng ý chí quyết tâm và tinh thần vượt khó",
         category: "Bản lĩnh và ý chí",
         description: "Rèn luyện nghị lực, tính kiên trì và tinh thần hoàn thành nhiệm vụ.",
-         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/bai-hoc-ve-xay-dung-y-chi-quyet-tam-chien-dau-cho-quan-doi-438695?utm_source=chatgpt.com",
+         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/bai-hoc-ve-xay-dung-y-chi-quyet-tam-chien-dau-cho-quan-doi-438695",
         content: `I. MỤC ĐÍCH
 Bồi dưỡng ý chí, nghị lực và tinh thần chủ động khắc phục khó khăn.
 
@@ -8089,7 +8089,7 @@ IV. CÂU HỎI ÔN TẬP
      title: "Đoàn kết nội bộ, xây dựng tình đồng chí đồng đội",
         category: "Đoàn kết và văn hóa đơn vị",
          description: "Phát huy tinh thần tương trợ, tôn trọng và cùng nhau tiến bộ.",
-           reference_url: "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/quan-doi-ta-doan-ket-tren-duoi-dong-long-thong-nhat-y-chi-va-hanh-dong-807980?utm_source=chatgpt.com",
+           reference_url: "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/quan-doi-ta-doan-ket-tren-duoi-dong-long-thong-nhat-y-chi-va-hanh-dong-807980",
         content: `I. MỤC ĐÍCH
 Nâng cao nhận thức về vai trò của đoàn kết trong xây dựng tập thể vững mạnh.
 
@@ -8113,7 +8113,7 @@ IV. CÂU HỎI ÔN TẬP
          title: "Rèn luyện tác phong và phương pháp công tác khoa học",
         category: "Tác phong và hiệu quả công việc",
         description:  "Hình thành thói quen làm việc có kế hoạch, đúng giờ và trách nhiệm.",
-        reference_url: "https://www.qdnd.vn/nuoi-duong-van-hoa-bo-doi-cu-ho/ren-luyen-phuong-phap-tac-phong-cong-tac-khoa-hoc-nghiem-tuc-trach-nhiem-cao-695872?utm_source=chatgpt.com",
+        reference_url: "https://www.qdnd.vn/nuoi-duong-van-hoa-bo-doi-cu-ho/ren-luyen-phuong-phap-tac-phong-cong-tac-khoa-hoc-nghiem-tuc-trach-nhiem-cao-695872",
         content: `
 I. MỤC ĐÍCH
 Nâng cao ý thức tổ chức công việc khoa học, hiệu quả.
@@ -8138,7 +8138,7 @@ IV. CÂU HỎI ÔN TẬP
         title: "Quân đội với công tác dân vận và giúp đỡ Nhân dân",
         category: "Dân vận và trách nhiệm cộng đồng",
         description:"Nâng cao ý thức gần dân, tôn trọng dân và phục vụ cộng đồng.",
-         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/quoc-phong-toan-dan/quan-doi-thuc-hien-cong-tac-dan-van-vung-dong-bao-dan-toc-thieu-so-bam-sat-phuong-cham-nhieu-mo-hinh-hieu-qua-766334?utm_source=chatgpt.com",
+         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/quoc-phong-toan-dan/quan-doi-thuc-hien-cong-tac-dan-van-vung-dong-bao-dan-toc-thieu-so-bam-sat-phuong-cham-nhieu-mo-hinh-hieu-qua-766334",
         content: `
 I. MỤC ĐÍCH
 Nâng cao nhận thức về trách nhiệm của quân nhân trong công tác dân vận.
@@ -8188,7 +8188,7 @@ IV. CÂU HỎI ÔN TẬP
         title: "Bảo vệ môi trường, xây dựng đơn vị xanh, sạch, đẹp",
         category: "Môi trường và nếp sống",
         description:"Xây dựng ý thức vệ sinh, tiết kiệm và bảo vệ cảnh quan.",
-        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/nhung-nguoi-linh-chung-tay-bao-ve-moi-truong-588464?utm_source=chatgpt.com",
+        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/nhung-nguoi-linh-chung-tay-bao-ve-moi-truong-588464",
         content: `
 I. MỤC ĐÍCH
 Nâng cao trách nhiệm bảo vệ môi trường và giữ gìn nơi ở, nơi làm việc.
@@ -10543,7 +10543,7 @@ window.hienThiCanhBaoNghiQuyet = function () {
             color:#222;
         ">
             <h3 style="color:#b71c1c">
-               
+          
 <div class="bbb11-security-warning">
     <h3>⚠️ CẢNH BÁO AN TOÀN THÔNG TIN ⚠️</h3>
 
@@ -10577,7 +10577,6 @@ window.hienThiCanhBaoNghiQuyet = function () {
         onclick="window.xacNhanCanhBaoNghiQuyet()">
         ✓ TÔI ĐÃ ĐỌC VÀ CHẤP HÀNH
     </button>
-
 
 
 
@@ -13567,3 +13566,4 @@ window.hienThiCauHoiBBB11 = hienThiCauHoiBBB11;
 window.chamDiemBBB11 = chamDiemBBB11;
 
 })();
+
