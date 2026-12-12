@@ -1371,7 +1371,6 @@ const pages = {
     activities: activitiesPage,
     reports: reportsPage,
     binhdanhocvuso: window.binhDanHocVuSoPage,
-    music: musicPage,
     gallery: galleryPage,
     manual: manualPage,
 
@@ -1380,9 +1379,9 @@ const pages = {
 
     resolution: resolutionPage,
     news: newsPage,
+    music: () => window.musicPage(),
     quiz: quizPage,
     minigame: window.miniGamePage,
-    education: educationPage,
     bac: bacPage,
     question: questionPage,
     score: scorePage,
@@ -1487,91 +1486,234 @@ pages.tet = function () {
 };
 
 
+
+// ======================================
 // KIỂM TRA VÀ HIỂN THỊ TRANG
+// ======================================
+
 if (typeof pages[page] !== "function") {
-    content.innerHTML = "<h2>Chức năng chưa được xây dựng.</h2>";
+    content.innerHTML = `
+        <div class="page-box">
+            <h2>Chức năng chưa được xây dựng.</h2>
+        </div>
+    `;
 } else {
     try {
+        // TẠO GIAO DIỆN TRANG - CHỈ TẠO MỘT LẦN
         content.innerHTML = pages[page]();
 
-if (page === "tet") {
-    requestAnimationFrame(() => {
-        if (typeof window.initTetEffects === "function") {
-            window.initTetEffects();
-        }
-    });
-} else if (typeof window.__tetEffectsCleanup === "function") {
-    window.__tetEffectsCleanup();
-}
+        // ======================================
+        // HIỆU ỨNG TRANG TẾT
+        // ======================================
 
-// Hiển thị tài liệu thành viên
-if (page === "members") {
-    hienThiLinkTaiLieuBBB11(
-        "thanhvien",
-        "taiLieuThanhVien"
-    );
-}
-if (page === "aiGenerator") {
-    content.innerHTML = window.aiGeneratorPage();
-    return;
-}
-  // CẬP NHẬT THƯ VIỆN ẢNH
+        if (page === "tet") {
+            requestAnimationFrame(() => {
+                if (typeof window.initTetEffects === "function") {
+                    window.initTetEffects();
+                }
+            });
+        } else {
+            if (typeof window.__tetEffectsCleanup === "function") {
+                window.__tetEffectsCleanup();
+            }
+        }
+
+        // ======================================
+        // TRANG THÀNH VIÊN
+        // ======================================
+
+        if (page === "members") {
+            if (typeof window.hienThiLinkTaiLieuBBB11 === "function") {
+                window.hienThiLinkTaiLieuBBB11(
+                    "thanhvien",
+                    "taiLieuThanhVien"
+                );
+            } else {
+                console.error(
+                    "BBB11: Chưa có hàm hiển thị tài liệu thành viên."
+                );
+            }
+        }
+
+        // ======================================
+        // TRANG QUẢN LÝ TÀI KHOẢN
+        // ======================================
+
+        if (page === "accounts") {
+            if (typeof window.hienThiLinkTaiLieuBBB11 === "function") {
+                window.hienThiLinkTaiLieuBBB11(
+                    "taikhoan",
+                    "taiLieuTaiKhoan"
+                );
+            } else {
+                console.error(
+                    "BBB11: Chưa có hàm hiển thị tài liệu tài khoản."
+                );
+
+                const taiLieu = document.getElementById(
+                    "taiLieuTaiKhoan"
+                );
+
+                if (taiLieu) {
+                    taiLieu.innerHTML =
+                        "<p>Chức năng tài liệu đang được cập nhật.</p>";
+                }
+            }
+        }
+
+        // ======================================
+        // TRANG TẠO CÂU HỎI AI
+        // ======================================
+
+        if (page === "aiGenerator") {
+            content.innerHTML = window.aiGeneratorPage();
+        }
+
+        // ======================================
+        // THƯ VIỆN ẢNH
+        // ======================================
+
         if (
             page === "gallery" &&
-            typeof loadGallery === "function"
+            typeof window.loadGallery === "function"
         ) {
-            loadGallery();
+            window.loadGallery();
         }
+        // ==========================================
+// TRANG QUẢN LÝ ĐIỂM DANH
+// ==========================================
+if (page === "attendance") {
+    if (typeof window.hienThiDiemDanh === "function") {
+        window.hienThiDiemDanh();
+    } else {
+        console.error(
+            "Chưa tìm thấy hàm hienThiDiemDanh(). Kiểm tra attendance.js."
+        );
 
-// Hiển thị tài liệu tài khoản
-if (page === "accounts") {
-    hienThiLinkTaiLieuBBB11(
-        "taikhoan",
-        "taiLieuTaiKhoan"
-    );
-}
-        home.classList.add("hidden");
-        functionPage.classList.remove("hidden");
+        const container = document.getElementById("pageContent");
 
-        // QUẢN LÝ THÀNH VIÊN
-    if (page === "members") {
-    const noiDung = document.getElementById("pageContent");
-
-    if (noiDung) {
-        noiDung.innerHTML = membersPage();
-
-        if (typeof hienThiThanhVienBBB11 === "function") {
-            hienThiThanhVienBBB11();
-        } else {
-            console.error(
-                "Chưa tìm thấy hàm hienThiThanhVienBBB11()."
-            );
+        if (container) {
+            container.innerHTML = `
+                <div style="padding:20px;color:#b91c1c">
+                    <h3>Chưa tải được chức năng điểm danh</h3>
+                    <p>Vui lòng kiểm tra file attendance.js và thứ tự nạp script.</p>
+                </div>
+            `;
         }
-    }
-
-}
-
-        // LỖI BÁC
-       if (page === "bac") {
-    pageContent.innerHTML = window.bacPage();
-
-    if (typeof window.hienThiLoiBac === "function") {
-        window.hienThiLoiBac();
     }
 
     return;
 }
 
+        // ======================================
+        // TRANG QUẢN TRỊ
+        // ======================================
 
-        // NGHỊ QUYẾT
+        if (
+            page === "admin" &&
+            typeof capNhatBangDieuKhien === "function"
+        ) {
+            capNhatBangDieuKhien();
+        }
+
+        // ======================================
+        // TRANG BÁO CÁO
+        // ======================================
+
+        if (page === "reports") {
+            const input = document.getElementById("reportMonth");
+
+            if (input) {
+                input.value = new Date().toISOString().slice(0, 7);
+            }
+
+            if (typeof capNhatBaoCao === "function") {
+                capNhatBaoCao();
+            }
+        }
+
+        // ======================================
+        // TRANG NGHỊ QUYẾT
+        // ======================================
+
         if (page === "resolution") {
-            if (typeof window.hienThiCanhBaoNghiQuyet === "function") {
+            if (
+                typeof window.hienThiCanhBaoNghiQuyet === "function"
+            ) {
                 window.hienThiCanhBaoNghiQuyet();
             } else {
                 console.error(
                     "BBB11: Chưa tải được hàm cảnh báo nghị quyết."
                 );
             }
+        }
+
+        // ======================================
+        // TRANG TÀI KHOẢN
+        // Không tự tải danh sách.
+        // Người dùng nhấn nút để tải.
+        // ======================================
+
+        // ======================================
+        // TRANG ĐIỂM DANH
+        // ======================================
+
+        if (
+            page === "attendance" &&
+            typeof xuLyTrang === "function"
+        ) {
+            xuLyTrang("attendance");
+        }
+
+        // ======================================
+        // TRANG HOẠT ĐỘNG
+        // ======================================
+
+        if (
+            page === "activities" &&
+            typeof hienThiHoatDong === "function"
+        ) {
+            hienThiHoatDong();
+        }
+
+        // ======================================
+        // TRANG ĐIỂM THI ĐUA
+        // ======================================
+
+        if (
+            page === "score" &&
+            typeof hienThiDiemThiDua === "function"
+        ) {
+            hienThiDiemThiDua();
+        }
+
+        // ======================================
+        // TRANG XẾP HẠNG
+        // ======================================
+
+        if (page === "ranking") {
+            if (typeof hienThiNganHangQuiz === "function") {
+                hienThiNganHangQuiz();
+            }
+
+            if (typeof hienThiLichSuQuiz === "function") {
+                hienThiLichSuQuiz();
+            }
+
+            if (typeof hienThiBangXepHang === "function") {
+                hienThiBangXepHang();
+            }
+        }
+
+        // ======================================
+        // TRANG CÂU HỎI
+        // ======================================
+
+        if (
+            page === "question" &&
+            typeof xuLyTrang === "function"
+        ) {
+            xuLyTrang("question");
         }
 
     } catch (error) {
@@ -1586,77 +1728,17 @@ if (page === "accounts") {
     }
 }
 
+// ======================================
 // HIỂN THỊ GIAO DIỆN
-home.classList.add("hidden");
-functionPage.classList.remove("hidden");
-
-home.classList.add("hidden");
-functionPage.classList.remove("hidden");
-
-    // HIỂN THỊ GIAO DIỆN
-    home.classList.add("hidden");
-    functionPage.classList.remove("hidden");
-
-    // CẬP NHẬT CÁC CHỨC NĂNG
-    if (page === "admin") {
-        capNhatBangDieuKhien();
-    }
-
-    if (page === "reports") {
-        const input = document.getElementById("reportMonth");
-
-        if (input) {
-            input.value = new Date().toISOString().slice(0, 7);
-        }
-
-        capNhatBaoCao();
-    }
-
-    if (page === "gallery") {
-        loadGallery();
-    }
-if (page === "resolution") {
-    hienThiCanhBaoNghiQuyet();
-}
-
-    if (page === "accounts") {
-        hienThiTaiKhoan();
-    }
-
-    if (page === "attendance") {
-        xuLyTrang("attendance");
-    }
-
-    if (page === "activities") {
-        hienThiHoatDong();
-    }
-
-    if (page === "score") {
-        hienThiDiemThiDua();
-    }
-    if (page === "binhdanhocvuso") {
-    pageContent.innerHTML = window.binhDanHocVuSoPage();
-}
-
-
-
-    if (page === "ranking") {
-        hienThiNganHangQuiz();
-        hienThiLichSuQuiz();
-        hienThiBangXepHang();
-    }
-
-    if (page === "question") {
-        xuLyTrang("question");
- }
- };
-// ======================================
-// 6. ĐĂNG XUẤT
 // ======================================
 
+home.classList.add("hidden");
+functionPage.classList.remove("hidden");
+}
 
-
-
+// Công khai hàm điều hướng cho các nút onclick trong HTML và module khác.
+window.showPage = showPage;
+window.showHome = showHome;
 // ======================================
 // 8. CÁC TRANG CHỨC NĂNG CƠ BẢN
 // ======================================
@@ -1699,7 +1781,7 @@ function adminPage() {
 
                 <div class="bbb-hero-content">
                     <p class="bbb-eyebrow">
-                        HỆ THỐNG GIÁO DỤC CHÍNH TRỊ
+                        HỆ THỐNG QUẢN LÝ ĐẠI ĐỘI
                     </p>
 
                     <h1 class="bbb-animated-title">
@@ -1801,7 +1883,7 @@ function adminPage() {
                         <div>
                             <span>TRỌNG TÂM</span>
                             <h3>HỌC TẬP</h3>
-                            <p>Giáo dục chính trị và rèn luyện</p>
+                            <p>Rèn luyện, kỷ luật và sẵn sàng nhận nhiệm vụ</p>
                         </div>
                     </div>
 
@@ -1850,8 +1932,8 @@ function adminPage() {
                         class="admin-hub-card hub-red"
                         onclick="showPage('manual')">
                         <i class="fa-solid fa-star"></i>
-                        <h3>CẨM NANG NGƯỜI LÍNH</h3>
-                        <p>Tài liệu học tập</p>
+                        <h3>TRUYỀN THỐNG QUÂN ĐỘI NHÂN DÂN VIỆT NAM</h3>
+                        <p>TỰ HÀO TRUYỀN THỐNG • VỮNG BƯỚC TƯƠNG LAI</p>
                         <span class="hub-open">KHÁM PHÁ
                             <i class="fa-solid fa-arrow-right"></i>
                         </span>
@@ -1902,17 +1984,6 @@ function adminPage() {
                     </button>
 
                     <button type="button"
-                        class="admin-hub-card hub-teal"
-                        onclick="showPage('education')">
-                        <i class="fa-solid fa-book-open"></i>
-                        <h3>GIÁO DỤC CHÍNH TRỊ</h3>
-                        <p>Tài liệu giáo dục</p>
-                        <span class="hub-open">KHÁM PHÁ
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </button>
-
-                    <button type="button"
                         class="admin-hub-card hub-crimson"
                         onclick="showPage('bac')">
                         <i class="fa-solid fa-sun"></i>
@@ -1922,29 +1993,6 @@ function adminPage() {
                             <i class="fa-solid fa-arrow-right"></i>
                         </span>
                     </button>
-
-                    <button type="button"
-                        class="admin-hub-card hub-amber"
-                        onclick="showPage('question')">
-                        <i class="fa-solid fa-circle-question"></i>
-                        <h3>MỖI TUẦN MỘT CÂU HỎI</h3>
-                        <p>Hỏi đáp kiến thức</p>
-                        <span class="hub-open">TRẢ LỜI NGAY
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </button>
-
-                    <button type="button"
-                        class="admin-hub-card hub-violet"
-                        onclick="showPage('score')">
-                        <i class="fa-solid fa-chart-column"></i>
-                        <h3>CHẤM ĐIỂM THI ĐUA</h3>
-                        <p>Thống kê điểm</p>
-                        <span class="hub-open">XEM CHI TIẾT
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </button>
-
                 </div>
             </section>
 
@@ -7663,555 +7711,7 @@ var situations = [
 })();
 let danhSachBaiHocTuSupabase = [];
 
-window.educationPage = function () {
-    return `
-        <div class="page-box education-page education-unit-theme">
-
-            <section class="education-hero">
-                <img
-                    src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/giao-duc-chinh-tri.png"
-                    alt="Giáo dục chính trị BBB11"
-                    class="education-hero-image"
-                >
-            </section>
-
-            <p class="education-intro">
-                Kho học tập chính trị, tài liệu giáo dục và nội dung
-                rèn luyện phục vụ cán bộ, chiến sĩ Đại đội 11.
-            </p>
-
-            <section class="education-content">
-                <div class="education-heading">
-                    <span class="education-heading-icon">📚</span>
-                    <div>
-                        <h2>GIÁO DỤC CHÍNH TRỊ BBB11</h2>
-                        <p>Chủ động học tập – Nâng cao nhận thức – Hoàn thành nhiệm vụ</p>
-                    </div>
-                </div>
-
-        
-
-
-<div class="education-search">
-    <input
-        type="text"
-        id="educationSearch"
-        placeholder="🔍 Tìm kiếm bài học, tài liệu..."
-        oninput="capNhatDanhSachBaiHocChinhTri()"
-    >
-</div>
-
-<!-- KHUNG XEM TÀI LIỆU TRỰC TIẾP -->
-<div class="education-viewer" id="educationViewer"
-     style="display:none;">
-
-    <div class="education-viewer-header">
-        <strong id="educationViewerTitle">
-            📖 NỘI DUNG ĐANG XEM
-        </strong>
-
-        <button onclick="dongKhungXem()">
-            ✕ Đóng
-        </button>
-    </div>
-
-    <div class="education-viewer-body">
-        <iframe
-            id="educationViewerFrame"
-            src="about:blank"
-            title="Xem tài liệu trực tiếp"
-            allowfullscreen>
-        </iframe>
-    </div>
-
-    <p class="education-open-link">
-        Không xem được?
-        <a id="educationOpenNewTab"
-           href="#"
-           target="_blank"
-           rel="noopener noreferrer">
-            Mở liên kết trong tab mới
-        </a>
-    </p>
-</div>
-
-<!-- DANH SÁCH BÀI HỌC -->
-<div id="educationList">
-    ${taoDanhSachBaiHocChinhTri()}
-</div>
-
-</section>
-
-</div>
-`;
-};
-
-window.educationPage = window.educationPage;
-
-function educationEscapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
-}
-
-function capNhatDanhSachBaiHocChinhTri() {
-    const khung = document.getElementById("educationList");
-    if (!khung) return;
-
-    const keyword =
-        document.getElementById("educationSearch")?.value || "";
-
-    khung.innerHTML = taoDanhSachBaiHocChinhTri(keyword);
-}
-
-window.capNhatDanhSachBaiHocChinhTri =
-    capNhatDanhSachBaiHocChinhTri;
-
-function taoDanhSachBaiHocChinhTri(keyword = "") {
-    const baiHocMau =
-        Array.isArray(danhSachBaiHocChinhTriMacDinh)
-            ? danhSachBaiHocChinhTriMacDinh
-            : [];
-
-    const baiHocSupabase =
-        Array.isArray(danhSachBaiHocTuSupabase)
-            ? danhSachBaiHocTuSupabase
-            : [];
-
-    const danhSach = [...baiHocMau, ...baiHocSupabase];
-    const tuKhoa = String(keyword).toLocaleLowerCase("vi").trim();
-
-    const ketQua = danhSach.filter(item => {
-        const noiDung = [
-            item.title,
-            item.category,
-            item.description,
-            item.content
-        ].join(" ").toLocaleLowerCase("vi");
-
-        return !tuKhoa || noiDung.includes(tuKhoa);
-    });
-
-    if (!ketQua.length) {
-        return `
-            <div class="education-empty">
-                <i class="fa-solid fa-book-open"></i>
-                <h4>${tuKhoa ? "Không tìm thấy bài học" : "Chưa có bài học"}</h4>
-                <p>${
-                    tuKhoa
-                        ? "Thử tìm bằng từ khóa khác."
-                        : "Các bài học sẽ hiển thị tại đây."
-                }</p>
-            </div>`;
-    }
-
-    return ketQua.map((item, index) => {
-        const urlThamKhao =
-            item.reference_url ||
-            item.referenceUrl ||
-            item.source_url ||
-            item.sourceUrl ||
-            item.reference ||
-            "";
-
-        let linkThamKhao = "";
-
-        try {
-            const url = new URL(urlThamKhao, window.location.origin);
-
-            if (
-                urlThamKhao &&
-                ["https:", "http:"].includes(url.protocol)
-            ) {
-                linkThamKhao = url.href;
-            }
-        } catch (error) {
-            linkThamKhao = "";
-        }
-
-        if (!linkThamKhao) {
-            linkThamKhao =
-                "https://www.google.com/search?q=" +
-                encodeURIComponent(
-                    (item.title || "Tài liệu giáo dục chính trị") +
-                    " tài liệu tham khảo chính thống"
-                );
-        }
-
-        return `
-        <article class="education-card">
-            <div class="education-card-top">
-                <div class="education-card-number">
-                    ${String(index + 1).padStart(2, "0")}
-                </div>
-
-                <div class="education-card-title">
-                    <span class="education-category">
-                        <i class="fa-solid fa-folder-open"></i>
-                        ${educationEscapeHTML(
-                            item.category || "Tài liệu khác"
-                        )}
-                    </span>
-                    <h4>${educationEscapeHTML(
-                        item.title || "Chưa có tiêu đề"
-                    )}</h4>
-                </div>
-            </div>
-
-            ${item.description ? `
-                <p class="education-description">
-                    ${educationEscapeHTML(item.description)}
-                </p>
-            ` : ""}
-
-            <details class="education-detail">
-                <summary>
-                    <span>
-                        <i class="fa-solid fa-book-open"></i>
-                        XEM NỘI DUNG BÀI HỌC
-                    </span>
-                    <i class="fa-solid fa-chevron-down education-chevron"></i>
-                </summary>
-
-                <div class="education-content">
-                    <pre>${educationEscapeHTML(
-                        item.content || "Chưa cập nhật nội dung bài học."
-                    )}</pre>
-                </div>
-            </details>
-
-            <div class="education-reference">
-
- <button
-    type="button"
-    class="btn-education-reference"
-    onclick="moKhungXem(this)"
-    data-url="${educationEscapeHTML(linkThamKhao)}"
-    data-title="${educationEscapeHTML(item.title || "Tài liệu giáo dục chính trị")}">
-
-    <i class="fa-solid fa-eye"></i>
-    XEM TÀI LIỆU TRỰC TIẾP
-</button>
-
-
-    <a
-        class="btn-education-reference"
-        href="${educationEscapeHTML(linkThamKhao)}"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        MỞ TAB MỚI
-    </a>
-
-</div>
-        </article>`;
-    }).join("");
-}
-
-const danhSachBaiHocChinhTriMacDinh = [
-    {
-        id: "ct-bam-1",
-        title: "Nâng cao bản lĩnh chính trị và trách nhiệm quân nhân",
-        category: "Giáo dục chính trị",
-        description: "Nội dung học tập, thảo luận và liên hệ thực tiễn.",
-        // LINK TÀI LIỆU THAM KHẢO
-        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/giao-duc-chinh-tri-di-vao-chieu-sau-hieu-qua-thiet-thuc-1049182",
-        content: `I. MỤC ĐÍCH, YÊU CẦU
-
-Nâng cao nhận thức, ý thức trách nhiệm và tinh thần tự giác của cán bộ, chiến sĩ trong học tập, công tác và thực hiện nhiệm vụ.
-
-II. NỘI DUNG HỌC TẬP
-
-1. Chủ động học tập, nghiên cứu các nội dung giáo dục chính trị theo chương trình và tài liệu chính thống do đơn vị hướng dẫn.
-
-2. Rèn luyện bản lĩnh, giữ vững tinh thần trách nhiệm, bình tĩnh xử lý khó khăn và chấp hành nghiêm quy định của đơn vị.
-
-3. Phát huy đoàn kết nội bộ, tôn trọng, giúp đỡ đồng chí, đồng đội; tích cực khắc phục hạn chế của bản thân.
-
-III. LIÊN HỆ THỰC TIỄN
-
-Mỗi quân nhân xây dựng kế hoạch tự học, tự rèn luyện; gắn nội dung học tập với chức trách, nhiệm vụ được giao.
-
-IV. CÂU HỎI ÔN TẬP
-
-1. Vì sao cần nâng cao bản lĩnh chính trị và trách nhiệm quân nhân?
-2. Mỗi cá nhân cần làm gì để nâng cao ý thức tự giác?
-3. Liên hệ trách nhiệm của bản thân trong thực hiện nhiệm vụ.`,
-        builtin: true
-    },
-    {
-        id: "ct-bam-2",
-        title: "Chấp hành pháp luật, kỷ luật và xây dựng nền nếp chính quy",
-        category: "Pháp luật",
-        description: "Nội dung khái quát phục vụ học tập và liên hệ thực tế.",
-         reference_url: "https://vanban.chinhphu.vn/?classid=1&docid=180640&pageid=27160&typegroupid=3",
-        content: `I. MỤC ĐÍCH
-
-Nâng cao ý thức tự giác chấp hành pháp luật Nhà nước, kỷ luật Quân đội và quy định của đơn vị.
-
-II. NỘI DUNG HỌC TẬP
-
-1. Tìm hiểu và thực hiện đúng các quy định, điều lệnh, điều lệ có liên quan đến chức trách, nhiệm vụ.
-
-2. Duy trì nền nếp ngày, tuần; thực hiện đúng lễ tiết, tác phong quân nhân; quản lý, bảo quản và sử dụng trang bị theo quy định.
-
-3. Chủ động phòng ngừa vi phạm, bảo đảm an toàn trong huấn luyện, công tác và sinh hoạt.
-
-III. LIÊN HỆ THỰC TIỄN
-
-Mỗi quân nhân tự giác tu dưỡng, nghiêm túc tiếp thu góp ý, sửa chữa khuyết điểm và giúp đỡ đồng đội cùng tiến bộ.
-
-IV. CÂU HỎI ÔN TẬP
-
-1. Ý nghĩa của việc chấp hành pháp luật và kỷ luật là gì?
-2. Nêu những việc cần làm để xây dựng nền nếp chính quy.
-3. Bản thân cần làm gì để phòng ngừa vi phạm?`,
-
-        builtin: true
-     },
-    {
-        id: "ct-bam-3",
-        title: "Phát huy truyền thống Quân đội nhân dân Việt Nam",
-        category: "Truyền thống quân đội",
-        description: "Bài học về truyền thống, trách nhiệm và hành động thiết thực.",
-         reference_url: "https://www.bienphong.com.vn/quan-doi-nhan-dan-viet-nam-phat-huy-truyen-thong-vung-buoc-tien-vao-giai-doan-phat-trien-hien-dai-post498784.html",
-        content: `I. MỤC ĐÍCH
-
-Bồi dưỡng niềm tự hào, ý thức giữ gìn và phát huy truyền thống Quân đội nhân dân Việt Nam.
-
-II. NỘI DUNG HỌC TẬP
-
-1. Quân đội nhân dân Việt Nam được thành lập ngày 22 tháng 12 năm 1944. Quá trình xây dựng, chiến đấu và trưởng thành gắn liền với sự nghiệp đấu tranh giành độc lập, bảo vệ Tổ quốc và phục vụ Nhân dân.
-
-2. Phát huy tinh thần yêu nước, đoàn kết, kỷ luật, trách nhiệm; tích cực học tập, huấn luyện và hoàn thành nhiệm vụ được giao.
-
-3. Giữ gìn truyền thống bằng hành động cụ thể: chấp hành điều lệnh, rèn luyện tác phong, bảo vệ tài sản chung và giúp đỡ đồng đội.
-
-III. LIÊN HỆ THỰC TIỄN
-
-Gắn việc học tập truyền thống với nhiệm vụ hằng ngày, góp phần xây dựng tập thể đoàn kết, chính quy và an toàn.
-
-IV. CÂU HỎI ÔN TẬP
-
-1. Quân đội nhân dân Việt Nam được thành lập ngày nào?
-2. Nêu những việc làm thiết thực để phát huy truyền thống quân đội.
-3. Liên hệ trách nhiệm của bản thân.`,
-  builtin: true
-
-    },
-    {
-        id: "ct-bam-4",
-        title: "Đạo đức, lối sống và trách nhiệm khi sử dụng mạng xã hội",
-        category: "Đạo đức, lối sống",
-        description: "Xây dựng lối sống lành mạnh và sử dụng mạng xã hội có trách nhiệm.",
-         reference_url: "https://baohatinh.vn/chuan-muc-dao-duc-trong-hanh-vi-ung-xu-tren-mang-xa-hoi-post214842.html",
-        content: `I. MỤC ĐÍCH
-
-Nâng cao ý thức tu dưỡng đạo đức, xây dựng lối sống lành mạnh và sử dụng mạng xã hội có trách nhiệm.
-
-II. NỘI DUNG HỌC TẬP
-
-1. Sống trung thực, có trách nhiệm; tôn trọng đồng chí, đồng đội và chấp hành quy tắc ứng xử của đơn vị.
-
-2. Kiểm tra nguồn tin trước khi chia sẻ; không phát tán thông tin sai lệch, nội dung vi phạm pháp luật hoặc thông tin thuộc phạm vi bí mật.
-
-3. Thực hiện đúng quy định hiện hành của pháp luật và đơn vị khi sử dụng thiết bị, mạng xã hội và các dịch vụ trực tuyến.
-
-III. LIÊN HỆ THỰC TIỄN
-
-Tự giác điều chỉnh hành vi, xây dựng môi trường văn hóa lành mạnh và báo cáo người có trách nhiệm khi gặp tình huống đáng ngờ.
-
-IV. CÂU HỎI ÔN TẬP
-
-1. Vì sao cần có trách nhiệm khi sử dụng mạng xã hội?
-2. Cần làm gì trước khi chia sẻ một thông tin?
-3. Liên hệ việc rèn luyện đạo đức, lối sống của bản thân.`,
- builtin: true
-
-    },
-    {
-         id: "ct-bam-5",
-        title: "Trung thành với Tổ quốc, với Nhân dân",
-        category: "Lý tưởng và trách nhiệm",
-        description:"Bồi dưỡng lòng yêu nước và trách nhiệm phục vụ Nhân dân.",
-        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/trung-thanh-vo-han-voi-to-quoc-voi-dang-voi-nhan-dan-435225",
-        content: `I. MỤC ĐÍCH, YÊU CẦU
-Nâng cao nhận thức về trách nhiệm của quân nhân đối với Tổ quốc và Nhân dân.
-
-II. NỘI DUNG HỌC TẬP
-1. Tìm hiểu truyền thống yêu nước và lịch sử đấu tranh bảo vệ Tổ quốc.
-2. Nêu cao tinh thần trách nhiệm, tận tụy trong học tập, công tác.
-3. Tôn trọng Nhân dân, thực hiện đúng chức trách và nhiệm vụ được giao.
-
-III. LIÊN HỆ THỰC TIỄN
-Mỗi quân nhân chủ động rèn luyện phẩm chất, hoàn thành nhiệm vụ và có hành động thiết thực vì tập thể, cộng đồng.
-
-IV. CÂU HỎI ÔN TẬP
-1. Vì sao quân nhân cần nêu cao trách nhiệm với Tổ quốc và Nhân dân?
-2. Những việc làm nào thể hiện tinh thần trách nhiệm?
-3. Liên hệ bản thân trong thực hiện nhiệm vụ.`,
-        builtin: true
-
-    },
-    {
-        id: "ct-bam-6",
-        title: "Xây dựng ý chí quyết tâm và tinh thần vượt khó",
-        category: "Bản lĩnh và ý chí",
-        description: "Rèn luyện nghị lực, tính kiên trì và tinh thần hoàn thành nhiệm vụ.",
-         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/bai-hoc-ve-xay-dung-y-chi-quyet-tam-chien-dau-cho-quan-doi-438695",
-        content: `I. MỤC ĐÍCH
-Bồi dưỡng ý chí, nghị lực và tinh thần chủ động khắc phục khó khăn.
-
-II. NỘI DUNG HỌC TẬP
-1.Xác định mục tiêu rõ ràng trong học tập và công tác.
-2.Bình tĩnh tìm giải pháp khi gặp khó khăn.
-3.Kiên trì rèn luyện, không ngừng khắc phục hạn chế của bản thân.
-
-III. LIÊN HỆ THỰC TIỄN
-Xây dựng kế hoạch rèn luyện cụ thể, đánh giá kết quả và điều chỉnh phương pháp khi cần thiết.
-
-
-IV. CÂU HỎI ÔN TẬP
-1. Ý chí quyết tâm có ý nghĩa như thế nào?
-2. Cần làm gì để vượt qua khó khăn?
-3. Nêu một việc bản thân cần kiên trì thực hiện.`,
-        builtin: true
-    },
-    {
-        id: "ct-bam-7",
-     title: "Đoàn kết nội bộ, xây dựng tình đồng chí đồng đội",
-        category: "Đoàn kết và văn hóa đơn vị",
-         description: "Phát huy tinh thần tương trợ, tôn trọng và cùng nhau tiến bộ.",
-           reference_url: "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/quan-doi-ta-doan-ket-tren-duoi-dong-long-thong-nhat-y-chi-va-hanh-dong-807980",
-        content: `I. MỤC ĐÍCH
-Nâng cao nhận thức về vai trò của đoàn kết trong xây dựng tập thể vững mạnh.
-
-II. NỘI DUNG HỌC TẬP
-1. Tôn trọng, lắng nghe và chia sẻ với đồng chí, đồng đội.
-2. Sẵn sàng giúp đỡ nhau trong học tập, công tác và sinh hoạt.
-3. Góp ý chân thành, giải quyết bất đồng trên tinh thần xây dựng.
-
-III. LIÊN HỆ THỰC TIỄN
-Tích cực tham gia hoạt động tập thể, không gây mất đoàn kết và cùng nhau khắc phục khó khăn.
-
-IV. CÂU HỎI ÔN TẬP
-1. Đoàn kết có vai trò gì đối với tập thể?
-2. Làm thế nào để xây dựng tình đồng chí đồng đội?
-3. Bản thân cần làm gì để giữ gìn đoàn kết?`,
-        builtin: true
-
-    },
-    {
-         id: "ct-bam-8",
-         title: "Rèn luyện tác phong và phương pháp công tác khoa học",
-        category: "Tác phong và hiệu quả công việc",
-        description:  "Hình thành thói quen làm việc có kế hoạch, đúng giờ và trách nhiệm.",
-        reference_url: "https://www.qdnd.vn/nuoi-duong-van-hoa-bo-doi-cu-ho/ren-luyen-phuong-phap-tac-phong-cong-tac-khoa-hoc-nghiem-tuc-trach-nhiem-cao-695872",
-        content: `
-I. MỤC ĐÍCH
-Nâng cao ý thức tổ chức công việc khoa học, hiệu quả.
-
-II. NỘI DUNG HỌC TẬP
-1. Thực hiện đúng thời gian, quy trình và nhiệm vụ được giao.
-2. Sắp xếp công việc theo thứ tự ưu tiên.
-3. Chủ động kiểm tra kết quả, báo cáo trung thực và chịu trách nhiệm.
-
-III. LIÊN HỆ THỰC TIỄN
-Lập kế hoạch công việc hằng ngày, hạn chế trì hoãn và rút kinh nghiệm sau mỗi nhiệm vụ.
-
-IV. CÂU HỎI ÔN TẬP
-1. Tác phong khoa học mang lại lợi ích gì?
-2. Nêu các bước lập kế hoạch công việc.
-3. Bản thân cần sửa đổi thói quen nào?`,
-        builtin: true
-
-    },
-    {
-         id: "ct-bam-9",
-        title: "Quân đội với công tác dân vận và giúp đỡ Nhân dân",
-        category: "Dân vận và trách nhiệm cộng đồng",
-        description:"Nâng cao ý thức gần dân, tôn trọng dân và phục vụ cộng đồng.",
-         reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/quoc-phong-toan-dan/quan-doi-thuc-hien-cong-tac-dan-van-vung-dong-bao-dan-toc-thieu-so-bam-sat-phuong-cham-nhieu-mo-hinh-hieu-qua-766334",
-        content: `
-I. MỤC ĐÍCH
-Nâng cao nhận thức về trách nhiệm của quân nhân trong công tác dân vận.
-
-II. NỘI DUNG HỌC TẬP
-1. Tôn trọng, lắng nghe và ứng xử đúng mực với Nhân dân.
-2. Tích cực tham gia hoạt động cộng đồng theo phân công.
-3. Chấp hành quy định, giữ gìn hình ảnh và uy tín của quân nhân.
-
-III. LIÊN HỆ THỰC TIỄN
-Thực hiện tốt nhiệm vụ được giao, sẵn sàng giúp đỡ người dân trong phạm vi trách nhiệm.
-
-IV. CÂU HỎI ÔN TẬP
-1. Công tác dân vận có ý nghĩa gì?
-2. Quân nhân cần ứng xử thế nào với Nhân dân?
-3. Liên hệ trách nhiệm của bản thân.`,
-        builtin: true
-
-    },
-    {
-     id: "ct-bam-10",
-      title: "Phòng, chống tham nhũng, lãng phí và tiêu cực",
-        category: "Pháp luật và đạo đức",
-        description: "Rèn luyện liêm chính, tiết kiệm và trách nhiệm trong công việc.",
-         reference_url: "https://chinhphu.vn/?classid=2629&docid=217305&pageid=27160&utm_source=chatgpt.com",
-        content: `
-I. MỤC ĐÍCH
-Nâng cao ý thức tuân thủ pháp luật, thực hành tiết kiệm và phòng ngừa sai phạm.
-
-II. NỘI DUNG HỌC TẬP
-1. Sử dụng tài sản, trang thiết bị đúng mục đích.
-2. Trung thực trong báo cáo và thực hiện nhiệm vụ.
-3. Chấp hành quy định, phản ánh sai phạm qua kênh có thẩm quyền.
-
-III. LIÊN HỆ THỰC TIỄN
-Không lãng phí tài sản chung, thực hiện đúng quy trình và chịu trách nhiệm về công việc.
-
-IV. CÂU HỎI ÔN TẬP
-1. Lãng phí gây ra những hậu quả gì?
-2. Cần làm gì để thực hành tiết kiệm?
-3. Bản thân có thể góp phần phòng ngừa tiêu cực như thế nào?`,
-        builtin: true
-
-    },
-    {
-        id: "ct-bam-11",
-        title: "Bảo vệ môi trường, xây dựng đơn vị xanh, sạch, đẹp",
-        category: "Môi trường và nếp sống",
-        description:"Xây dựng ý thức vệ sinh, tiết kiệm và bảo vệ cảnh quan.",
-        reference_url: "https://www.qdnd.vn/quoc-phong-an-ninh/tin-tuc/nhung-nguoi-linh-chung-tay-bao-ve-moi-truong-588464",
-        content: `
-I. MỤC ĐÍCH
-Nâng cao trách nhiệm bảo vệ môi trường và giữ gìn nơi ở, nơi làm việc.
-
-II. NỘI DUNG HỌC TẬP
-1. Giữ gìn vệ sinh nơi ở và khu vực làm việc.
-2. Tiết kiệm điện, nước và sử dụng vật tư hợp lý.
-3. Thu gom, phân loại và xử lý rác theo quy định.
-
-III. LIÊN HỆ THỰC TIỄN
-Duy trì vệ sinh hằng ngày, bảo vệ cây xanh và sử dụng tiết kiệm tài sản chung.
-
-IV. CÂU HỎI ÔN TẬP
-1. Vì sao cần bảo vệ môi trường?
-2. Những hành động nào giúp tiết kiệm tài nguyên?
-3. Đề xuất một việc làm xây dựng đơn vị xanh, sạch, đẹp.`,
-        builtin: true
-    }
-];
-
-
-
-/* ==========================================
+/* =========================================
    BBB11 - THƯ VIỆN LỜI BÁC HỒ DẠY
    VÀ KIẾN THỨC CÁCH MẠNG
    ========================================== */
@@ -9595,7 +9095,7 @@ function khoiTaoLocXepHang() {
 // 9. CÁC HÀM TẠM CHO TRANG QUẢN LÝ
 // ======================================
 
-function hienThiTaiKhoan() {}
+
 function hienThiDiemDanh() {}
 function hienThiHoatDong() {}
 function hienThiDiemThiDua() {}
@@ -13565,5 +13065,949 @@ window.taoBoCauHoiBBB11 = taoBoCauHoiBBB11;
 window.hienThiCauHoiBBB11 = hienThiCauHoiBBB11;
 window.chamDiemBBB11 = chamDiemBBB11;
 
-})();
+/* =====================================================
+   BBB11 - TRUYỀN THỐNG QUÂN ĐỘI NHÂN DÂN VIỆT NAM
+   Giao diện hiện đại - Video - Dòng thời gian lịch sử
+===================================================== */
 
+window.manualPage = function () {
+    return `
+    <div class="page-box tradition-modern">
+
+        <style>
+            .tradition-modern {
+                --army: #173d2b;
+                --army2: #24563b;
+                --gold: #f4c95d;
+                color: #f7f8f4;
+                font-family: Arial, sans-serif;
+            }
+
+            .tradition-modern * {
+                box-sizing: border-box;
+            }
+
+       
+/* ẢNH BÌA TRUYỀN THỐNG QUÂN ĐỘI */
+.tradition-modern .tradition-hero {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 36vw, 500px);
+    padding: 0;
+    margin: 0 0 22px;
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    background: #173d2b;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.tradition-modern .tradition-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    transition: transform 0.5s ease;
+}
+
+.tradition-modern .tradition-hero:hover .tradition-hero-image {
+    transform: scale(1.025);
+}
+
+@media (max-width: 720px) {
+    .tradition-modern .tradition-hero {
+        height: 260px;
+        border-radius: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tradition-modern .tradition-hero {
+        height: 210px;
+    }
+}
+
+
+            .tradition-stats {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+                margin: 18px 0 30px;
+            }
+
+            .tradition-stat {
+                padding: 20px 14px;
+                text-align: center;
+                border-radius: 16px;
+                background: #fff;
+                color: #203b2b;
+                border: 1px solid #e3e9e2;
+            }
+
+            .tradition-stat strong {
+                display: block;
+                color: #a67815;
+                font-size: 25px;
+                margin-bottom: 8px;
+            }
+
+            .tradition-stat span {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .tradition-section {
+                margin: 30px 0;
+            }
+
+            .tradition-heading {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .tradition-heading .heading-icon {
+                display: grid;
+                place-items: center;
+                width: 44px;
+                height: 44px;
+                flex-shrink: 0;
+                border-radius: 13px;
+                background: #e8f0e8;
+                color: #1d5135;
+                font-size: 20px;
+            }
+
+            .tradition-heading h2 {
+                color: #1b432d;
+                font-size: clamp(19px, 3vw, 25px);
+                margin: 0 0 5px;
+            }
+
+            .tradition-heading p {
+                color: #627166;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .tradition-video-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 1.6fr) minmax(230px, 1fr);
+                gap: 18px;
+            }
+
+            .tradition-player {
+                overflow: hidden;
+                border-radius: 18px;
+                background: #101713;
+                box-shadow: 0 12px 28px rgba(0,0,0,.15);
+            }
+
+            .tradition-player iframe {
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                border: 0;
+            }
+
+            .tradition-player-info {
+                padding: 18px;
+                color: #fff;
+            }
+
+            .tradition-player-info h3 {
+                margin: 0 0 9px;
+                color: var(--gold);
+                font-size: 18px;
+            }
+
+            .tradition-player-info p {
+                color: #d5ddd6;
+                line-height: 1.7;
+                font-size: 14px;
+                margin: 0;
+            }
+
+            .tradition-video-list {
+                display: grid;
+                gap: 10px;
+                align-content: start;
+            }
+
+            .tradition-video-btn {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                padding: 14px;
+                text-align: left;
+                cursor: pointer;
+                border: 1px solid #dce5dc;
+                border-radius: 13px;
+                background: #fff;
+                color: #20382a;
+                transition: .2s ease;
+            }
+
+            .tradition-video-btn:hover {
+                border-color: #b18b2d;
+                background: #f8f5e9;
+                transform: translateY(-2px);
+            }
+
+            .tradition-video-btn .play-icon {
+                display: grid;
+                place-items: center;
+                width: 42px;
+                height: 42px;
+                flex-shrink: 0;
+                color: #fff;
+                background: #24563b;
+                border-radius: 12px;
+            }
+
+            .tradition-video-btn strong {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+
+            .tradition-video-btn small {
+                color: #637367;
+                line-height: 1.4;
+            }
+
+            .tradition-timeline {
+                position: relative;
+                display: grid;
+                gap: 14px;
+            }
+
+            .tradition-event {
+                display: grid;
+                grid-template-columns: 105px minmax(0, 1fr);
+                gap: 17px;
+                padding: 20px;
+                background: #fff;
+                color: #26392c;
+                border: 1px solid #e1e8df;
+                border-radius: 16px;
+                box-shadow: 0 5px 18px rgba(20,50,30,.05);
+            }
+
+            .tradition-event-date {
+                align-self: start;
+                padding: 12px 8px;
+                text-align: center;
+                color: #fff;
+                background: #214d34;
+                border-radius: 12px;
+                font-weight: 800;
+                line-height: 1.5;
+            }
+
+            .tradition-event h3 {
+                color: #204b32;
+                font-size: 17px;
+                margin: 0 0 8px;
+            }
+
+            .tradition-event p {
+                color: #59685d;
+                font-size: 14px;
+                line-height: 1.8;
+                margin: 0;
+            }
+
+            .tradition-quote {
+                padding: 25px;
+                border-left: 5px solid #d2a83f;
+                border-radius: 12px;
+                color: #fff;
+                background: linear-gradient(120deg, #173d2b, #2b6243);
+                line-height: 1.9;
+            }
+
+            .tradition-quote strong {
+                color: #f4d47c;
+            }
+
+            .tradition-note {
+                margin-top: 14px;
+                color: #6b766d;
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            @media (max-width: 720px) {
+                .tradition-video-layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .tradition-stats {
+                    grid-template-columns: 1fr;
+                }
+
+                .tradition-event {
+                    grid-template-columns: 78px minmax(0, 1fr);
+                    gap: 12px;
+                    padding: 13px;
+                }
+
+                .tradition-event-date {
+                    font-size: 12px;
+                }
+
+                .tradition-hero {
+                    padding: 25px 19px;
+                }
+            }
+        </style>
+
+        <!-- BANNER CHÍNH -->
+        
+<!-- BANNER ẢNH TRUYỀN THỐNG QUÂN ĐỘI -->
+<section class="tradition-hero">
+    <img
+        class="tradition-hero-image"
+        src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-quan-doi.jpg"
+        alt="Truyền thống Quân đội nhân dân Việt Nam"
+        loading="eager"
+    >
+</section>
+
+
+        <!-- CÁC MỐC NỔI BẬT -->
+        <section class="tradition-stats">
+            <div class="tradition-stat">
+                <strong>22/12/1944</strong>
+                <span>Ngày thành lập Đội Việt Nam Tuyên truyền Giải phóng quân</span>
+            </div>
+
+            <div class="tradition-stat">
+                <strong>1954</strong>
+                <span>Chiến thắng Điện Biên Phủ</span>
+            </div>
+
+            <div class="tradition-stat">
+                <strong>1975</strong>
+                <span>Đại thắng mùa Xuân, giải phóng miền Nam</span>
+            </div>
+        </section>
+
+        <!-- KHO VIDEO -->
+       
+<section class="tradition-section">
+  <div class="tradition-section-heading">
+    <span class="tradition-heading-icon">▶</span>
+    <div>
+      <h2>KHO VIDEO TRUYỀN THỐNG</h2>
+      <p>Tìm hiểu lịch sử, chiến công và truyền thống Quân đội nhân dân Việt Nam</p>
+    </div>
+  </div>
+
+  <div class="tradition-video-layout">
+    <div class="tradition-player">
+      <div class="tradition-player-frame">
+        <iframe
+          id="traditionVideoFrame"
+          src="https://www.youtube-nocookie.com/embed/NHYb1Z9NYp0"
+          title="Video truyền thống Quân đội nhân dân Việt Nam"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="tradition-player-info">
+        <span class="tradition-video-label">VIDEO ĐANG PHÁT</span>
+        <h3 id="traditionVideoTitle">TIẾN BƯỚC DƯỚI QUÂN KỲ</h3>
+        <p id="traditionVideoDescription">
+          Tìm hiểu quá trình chiến đấu, xây dựng và trưởng thành của Quân đội nhân dân Việt Nam.
+        </p>
+      </div>
+    </div>
+
+    <div class="tradition-video-panel">
+      <div class="tradition-video-panel-heading">
+        <h3>Danh sách video</h3>
+        <span id="traditionVideoCount">0 video</span>
+      </div>
+      <div id="traditionVideoList" class="tradition-video-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tradition-section tradition-history">
+  <div class="tradition-section-heading">
+    <span class="tradition-heading-icon">✦</span>
+    <div>
+      <h2>LỊCH SỬ HÌNH THÀNH VÀ PHÁT TRIỂN</h2>
+      <p>Những dấu mốc quan trọng của Quân đội nhân dân Việt Nam</p>
+    </div>
+  </div>
+
+  <div class="tradition-history-intro">
+    Ngày 22 tháng 12 năm 1944, Đội Việt Nam Tuyên truyền Giải phóng quân
+    được thành lập theo chỉ thị của lãnh tụ Hồ Chí Minh. Đây là tổ chức
+    tiền thân trực tiếp của Quân đội nhân dân Việt Nam ngày nay.
+  </div>
+
+  <div class="tradition-history-timeline">
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">1930–1941</div>
+      <div class="tradition-history-content">
+        <h3>Các tổ chức vũ trang cách mạng tiền thân</h3>
+        <p>
+          Trong phong trào đấu tranh cách mạng, nhiều đội tự vệ và lực lượng
+          vũ trang được hình thành, từng bước tạo cơ sở cho sự ra đời của
+          quân đội cách mạng.
+        </p>
+      </div>
+    </article>
+
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">22/12/1944</div>
+      <div class="tradition-history-content">
+        <h3>Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân</h3>
+        <p>
+          Đội được thành lập tại khu rừng Trần Hưng Đạo, tỉnh Cao Bằng,
+          gồm 34 chiến sĩ, do đồng chí Võ Nguyên Giáp chỉ huy.
+          Đây là ngày truyền thống của Quân đội nhân dân Việt Nam.
+        </p>
+      </div>
+    </article>
+
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">12/1944</div>
+      <div class="tradition-history-content">
+        <h3>Những chiến thắng đầu tiên</h3>
+        <p>
+          Hai trận Phai Khắt và Nà Ngần khẳng định khả năng chiến đấu
+          của đội quân cách mạng non trẻ.
+        </p>
+      </div>
+    </article>
+
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">1945–1954</div>
+      <div class="tradition-history-content">
+        <h3>Kháng chiến chống thực dân Pháp</h3>
+        <p>
+          Lực lượng vũ trang cách mạng phát triển, tham gia bảo vệ chính
+          quyền cách mạng và tiến hành cuộc kháng chiến trường kỳ.
+          Chiến thắng Điện Biên Phủ ngày 7/5/1954 là mốc son lịch sử.
+        </p>
+      </div>
+    </article>
+
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">1954–1975</div>
+      <div class="tradition-history-content">
+        <h3>Đấu tranh giải phóng miền Nam, thống nhất đất nước</h3>
+        <p>
+          Quân đội cùng nhân dân tiến hành cuộc đấu tranh giải phóng miền Nam,
+          bảo vệ miền Bắc, góp phần làm nên Đại thắng mùa Xuân năm 1975.
+        </p>
+      </div>
+    </article>
+
+    <article class="tradition-history-item">
+      <div class="tradition-history-date">1975–nay</div>
+      <div class="tradition-history-content">
+        <h3>Xây dựng và bảo vệ Tổ quốc</h3>
+        <p>
+          Quân đội tiếp tục xây dựng lực lượng, bảo vệ độc lập, chủ quyền,
+          toàn vẹn lãnh thổ; đồng thời tham gia phòng chống thiên tai,
+          cứu hộ cứu nạn và thực hiện các nhiệm vụ quốc phòng.
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tradition-history-motto">
+    TRUNG THÀNH VỚI ĐẢNG – HIẾU NGHĨA VỚI DÂN
+  </div>
+</section>
+ </div>`;
+};
+
+/* Phát video được chọn ngay trên trang */
+window.bbb11PlayHistoryVideo = function (videoId, title, description) {
+    const frame = document.getElementById("traditionVideoFrame");
+    const titleElement = document.getElementById("traditionVideoTitle");
+    const descriptionElement = document.getElementById("traditionVideoDescription");
+
+    // Chỉ chấp nhận mã video YouTube gồm 11 ký tự hợp lệ
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+        console.error("Mã video YouTube không hợp lệ:", videoId);
+        return;
+    }
+
+    if (frame) {
+        frame.src =
+            "https://www.youtube-nocookie.com/embed/" +
+            videoId +
+            "?autoplay=1";
+    }
+
+    if (titleElement) titleElement.textContent = title || "VIDEO TRUYỀN THỐNG";
+    if (descriptionElement) {
+        descriptionElement.textContent = description || "";
+    }
+};
+
+/* ================================================
+   BBB11 - KHO VIDEO TRUYỀN THỐNG MỞ RỘNG
+================================================ */
+
+window.BBB11_HISTORY_VIDEOS = [
+    {
+        id: "NHYb1Z9NYp0",
+        title: "TIẾN BƯỚC DƯỚI QUÂN KỲ - TẬP 1",
+        category: "PHIM TÀI LIỆU",
+        description: "Chiến đấu giành độc lập, từ những ngày đầu hình thành đến các chặng đường đấu tranh giải phóng dân tộc."
+    },
+    {
+        id: "xESYiezG3v8",
+        title: "TIẾN BƯỚC DƯỚI QUÂN KỲ - TẬP 2",
+        category: "PHIM TÀI LIỆU",
+        description: "Sẵn sàng bảo vệ Tổ quốc, quá trình xây dựng và trưởng thành trong thời kỳ đất nước độc lập, thống nhất."
+    },
+    {
+        id: "8n92eH_71M0",
+        title: "LỊCH SỬ HÌNH THÀNH QUÂN ĐỘI",
+        category: "LỊCH SỬ",
+        description: "Khái quát sự ra đời và ý nghĩa Ngày thành lập Quân đội nhân dân Việt Nam 22/12."
+    },
+    {
+        id: "2gtZpukMrn0",
+        title: "LỊCH SỬ CÁCH MẠNG VIỆT NAM",
+        category: "LỊCH SỬ",
+        description: "Tìm hiểu bối cảnh lịch sử và tiến trình đấu tranh cách mạng của dân tộc."
+    },
+    {
+        id: "cxKnRdHQIm4",
+        title: "CHỦ TỊCH HỒ CHÍ MINH",
+        category: "NHÂN VẬT LỊCH SỬ",
+        description: "Tìm hiểu vai trò của Chủ tịch Hồ Chí Minh đối với sự ra đời, giáo dục và rèn luyện quân đội."
+    },
+    {
+        id: "p6GGTkHS8wQ",
+        title: "CHIẾN THẮNG ĐIỆN BIÊN PHỦ",
+        category: "CHIẾN THẮNG LỊCH SỬ",
+        description: "Tìm hiểu chiến dịch Điện Biên Phủ năm 1954 và ý nghĩa đối với lịch sử dân tộc."
+    },
+    {
+        id: "iNiXDtewkrI",
+        title: "QUÂN ĐỘI NHÂN DÂN VIỆT NAM",
+        category: "TRUYỀN THỐNG",
+        description: "Tìm hiểu truyền thống chiến đấu, xây dựng và trưởng thành của quân đội."
+    }
+];
+
+/* Tạo danh sách video */
+window.bbb11RenderHistoryVideos = function () {
+    const list = document.getElementById("traditionVideoList");
+    if (!list) return;
+
+    list.innerHTML = window.BBB11_HISTORY_VIDEOS.map((video, index) => `
+        <button
+            type="button"
+            class="tradition-video-btn"
+            onclick="window.bbb11PlayHistoryVideo(
+                '${video.id}',
+                '${video.title.replace(/'/g, "\\'")}',
+                '${video.description.replace(/'/g, "\\'")}'
+            )">
+
+            <span class="play-icon">
+                <i class="fa-solid fa-play"></i>
+            </span>
+
+            <span>
+                <strong>${index + 1}. ${video.title}</strong>
+                <small>${video.category}</small>
+            </span>
+        </button>
+    `).join("");
+};
+
+/* Phát video và cập nhật thông tin */
+window.bbb11PlayHistoryVideo = function (videoId, title, description) {
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
+
+    const frame = document.getElementById("traditionVideoFrame");
+    const titleElement = document.getElementById("traditionVideoTitle");
+    const descriptionElement = document.getElementById("traditionVideoDescription");
+
+    if (frame) {
+        frame.src =
+            "https://www.youtube-nocookie.com/embed/" +
+            videoId +
+            "?autoplay=1&rel=0";
+    }
+
+    if (titleElement) titleElement.textContent = title;
+    if (descriptionElement) descriptionElement.textContent = description;
+};
+
+/* Tự tạo danh sách sau khi giao diện được chèn vào trang */
+window.bbb11InitHistoryVideos = function () {
+    window.bbb11RenderHistoryVideos();
+};
+
+/* =========================================
+   BBB11 - KHO VIDEO TRUYỀN THỐNG
+========================================= */
+
+window.BBB11_HISTORY_VIDEOS = [
+  {
+    id: "NHYb1Z9NYp0",
+    title: "TIẾN BƯỚC DƯỚI QUÂN KỲ - TẬP 1",
+    category: "PHIM TÀI LIỆU",
+    description: "Tìm hiểu hành trình chiến đấu giành độc lập của quân đội."
+  },
+  {
+    id: "xESYiezG3v8",
+    title: "TIẾN BƯỚC DƯỚI QUÂN KỲ - TẬP 2",
+    category: "PHIM TÀI LIỆU",
+    description: "Tìm hiểu nhiệm vụ xây dựng và bảo vệ Tổ quốc."
+  },
+  {
+    id: "8n92eH_71M0",
+    title: "LỊCH SỬ HÌNH THÀNH QUÂN ĐỘI",
+    category: "LỊCH SỬ",
+    description: "Tìm hiểu sự ra đời của Quân đội nhân dân Việt Nam."
+  },
+  {
+    id: "2gtZpukMrn0",
+    title: "LỊCH SỬ CÁCH MẠNG VIỆT NAM",
+    category: "LỊCH SỬ",
+    description: "Những dấu mốc tiêu biểu trong lịch sử cách mạng."
+  },
+  {
+    id: "cxKnRdHQIm4",
+    title: "CHỦ TỊCH HỒ CHÍ MINH",
+    category: "NHÂN VẬT LỊCH SỬ",
+    description: "Tìm hiểu vai trò của Chủ tịch Hồ Chí Minh đối với quân đội."
+  },
+  {
+    id: "p6GGTkHS8wQ",
+    title: "CHIẾN THẮNG ĐIỆN BIÊN PHỦ",
+    category: "CHIẾN THẮNG LỊCH SỬ",
+    description: "Tìm hiểu chiến dịch Điện Biên Phủ năm 1954."
+  },
+  {
+    id: "iNiXDtewkrI",
+    title: "QUÂN ĐỘI NHÂN DÂN VIỆT NAM",
+    category: "TRUYỀN THỐNG",
+    description: "Truyền thống vẻ vang và quá trình trưởng thành của quân đội."
+  }
+];
+
+window.bbb11PlayHistoryVideo = function (index) {
+  const videos = window.BBB11_HISTORY_VIDEOS || [];
+  const video = videos[index];
+
+  if (!video) return;
+
+  const frame = document.getElementById("traditionVideoFrame");
+  const title = document.getElementById("traditionVideoTitle");
+  const description = document.getElementById("traditionVideoDescription");
+
+  if (frame) {
+    frame.src =
+      "https://www.youtube-nocookie.com/embed/" +
+      video.id +
+      "?autoplay=1&rel=0";
+  }
+
+  if (title) title.textContent = video.title;
+  if (description) description.textContent = video.description;
+
+  document.querySelectorAll(".tradition-video-btn").forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+  });
+};
+
+window.bbb11InitHistoryVideos = function () {
+  const list = document.getElementById("traditionVideoList");
+  const count = document.getElementById("traditionVideoCount");
+  const videos = window.BBB11_HISTORY_VIDEOS || [];
+
+  if (!list) return;
+
+  list.innerHTML = videos.map((video, index) => `
+    <button
+      type="button"
+      class="tradition-video-btn ${index === 0 ? "active" : ""}"
+      data-video-index="${index}"
+      aria-label="Phát ${video.title}">
+      <span class="tradition-video-play">▶</span>
+      <span class="tradition-video-text">
+        <strong>${index + 1}. ${video.title}</strong>
+        <small>${video.category}</small>
+      </span>
+    </button>
+  `).join("");
+
+  list.querySelectorAll(".tradition-video-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      window.bbb11PlayHistoryVideo(
+        Number(button.dataset.videoIndex)
+      );
+    });
+  });
+
+  if (count) count.textContent = videos.length + " video";
+};
+
+/* =========================================
+   TRANG TRUYỀN THỐNG QUÂN ĐỘI NHÂN DÂN VIỆT NAM
+========================================= */
+
+window.manualPage = function () {
+    return `
+        <div class="page-box tradition-modern">
+
+            <style>
+                .tradition-modern {
+                    color: #24392c;
+                    font-family: Arial, sans-serif;
+                }
+
+                .tradition-modern,
+                .tradition-modern * {
+                    box-sizing: border-box;
+                }
+
+                .tradition-modern .tradition-banner {
+                    height: 300px;
+                    overflow: hidden;
+                    border-radius: 18px;
+                    background: #173d2b;
+                }
+
+                .tradition-modern .tradition-banner img {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center;
+                }
+
+                .tradition-modern .history-intro {
+                    margin: 22px 0;
+                    padding: 22px;
+                    border-radius: 15px;
+                    background: #f3f7f1;
+                    border: 1px solid #dfe8dc;
+                }
+
+                .tradition-modern h2 {
+                    color: #19472f;
+                    line-height: 1.4;
+                }
+
+                .tradition-modern .history-card {
+                    margin: 14px 0;
+                    padding: 20px;
+                    border: 1px solid #e0e7df;
+                    border-radius: 14px;
+                    background: #fff;
+                    box-shadow: 0 4px 14px #00000008;
+                }
+
+                .tradition-modern .history-date {
+                    color: #a57b20;
+                    font-size: 21px;
+                    font-weight: bold;
+                }
+
+                .tradition-modern p {
+                    line-height: 1.8;
+                }
+
+                .tradition-modern .history-video {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+                    gap: 18px;
+                }
+
+                .tradition-modern .history-player {
+                    width: 100%;
+                    aspect-ratio: 16 / 9;
+                    border: 0;
+                    border-radius: 12px;
+                    background: #111;
+                }
+
+                .tradition-modern .history-video-list {
+                    display: grid;
+                    gap: 10px;
+                    align-content: start;
+                }
+
+                .tradition-modern .history-video-list button {
+                    padding: 13px;
+                    border: 1px solid #dce5dc;
+                    border-radius: 10px;
+                    background: #fff;
+                    color: #19472f;
+                    text-align: left;
+                    cursor: pointer;
+                    line-height: 1.6;
+                }
+
+                .tradition-modern .history-video-list button:hover {
+                    background: #edf5ec;
+                    border-color: #bda04e;
+                }
+
+                @media (max-width: 700px) {
+                    .tradition-modern .tradition-banner {
+                        height: 150px;
+                        border-radius: 12px;
+                    }
+
+                    .tradition-modern .history-video {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .tradition-modern .history-card {
+                        padding: 15px;
+                    }
+                }
+            </style>
+
+            <section class="tradition-banner">
+                <img
+                    src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/truyen-thong-quan-doi.jpg"
+                    alt="Truyền thống Quân đội nhân dân Việt Nam"
+                >
+            </section>
+
+            <section class="history-intro">
+                <h2>Hành trình lịch sử Quân đội nhân dân Việt Nam</h2>
+                <p>
+                    Tìm hiểu quá trình hình thành, chiến đấu, xây dựng
+                    và trưởng thành của Quân đội nhân dân Việt Nam;
+                    ghi nhớ những dấu mốc lịch sử và truyền thống
+                    vẻ vang của các thế hệ cán bộ, chiến sĩ.
+                </p>
+            </section>
+
+            <section class="history-card">
+                <h2>Kho video lịch sử</h2>
+
+                <div class="history-video">
+                    <iframe
+                        class="history-player"
+                        id="bbb11HistoryPlayer"
+                        src="https://www.youtube-nocookie.com/embed/NHYb1Z9NYp0"
+                        title="Video lịch sử quân đội"
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+
+                    <div class="history-video-list">
+                        <button onclick="window.bbb11PlayHistoryVideo('NHYb1Z9NYp0')">
+                            ▶ Hành trình lịch sử quân đội
+                        </button>
+
+                        <button onclick="window.bbb11PlayHistoryVideo('2gtZpukMrn0')">
+                            ▶ Lịch sử cách mạng Việt Nam
+                        </button>
+
+                        <button onclick="window.bbb11PlayHistoryVideo('cxKnRdHQIm4')">
+                            ▶ Chủ tịch Hồ Chí Minh
+                        </button>
+
+                        <button onclick="window.bbb11PlayHistoryVideo('p6GGTkHS8wQ')">
+                            ▶ Chiến thắng Điện Biên Phủ
+                        </button>
+
+                        <button onclick="window.bbb11PlayHistoryVideo('iNiXDtewkrI')">
+                            ▶ Quân đội nhân dân Việt Nam
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-card">
+                <h2>Dòng thời gian lịch sử</h2>
+
+                <article class="history-card">
+                    <div class="history-date">22/12/1944</div>
+                    <h3>Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân</h3>
+                    <p>
+                        Đội được thành lập tại Cao Bằng với 34 chiến sĩ,
+                        là tổ chức tiền thân của Quân đội nhân dân Việt Nam.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <div class="history-date">15/05/1945</div>
+                    <h3>Thống nhất các lực lượng vũ trang</h3>
+                    <p>
+                        Các lực lượng vũ trang cách mạng được thống nhất
+                        thành Việt Nam Giải phóng quân.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <div class="history-date">1950</div>
+                    <h3>Chiến dịch Biên giới</h3>
+                    <p>
+                        Chiến dịch Biên giới Thu – Đông giành thắng lợi,
+                        góp phần tạo điều kiện phát triển lực lượng vũ trang.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <div class="history-date">07/05/1954</div>
+                    <h3>Chiến thắng Điện Biên Phủ</h3>
+                    <p>
+                        Chiến thắng có ý nghĩa quyết định đối với cuộc
+                        kháng chiến chống thực dân Pháp.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <div class="history-date">30/04/1975</div>
+                    <h3>Giải phóng miền Nam, thống nhất đất nước</h3>
+                    <p>
+                        Cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975
+                        kết thúc thắng lợi, mở ra thời kỳ đất nước thống nhất.
+                    </p>
+                </article>
+
+                <article class="history-card">
+                    <h3>Truyền thống hôm nay</h3>
+                    <p>
+                        Tiếp tục xây dựng quân đội cách mạng, chính quy,
+                        tinh nhuệ, hiện đại; bảo vệ độc lập, chủ quyền
+                        và giúp đỡ nhân dân.
+                    </p>
+                </article>
+            </section>
+        </div>
+    `;
+};
+
+/* Phát video khi chọn trong danh sách */
+window.bbb11PlayHistoryVideo = function (videoId) {
+    const player = document.getElementById("bbb11HistoryPlayer");
+
+    if (!player) return;
+
+    player.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(videoId) +
+        "?autoplay=1&rel=0";
+};
+
+})();
