@@ -9865,7 +9865,7 @@ window.resolutionPage = function () {
 
             <section class="res-hero-banner manual-hero-banner">
                 <img
-                    src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/hoc-tap-nghi-quyet2.png"
+                    src="https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/admin@gmali.com/hoc-tap-nghi-quyet.png"
                     alt="Giáo dục chính trị - Học tập nghị quyết"
                     class="manual-banner-image"
                 >
