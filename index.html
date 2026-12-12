@@ -8,14 +8,13 @@
     <title> TIỂU ĐOÀN 3 - ĐẠI ĐỘI 11</title>
 
     <link rel="stylesheet" href="style.css">
-
+ <link rel="stylesheet" href="dashoard.css">
+  <link rel="stylesheet" href="soldiers.css">
+  <link rel="stylesheet" href="attendance.css">
+  <link rel="stylesheet" href="shooting-range.css">
+  
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <!-- Google Programmable Search Engine -->
-    <script async
-        src="https://cse.google.com/cse.js?cx=30dd5d958e77943b5">
-    </script>
 </head>
 
 <body class="login-page">
@@ -87,7 +86,7 @@
 </div>
 
 
-<div class="app">
+<div class="app hidden">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -100,47 +99,32 @@
         <button class="menu-btn" onclick="showPage('admin')">
             <i class="fa-solid fa-gauge-high"></i> Bảng điều khiển
         </button>
-        <button onclick="showPage('music')">
-    <i class="fa-solid fa-music"></i>
-    KHO TÀNG ÂM NHẠC
+
+<button class="menu-btn" onclick="showPage('accounts')">
+    <i class="fa-solid fa-user-shield"></i>
+    Quản lý tài khoản
 </button>
-
-
-
 <button class="menu-btn" onclick="showPage('gallery')">
     <i class="fa-solid fa-images"></i>
     Thư viện ảnh
 </button>
 
-       
 <button class="menu-btn menu-hidden-keep" onclick="showPage('attendance')">
-    <i class="fa-solid fa-calendar-check"></i> Thực Hành Công Nghệ Số
+    <i class="fa-solid fa-calendar-check"></i> Quản lý điểm danh
 </button>
-
-<button class="menu-btn menu-hidden-keep" onclick="showPage('activities')">
-    <i class="fa-solid fa-calendar-days"></i> Quản lý hoạt động
-</button>
-
-<button class="menu-btn menu-hidden-keep" onclick="showPage('reports')">
-    <i class="fa-solid fa-chart-column"></i> Báo cáo thống kê
-</button>
-
-
         <div class="menu-heading">HỌC TẬP VÀ RÈN LUYỆN</div>
 
         <button class="menu-btn" onclick="showHome()">
             <i class="fa-solid fa-house"></i> Trang chủ
         </button>
-<button type="button"
-    onclick="window.bbb11DatLaiZoomNghiQuyet()">
-    ĐẶT LẠI
-</button>
-
-
-        
+  
 <button class="menu-btn" onclick="showPage('tet')">
     <i class="fa-solid fa-sparkles"></i>
     Trang chủ Tết
+
+<button class="menu-btn" onclick="showPage('music')">
+    <i class="fa-solid fa-music"></i>
+    <span>Kho tàng âm nhạc</span>
 </button>
 
 <button type="button"
@@ -150,7 +134,8 @@
     Giải Mã Lịch Sử
 </button>
 <button class="menu-btn" onclick="showPage('manual')">
-    <i class="fa-solid fa-star"></i> Cẩm nang người lính
+    <i class="fa-solid fa-landmark"></i>
+    Truyền thống Quân đội nhân dân Việt Nam
 </button>
 
       <button class="menu-btn" onclick="showPage('resolution')">
@@ -162,44 +147,21 @@
     TRUYỀN THỐNG ĐƠN VỊ 
 </button>
 
-
         <button class="menu-btn" onclick="showPage('news')">
             <i class="fa-solid fa-newspaper"></i> Đọc báo và nghe tin
-        </button>
-
-        <button class="menu-btn" onclick="showPage('music')">
-            <i class="fa-solid fa-music"></i> Kho tàng âm nhạc
         </button>
 <button class="menu-btn" onclick="showPage('quiz')">
     <i class="fa-solid fa-gamepad"></i>
     Đấu trường tri thức
 </button>
-        <button class="menu-btn" onclick="showPage('quiz')">
-            <i class="fa-solid fa-clipboard-check"></i> Kiểm tra trắc nghiệm
-        </button>
-
-        <button class="menu-btn" onclick="showPage('education')">
-            <i class="fa-solid fa-book-open"></i> Giáo dục chính trị
-        </button>
-
-       
+     
          <button class="menu-btn" onclick="showPage('bac')">
               <i class="fa-solid fa-book-open"></i>
                 Lời Bác Hồ dạy
         </button>
 
-        <button class="menu-btn" onclick="showPage('question')">
-            <i class="fa-solid fa-circle-question"></i> Mỗi tuần một câu hỏi
-        </button>
-
-        <button class="menu-btn" onclick="showPage('score')">
-            <i class="fa-solid fa-chart-column"></i> Chấm điểm thi đua
-        </button>
-
-      
     </aside>
 
-    
 <!-- MAIN -->
 <main class="main-content">
 
@@ -246,15 +208,20 @@
     <div class="card-grid">
 
         <div class="card red" onclick="showPage('manual')">
-            <i class="fa-solid fa-star"></i>
-            <h3>CẨM NANG NGƯỜI LÍNH</h3>
-            <p>Tài liệu học tập</p>
-        </div>
+    <i class="fa-solid fa-landmark"></i>
+    <h3>TRUYỀN THỐNG QUÂN ĐỘI NHÂN DÂN VIỆT NAM</h3>
+    <p>Lịch sử hình thành • Những chiến công • Video truyền thống</p>
+</div>
 
         <div class="card orange" onclick="showPage('resolution')">
             <i class="fa-solid fa-book"></i>
             <h3>HỌC TẬP NGHỊ QUYẾT</h3>
             <p>Văn kiện và tài liệu</p>
+        </div>
+<div class="card green" onclick="showPage('music')">
+            <i class="fa-solid fa-music"></i>
+            <h3>KHO TÀNG ÂM NHẠC</h3>
+            <p>Bài hát truyền thống</p>
         </div>
 
         <div class="card purple" onclick="showPage('news')">
@@ -262,23 +229,10 @@
             <h3>ĐỌC BÁO VÀ NGHE TIN</h3>
             <p>Thời sự - Tin tức</p>
         </div>
-
-        <div class="card green" onclick="showPage('music')">
-            <i class="fa-solid fa-music"></i>
-            <h3>KHO TÀNG ÂM NHẠC</h3>
-            <p>Bài hát truyền thống</p>
-        </div>
-
-        <div class="card blue" onclick="showPage('quiz')">
+<div class="card blue" onclick="showPage('quiz')">
             <i class="fa-solid fa-clipboard-check"></i>
             <h3>ĐẤU TRƯỜNG TRI THỨC</h3>
             <p>Thử thách kiến thức. Bứt phá giới hạn. Chinh phục mọi cấp độ!</p>
-        </div>
-
-        <div class="card teal" onclick="showPage('education')">
-            <i class="fa-solid fa-book-open"></i>
-            <h3>GIÁO DỤC CHÍNH TRỊ</h3>
-            <p>Tài liệu giáo dục</p>
         </div>
 
         <div class="card red" onclick="showPage('bac')">
@@ -286,19 +240,6 @@
             <h3>LỜI BÁC HỒ DẠY</h3>
             <p>Học tập và làm theo</p>
         </div>
-
-        <div class="card orange" onclick="showPage('question')">
-            <i class="fa-solid fa-question"></i>
-            <h3>MỖI TUẦN MỘT CÂU HỎI</h3>
-            <p>Hỏi đáp kiến thức</p>
-        </div>
-
-        <div class="card purple" onclick="showPage('score')">
-            <i class="fa-solid fa-chart-column"></i>
-            <h3>CHẤM ĐIỂM THI ĐUA</h3>
-            <p>Thống kê điểm</p>
-        </div>
-
         <div class="card dark" onclick="showPage('ranking')">
             <i class="fa-solid fa-trophy"></i>
             <h3>BẢNG TIN THI ĐUA</h3>
@@ -422,7 +363,17 @@
 </section>
 <!-- HẾT TRANG CHỦ -->
 
+<!-- QUẢN LÝ ĐIỂM DANH -->
+  <section id="attendancePanel" class="card hidden">
+    <div id="attendanceContent">
+      <p>Đang chuẩn bị giao diện điểm danh...</p>
+    </div>
 
+    <button type="button" id="backFromAttendanceBtn" class="secondary">
+      <i class="fa-solid fa-arrow-left"></i>
+      Quay lại trang chủ
+    </button>
+  </section>
         <!-- TRANG CHỨC NĂNG -->
         <section id="functionPage" class="hidden">
          <button class="back-button" onclick="showHome()">
@@ -476,35 +427,27 @@
 <!-- QUẢN LÝ TÀI KHOẢN -->
 <script src="account.js"></script>
 
+<!-- GIAO DIỆN CÁC TRANG -->
+<script src="strip.js"></script>
+
 <!-- QUẢN LÝ THÀNH VIÊN -->
 <script src="thanhvien.js"></script>
 
-<!-- THƯ VIỆN EXCEL -->
+<!-- EXCEL -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script src="thanhvien-file.js"></script>
 
-<!-- FILE JAVASCRIPT CHÍNH -->
+<!-- JAVASCRIPT CHÍNH -->
 <script src="script.js"></script>
 
-<!-- THƯ VIỆN ẢNH BBB11 -->
+<!-- CÁC CHỨC NĂNG KHÁC -->
 <script src="gallery.js"></script>
-
-
-<!-- THƯ VIỆN LỜI BÁC HỒ DẠY -->
-<script src="bac.js"></script>
-
+<script src="dashboard.js"></script>
+<script src="soldiers.js"></script>
+<script src="attendance.js"></script>
+<script src="attendance-nav.js"></script>
+<script src="shooting-range.js"></script>
 <script src="./ai-assistant.js" defer></script>
-<script>
-function togglePdfExpand() {
-    const box = document.getElementById('pdfBoxContainer');
-    const toolbar = document.querySelector('.pdf-toolbar');
-    if (!box || !toolbar) return;
-
-    const isExpanding = !box.classList.contains('expanded');
-    box.classList.toggle('expanded', isExpanding);
-    toolbar.classList.toggle('expanded-bar', isExpanding);
-    document.body.style.overflow = isExpanding ? 'hidden' : '';
-}
-</script>
 </body>
 </html>
+
