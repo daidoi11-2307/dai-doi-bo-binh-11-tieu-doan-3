@@ -20097,3 +20097,491 @@ body .manual-app #manualReader {
         margin: 0 !important;
     }
 }
+
+/* ===== BBB11 - DANH SÁCH VIDEO GỌN, HIỆN ĐẠI ===== */
+
+.tt-video-section .tt-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    background: #f4f7fb;
+    border: 1px solid #dce4ee;
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #a7b6c9 #edf1f6;
+}
+
+/* Thanh cuộn */
+.tt-video-section .tt-playlist::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tt-video-section .tt-playlist::-webkit-scrollbar-track {
+    background: #edf1f6;
+    border-radius: 10px;
+}
+
+.tt-video-section .tt-playlist::-webkit-scrollbar-thumb {
+    background: #a7b6c9;
+    border-radius: 10px;
+}
+
+/* Mỗi mục video */
+.tt-video-section .tt-playlist > * {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #e0e7ef;
+    border-left: 4px solid #b91c1c;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Hiệu ứng khi rê chuột */
+.tt-video-section .tt-playlist > *:hover {
+    border-left-color: #e0a400;
+    box-shadow: 0 3px 10px rgba(30, 50, 80, 0.08);
+}
+
+/* Tên video */
+.tt-video-section .tt-playlist h3,
+.tt-video-section .tt-playlist h4 {
+    margin: 0 0 5px;
+    color: #17365d;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Mô tả video */
+.tt-video-section .tt-playlist p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Không làm tràn nội dung trên điện thoại */
+@media (max-width: 600px) {
+    .tt-video-section .tt-playlist {
+        max-height: 280px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .tt-video-section .tt-playlist > * {
+        padding: 10px;
+    }
+}
+
+/* ===== BBB11 - VIDEO RÕ NÉT, TƯƠNG PHẢN CAO ===== */
+
+.tt-video-section .tt-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    background: #ffffff;
+    border: 2px solid #b91c1c;
+    border-radius: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #b91c1c #eeeeee;
+}
+
+/* Thanh cuộn dễ nhìn */
+.tt-video-section .tt-playlist::-webkit-scrollbar {
+    width: 10px;
+}
+
+.tt-video-section .tt-playlist::-webkit-scrollbar-track {
+    background: #eeeeee;
+}
+
+.tt-video-section .tt-playlist::-webkit-scrollbar-thumb {
+    background: #b91c1c;
+    border: 2px solid #eeeeee;
+    border-radius: 10px;
+}
+
+/* Thẻ video */
+.tt-video-section .tt-playlist > * {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 6px solid #c00000;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Tên video: chữ đậm, màu đỏ đậm */
+.tt-video-section .tt-playlist h3,
+.tt-video-section .tt-playlist h4 {
+    margin: 0 0 6px;
+    color: #a00000;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* Mô tả: chữ tối, dễ đọc */
+.tt-video-section .tt-playlist p {
+    margin: 5px 0 0;
+    color: #222222;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Liên kết video */
+.tt-video-section .tt-playlist a {
+    color: #0047ab;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.tt-video-section .tt-playlist a:hover {
+    color: #c00000;
+}
+
+/* Rê chuột: nền vàng nhạt */
+.tt-video-section .tt-playlist > *:hover {
+    background: #fff8d6;
+    border-color: #c00000;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .tt-video-section .tt-playlist {
+        max-height: 280px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .tt-video-section .tt-playlist > * {
+        padding: 11px;
+    }
+
+    .tt-video-section .tt-playlist h3,
+    .tt-video-section .tt-playlist h4 {
+        font-size: 14px;
+    }
+}
+
+/* FIX BBB11: CHỮ VIDEO KHÔNG BỊ TRẮNG TRÊN NỀN TRẮNG */
+
+.tt-video-section .tt-playlist,
+.tt-video-section .tt-playlist * {
+    color: #111111 !important;
+    opacity: 1 !important;
+    visibility: visible;
+}
+
+.tt-video-section .tt-playlist {
+    background: #f1f1f1 !important;
+}
+
+.tt-video-section .tt-playlist > * {
+    background: #ffffff !important;
+    border: 1px solid #999999 !important;
+    border-left: 5px solid #c00000 !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+}
+
+.tt-video-section .tt-playlist h3,
+.tt-video-section .tt-playlist h4,
+.tt-video-section .tt-playlist strong {
+    color: #a00000 !important;
+    font-weight: 800 !important;
+}
+
+.tt-video-section .tt-playlist p,
+.tt-video-section .tt-playlist span,
+.tt-video-section .tt-playlist div {
+    color: #222222 !important;
+}
+
+.tt-video-section .tt-playlist a {
+    color: #003db8 !important;
+    text-decoration: underline !important;
+    font-weight: 700 !important;
+}
+
+
+/* ===== BBB11: bản hoàn thiện - các chỉnh sửa cuối ===== */
+
+html { scroll-behavior: smooth; }
+.app { min-width: 0; }
+.main-content { min-width: 0; flex: 1; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e9b928; outline-offset: 2px; }
+@media (max-width: 850px) { .app { flex-direction: column; } .sidebar { width: 100%; min-width: 0; min-height: auto; max-height: 45vh; } .main-content { width: 100%; } }
+
+/* QUẢN LÝ TÀI KHOẢN BBB11 */
+.bbb11-accounts {
+    color: #20352b;
+    padding: 20px;
+}
+
+.bbb11-accounts h2 {
+    color: #174b35;
+    margin-bottom: 20px;
+}
+
+.account-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.account-stats > div {
+    background: #fff;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.account-stats strong {
+    font-size: 28px;
+    color: #176b45;
+}
+
+.account-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.account-toolbar input,
+.account-toolbar select,
+.account-toolbar button {
+    padding: 11px;
+    border: 1px solid #cbd8d0;
+    border-radius: 8px;
+    background: white;
+    color: #20352b;
+}
+
+.account-toolbar input {
+    flex: 1 1 260px;
+}
+
+.account-toolbar button {
+    background: #176b45;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.account-table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #dce7df;
+}
+
+.account-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.account-table th {
+    background: #174b35;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.account-table td {
+    padding: 11px;
+    border-bottom: 1px solid #e4ebe6;
+}
+
+.account-table tbody tr:hover {
+    background: #f1f8f3;
+}
+
+.account-table td button {
+    margin: 2px;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e4f1e8;
+    color: #174b35;
+}
+
+@media (max-width: 650px) {
+    .account-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .bbb11-accounts {
+        padding: 10px;
+    }
+}
+
+/* Thu nhỏ ảnh truyền thống trên điện thoại */
+@media (max-width: 768px) {
+    .tradition-modern .tradition-hero {
+        height: 180px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .tradition-modern .tradition-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+/* Điện thoại màn hình nhỏ */
+@media (max-width: 480px) {
+    .tradition-modern .tradition-hero {
+        height: 140px !important;
+    }
+}
+
+/* ===== DANH SÁCH VIDEO LỊCH SỬ HIỆN ĐẠI ===== */
+
+.tradition-modern .history-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.tradition-modern .history-video-list {
+    display: grid;
+    gap: 11px;
+    padding: 12px;
+    max-height: 490px;
+    overflow-y: auto;
+    align-content: start;
+    background: #f3f6f2;
+    border: 1px solid #e1e8df;
+    border-radius: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #a8b9a9 #edf1ec;
+}
+
+.tradition-modern .history-video-list button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 76px;
+    padding: 13px;
+    overflow: hidden;
+    border: 1px solid #e0e7df;
+    border-radius: 13px;
+    background: #fff;
+    color: #193c29;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    cursor: pointer;
+    box-shadow: 0 3px 9px rgba(20, 50, 30, .035);
+    transition: background .2s ease,
+                border-color .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.tradition-modern .history-video-list button::before {
+    content: "▶";
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #245b3c, #123522);
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 4px 10px rgba(23, 61, 43, .18);
+}
+
+.tradition-modern .history-video-list button::after {
+    content: "›";
+    margin-left: auto;
+    color: #a7832e;
+    font-size: 25px;
+}
+
+.tradition-modern .history-video-list button:hover {
+    transform: translateY(-2px);
+    border-color: #c6a54e;
+    background: #fffdf6;
+    box-shadow: 0 7px 18px rgba(20, 50, 30, .09);
+}
+
+.tradition-modern .history-video-list button.active {
+    border-color: #c6a54e;
+    background: #eaf2e9;
+    box-shadow: inset 3px 0 #c6a54e,
+                0 4px 12px rgba(20, 50, 30, .06);
+}
+
+.tradition-modern .history-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 15px;
+    background: #101713;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .13);
+}
+
+@media (max-width: 800px) {
+    .tradition-modern .history-video {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tradition-modern .history-video-list {
+        max-height: 340px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .tradition-modern .history-video-list {
+        padding: 8px;
+        gap: 8px;
+        border-radius: 13px;
+    }
+
+    .tradition-modern .history-video-list button {
+        min-height: 66px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .tradition-modern .history-video-list button::before {
+        flex-basis: 35px;
+        width: 35px;
+        height: 35px;
+    }
+}
+
