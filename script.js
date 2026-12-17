@@ -1369,6 +1369,7 @@ const pages = {
     accounts: accountsPage,
     attendance: attendancePage,
     activities: activitiesPage,
+    education: () => window.educationPage(),
     reports: reportsPage,
     binhdanhocvuso: window.binhDanHocVuSoPage,
     gallery: galleryPage,
@@ -1640,6 +1641,7 @@ if (page === "attendance") {
             if (
                 typeof window.hienThiCanhBaoNghiQuyet === "function"
             ) {
+                // Hiển thị cảnh báo trước
                 window.hienThiCanhBaoNghiQuyet();
             } else {
                 console.error(
@@ -9896,107 +9898,108 @@ window.resolutionPage = function () {
 
                 <div id="resolutionList" class="res-list-grid"></div>
 
-                <div id="resolutionReaderPanel" class="resolution-reader-card res-panel">
+              
+<!-- KHUNG 1: XEM TÀI LIỆU NGHỊ QUYẾT -->
+<div id="resolutionReaderPanel" class="resolution-reader-card res-panel">
 
-                    <div class="res-panel-head res-panel-head-row">
-                        <h3 id="resolutionReaderTitle">
-                            📖 KHUNG ĐỌC TÀI LIỆU
-                        </h3>
-                        <button type="button"
-                            id="btnToggleReaderSize"
-                            class="action-button res-btn-expand"
-                            onclick="window.bbb11MoRongKhungDoc()">
-                            🔍 Phóng to khung
-                        </button>
-                    </div>
+    <div class="res-panel-head">
+        <h3>📖 KHUNG 1 — XEM TÀI LIỆU</h3>
+        <button type="button"
+                id="btnToggleReaderSize"
+                class="action-button res-btn-expand"
+                onclick="window.bbb11MoRongKhungDoc()">
+            🔍 Phóng to khung
+        </button>
+    </div>
 
-                    <p id="resolutionReaderDescription" class="res-reader-desc">
-                        Chọn nghị quyết để xem nội dung học tập.
-                    </p>
+    <h4 id="resolutionReaderTitle">Chưa chọn nghị quyết</h4>
 
-                    <div id="resolutionReaderContent" class="res-reader-summary">
-                        <p>Vui lòng chọn một tài liệu ở danh sách bên trên.</p>
-                    </div>
+    <p id="resolutionReaderDescription" class="res-reader-desc">
+        Chọn một nghị quyết trong danh sách phía trên để xem.
+    </p>
 
-                    <div class="resolution-reader-actions res-actions">
-                        <button type="button"
-                            class="action-button res-btn-primary"
-                            onclick="window.taiLaiNghiQuyet()">
-                            🔄 TẢI LẠI
-                        </button>
+    <div id="resolutionReaderContent" class="res-reader-summary">
+        <p>Vui lòng chọn tài liệu cần đọc.</p>
+    </div>
 
-                        <button type="button"
-                            class="action-button res-btn-secondary"
-                            onclick="window.moNghiQuyetBenNgoai()">
-                            🌐 MỞ VĂN BẢN GỐC
-                        </button>
-                    </div>
+    <div class="resolution-reader-actions res-actions">
+        <button type="button"
+                class="action-button res-btn-primary"
+                onclick="window.taiLaiNghiQuyet()">
+            🔄 Tải lại
+        </button>
 
-                    <!-- THANH THU PHÓNG TÁCH RIÊNG GỌN GÀNG -->
-                    <div class="resolution-zoom-toolbar" id="resolutionZoomToolbar">
-                        <button type="button"
-                            onclick="window.bbb11DoiZoom(-10)">
-                            A−
-                        </button>
+        <button type="button"
+                class="action-button res-btn-secondary"
+                onclick="window.moNghiQuyetBenNgoai()">
+            🌐 Mở văn bản gốc
+        </button>
+    </div>
 
-                        <input
-                            type="range"
-                            id="resolutionZoomRange"
-                            min="50"
-                            max="200"
-                            step="10"
-                            value="100"
-                            oninput="window.bbb11DatZoom(this.value)"
-                            aria-label="Thu phóng tài liệu">
+    <iframe id="resolutionReader"
+            class="res-iframe"
+            title="Khung 1 - Xem tài liệu nghị quyết"
+            src="about:blank"
+            loading="lazy">
+    </iframe>
 
-                        <button type="button"
-                            onclick="window.bbb11DoiZoom(10)">
-                            A+
-                        </button>
+    <p id="resolutionReaderNote" class="res-note">
+        Tài liệu được hiển thị tại khung này.
+    </p>
+</div>
 
-                        <span id="resolutionZoomLabel">100%</span>
 
-                        <button type="button"
-                            onclick="window.bbb11DatZoom(100)">
-                            ĐẶT LẠI
-                        </button>
-                    </div>
 
-                    <iframe
-                        id="resolutionReader"
-                        class="res-iframe"
-                        title="Khung đọc nghị quyết"
-                        src="about:blank"
-                        loading="lazy">
-                    </iframe>
+<!-- KHUNG 2: TRÌNH CHIẾU NGHỊ QUYẾT -->
+<div class="resolution-web-box res-panel bbb11-pdf-slideshow">
 
-                    <p id="resolutionReaderNote" class="res-note">
-                        Nếu website nguồn chặn nhúng, hãy sử dụng nút
-                        mở văn bản gốc để truy cập tài liệu.
-                    </p>
+    <h3>📽️ KHUNG 2 — TRÌNH CHIẾU NGHỊ QUYẾT</h3>
 
-                </div>
+    <label for="bbb11PdfSlideSelect">Chọn nghị quyết:</label>
+    <select id="bbb11PdfSlideSelect"
+            onchange="window.bbb11ChonNghiQuyetTrinhChieu(this.value)"
+            style="width:100%;padding:10px;margin:10px 0;">
+    </select>
 
-                <div class="resolution-web-box res-panel">
-                    <div class="res-panel-head">
-                        <h3>🌐 XEM TÀI LIỆU TRỰC TIẾP</h3>
-                    </div>
+    <div class="bbb11-pdf-slide-toolbar">
+        <button type="button"
+                class="action-button"
+                onclick="window.bbb11ChuyenPDF(-1)">
+            ← Trước
+        </button>
 
-                    <iframe
-                        id="resolutionWebFrame"
-                        class="res-iframe"
-                        src="about:blank"
-                        title="Nội dung nghị quyết"
-                        loading="lazy">
-                    </iframe>
+        <span id="bbb11PdfSlideCounter">Chưa có tài liệu</span>
 
-                    <p id="resolutionWebNote" class="res-note">
-                        Chọn nghị quyết để xem tài liệu tại đây.
-                    </p>
-                </div>
+        <button type="button"
+                class="action-button"
+                onclick="window.bbb11ChuyenPDF(1)">
+            Tiếp →
+        </button>
+    </div>
 
-            </div>
-        </div>
+    <!-- Khung trình chiếu PDF duy nhất -->
+    <iframe id="resolutionWebFrame"
+            class="res-iframe bbb11-pdf-slide-frame"
+            src="about:blank"
+            title="Trình chiếu nghị quyết"
+            style="width:100%;height:650px;border:1px solid #ddd;border-radius:8px;"
+            loading="lazy">
+    </iframe>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button"
+                class="action-button"
+                onclick="window.bbb11MoVanBanGoc()">
+            🌐 Mở văn bản gốc
+        </button>
+    </div>
+
+    <p id="resolutionWebNote" class="res-note">
+        Chọn nghị quyết để trình chiếu.
+    </p>
+
+</div>
+
     `;
 };
 
@@ -10091,6 +10094,7 @@ window.hienThiCanhBaoNghiQuyet = function () {
 
 // 4. XÁC NHẬN CẢNH BÁO
 
+
 window.xacNhanCanhBaoNghiQuyet = function () {
     const notice = document.getElementById(
         "bbb11ResolutionSecurityNotice"
@@ -10100,12 +10104,44 @@ window.xacNhanCanhBaoNghiQuyet = function () {
         "bbb11ResolutionDocuments"
     );
 
-    if (!notice || !documents) return;
+    if (!notice || !documents) {
+        console.error(
+            "BBB11: Không tìm thấy khung cảnh báo hoặc khu vực tài liệu nghị quyết."
+        );
+        return;
+    }
 
+    // Đóng cảnh báo và hiển thị khu vực tài liệu
     notice.innerHTML = "";
     documents.style.display = "block";
 
-    window.hienThiTaiLieuNghiQuyet();
+    // Hiển thị danh sách nghị quyết
+    if (typeof window.hienThiTaiLieuNghiQuyet === "function") {
+        window.hienThiTaiLieuNghiQuyet();
+    } else {
+        console.error(
+            "BBB11: Chưa tải được hàm hienThiTaiLieuNghiQuyet."
+        );
+    }
+
+    // Lấy dữ liệu nghị quyết
+    const ds =
+        typeof window.layDuLieuNghiQuyetBBB11 === "function"
+            ? window.layDuLieuNghiQuyetBBB11()
+            : [];
+
+    // Nạp dữ liệu vào Khung 2 — Trình chiếu nghị quyết
+    if (
+        Array.isArray(ds) &&
+        ds.length > 0 &&
+        typeof window.bbb11NapDanhSachTrinhChieu === "function"
+    ) {
+        window.bbb11NapDanhSachTrinhChieu();
+    } else {
+        console.warn(
+            "BBB11: Chưa có dữ liệu nghị quyết hoặc chưa tải được hàm trình chiếu."
+        );
+    }
 };
 
 // 5. QUAY LẠI TRANG CHÍNH
@@ -10199,95 +10235,334 @@ window.apDungLocNghiQuyetBBB11 = function (nam, chuDe) {
 
 // 8. CHỌN NGHỊ QUYẾT ĐỂ ĐỌC
 
-window.chonNghiQuyetBBB11 = function (index) {
-    const duLieu = layDuLieuNghiQuyetBBB11();
 
-    if (!duLieu || !duLieu[index]) {
+window.chonNghiQuyetBBB11 = function (index) {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+    const item = ds[Number(index)];
+
+    if (!item) {
         alert("Không tìm thấy nghị quyết!");
         return;
     }
 
-    const item = duLieu[index];
-    nghiQuyetDangXemBBB11 = index;
+    window.nghiQuyetDangXemBBB11 = Number(index);
 
     const title = document.getElementById("resolutionReaderTitle");
-    const description = document.getElementById("resolutionReaderDescription");
+    const desc = document.getElementById("resolutionReaderDescription");
     const content = document.getElementById("resolutionReaderContent");
-    const reader = document.getElementById("resolutionReader");
-    const webFrame = document.getElementById("resolutionWebFrame");
-    const readerNote = document.getElementById("resolutionReaderNote");
-    const webNote = document.getElementById("resolutionWebNote");
+    const frame = document.getElementById("resolutionReader");
+    const note = document.getElementById("resolutionReaderNote");
 
-    if (title) {
-        title.textContent = "📖 " + (item.title || "Nghị quyết");
+    if (title) title.textContent = "📖 " + item.title;
+    if (desc) desc.textContent = item.description || "Tài liệu học tập nghị quyết.";
+    if (content) content.textContent = item.content || "";
+
+const url = (
+    item.pdfUrl ||
+    item.url ||
+    ""
+).trim();
+
+    if (!url || !/^https?:\/\//i.test(url)) {
+        if (frame) frame.src = "about:blank";
+        if (note) note.textContent = "Văn bản này chưa có đường dẫn PDF.";
+        return;
     }
 
-    if (description) {
-        description.textContent =
-            item.description || "Chưa có trích yếu.";
+    if (frame) {
+        frame.src = url + (url.includes("#") ? "" : "#view=FitH");
+        frame.style.display = "block";
+        frame.style.width = "100%";
+        frame.style.height = "650px";
     }
 
-    if (content) {
-        content.textContent =
-            item.content || "Chưa có nội dung văn bản được lưu.";
+    if (note) note.textContent = "Đang mở: " + item.title;
+};
+
+window.taiLaiNghiQuyet = function () {
+    window.chonNghiQuyetBBB11(
+        window.nghiQuyetDangXemBBB11 || 0
+    );
+};
+
+window.moNghiQuyetBenNgoai = function () {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+    const item = ds[window.nghiQuyetDangXemBBB11];
+
+    const url = item && (item.originalUrl || item.pdfUrl);
+
+    if (!url) {
+        alert("Văn bản chưa có đường dẫn!");
+        return;
     }
 
-    const url = typeof item.url === "string" ? item.url.trim() : "";
+    window.open(url, "_blank", "noopener,noreferrer");
+};
 
-    const urlHopLe = /^https?:\/\/\S+$/i.test(url);
+window.bbb11ChonNghiQuyetTrinhChieu = function (index) {
+    const ds = window.layDuLieuNghiQuyetBBB11();
 
-    
-if (urlHopLe) {
-    // Chuẩn hóa đường dẫn PDF và yêu cầu vừa chiều ngang
-    const laPDF = /\.pdf(?:$|[?#])/i.test(url);
-    let urlHienThi = url;
+    const i = Number(index);
 
-    if (laPDF) {
-        // Không ghi đè fragment nếu đường dẫn đã có cấu hình riêng
-        if (!url.includes("#")) {
-            urlHienThi = url + "#view=FitH";
+    const frame = document.getElementById("resolutionWebFrame");
+    const counter = document.getElementById("bbb11PdfSlideCounter");
+    const note = document.getElementById("resolutionWebNote");
+    const select = document.getElementById("bbb11PdfSlideSelect");
+
+    if (!Array.isArray(ds) || ds.length === 0) {
+        if (frame) frame.src = "about:blank";
+        if (counter) counter.textContent = "Chưa có tài liệu";
+        if (note) note.textContent = "Danh sách văn bản đang trống.";
+        return;
+    }
+
+    const item = ds[i];
+
+    if (!Number.isInteger(i) || i < 0 || !item) {
+        if (note) note.textContent = "Không tìm thấy văn bản được chọn.";
+        return;
+    }
+
+    window.bbb11ViTriTrinhChieu = i;
+
+    if (select) {
+        select.value = String(i);
+    }
+
+    if (counter) {
+        counter.textContent = (i + 1) + " / " + ds.length;
+    }
+
+    // Hỗ trợ cả hai tên thuộc tính pdfUrl và url
+    const url = String(item.pdfUrl || item.url || "").trim();
+
+    if (!url || !/^https?:\/\//i.test(url)) {
+        if (frame) frame.src = "about:blank";
+
+        if (note) {
+            note.textContent =
+                (item.title || "Văn bản được chọn") +
+                " chưa có đường dẫn PDF hợp lệ.";
         }
+
+        return;
     }
 
-    if (reader) reader.src = urlHienThi;
-    if (webFrame) webFrame.src = urlHienThi;
-
-    if (readerNote) {
-        readerNote.textContent =
-            "PDF được yêu cầu hiển thị vừa chiều ngang. Nếu vẫn khó đọc, hãy dùng công cụ zoom của trình xem PDF.";
+    if (frame) {
+        frame.src = url + (url.includes("#") ? "" : "#view=FitH");
+        frame.style.display = "block";
+        frame.style.width = "100%";
+        frame.style.height = "650px";
+        frame.style.border = "none";
     }
 
-    if (webNote) {
-        webNote.textContent =
-            "Đang tải tài liệu. Nếu khung trống, website nguồn có thể chặn nhúng.";
+    if (note) {
+        note.textContent = "Đang trình chiếu: " + (item.title || "Văn bản");
     }
-} else {
-    if (reader) reader.src = "about:blank";
-    if (webFrame) webFrame.src = "about:blank";
+};
 
-    if (readerNote) {
-        readerNote.textContent = "Tài liệu chưa có đường dẫn hợp lệ.";
+window.bbb11ChuyenPDF = function (buoc) {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+    if (!ds.length) return;
+
+    const viTri = Number(window.bbb11ViTriTrinhChieu || 0);
+    const tiepTheo = (viTri + Number(buoc) + ds.length) % ds.length;
+
+    window.bbb11ChonNghiQuyetTrinhChieu(tiepTheo);
+   // Hỗ trợ cả hai tên thuộc tính pdfUrl và url
+    const url = String(item.pdfUrl || item.url || "").trim();
+
+    if (!url || !/^https?:\/\//i.test(url)) {
+        if (frame) frame.src = "about:blank";
+
+        if (note) {
+            note.textContent =
+                (item.title || "Văn bản được chọn") +
+                " chưa có đường dẫn PDF hợp lệ.";
+        }
+
+        return;
     }
 
-    if (webNote) {
-        webNote.textContent =
-            "Nghị quyết này chưa có đường dẫn HTTPS hoặc HTTP hợp lệ.";
+    if (frame) {
+        frame.src = url + (url.includes("#") ? "" : "#view=FitH");
+        frame.style.display = "block";
+        frame.style.width = "100%";
+        frame.style.height = "650px";
+        frame.style.border = "none";
     }
-}
 
-if (reader) {
-    reader.style.display = "block";
-    reader.style.width = "100%";
-    reader.style.maxWidth = "100%";
-}
+    if (note) {
+        note.textContent = "Đang trình chiếu: " + (item.title || "Văn bản");
+    }
+};
 
-if (reader && typeof reader.scrollIntoView === "function") {
-    reader.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+window.bbb11ChuyenPDF = function (buoc) {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+    if (!ds.length) return;
+
+    const viTri = Number(window.bbb11ViTriTrinhChieu || 0);
+    const tiepTheo = (viTri + Number(buoc) + ds.length) % ds.length;
+
+    window.bbb11ChonNghiQuyetTrinhChieu(tiepTheo);
+};
+
+
+window.bbb11MoVanBanGoc = function () {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+
+    const index = Number(window.bbb11ViTriTrinhChieu || 0);
+    const item = Array.isArray(ds) ? ds[index] : null;
+
+    if (!item) {
+        alert("Không tìm thấy nghị quyết đang chọn.");
+        return;
+    }
+
+    const url = String(
+        item.originalUrl ||
+        item.sourceUrl ||
+        item.pdfUrl ||
+        item.url ||
+        ""
+    ).trim();
+
+    if (
+        !/^https:\/\/\S+$/i.test(url) ||
+        /example\.com/i.test(url)
+    ) {
+        alert(
+            "Nghị quyết \"" + (item.title || "chưa có tên") +
+            "\" chưa có đường dẫn văn bản gốc hợp lệ. Vui lòng bổ sung URL thật trong dữ liệu."
+        );
+        return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
+};
+
+
+
+window.bbb11NapDanhSachTrinhChieu = function () {
+    const select = document.getElementById("bbb11PdfSlideSelect");
+    const ds = window.layDuLieuNghiQuyetBBB11();
+
+    if (!select) {
+        console.warn("BBB11: Không tìm thấy danh sách Khung 2.");
+        return;
+    }
+
+    if (!Array.isArray(ds) || ds.length === 0) {
+        select.innerHTML =
+            '<option value="">Chưa có dữ liệu văn bản</option>';
+
+        const frame = document.getElementById("resolutionWebFrame");
+        const counter = document.getElementById("bbb11PdfSlideCounter");
+        const note = document.getElementById("resolutionWebNote");
+
+        if (frame) frame.src = "about:blank";
+        if (counter) counter.textContent = "Chưa có tài liệu";
+        if (note) note.textContent = "Không tìm thấy danh sách văn bản.";
+
+        return;
+    }
+
+    select.innerHTML = "";
+
+    ds.forEach(function (item, index) {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = item.title || ("Tài liệu " + (index + 1));
+        select.appendChild(option);
     });
-}
-}
+
+    const viTri = Math.min(
+        Math.max(Number(window.bbb11ViTriTrinhChieu) || 0, 0),
+        ds.length - 1
+    );
+
+    window.bbb11ChonNghiQuyetTrinhChieu(viTri);
+};
+
+
+
+window.bbb11MoVanBanGoc = function () {
+    const ds = window.layDuLieuNghiQuyetBBB11();
+
+    const index = Number(window.bbb11ViTriTrinhChieu || 0);
+    const item = Array.isArray(ds) ? ds[index] : null;
+
+    if (!item) {
+        alert("Không tìm thấy nghị quyết đang chọn.");
+        return;
+    }
+
+    const url = String(
+        item.originalUrl ||
+        item.sourceUrl ||
+        item.pdfUrl ||
+        item.url ||
+        ""
+    ).trim();
+
+    if (
+        !/^https:\/\/\S+$/i.test(url) ||
+        /example\.com/i.test(url)
+    ) {
+        alert(
+            "Nghị quyết \"" + (item.title || "chưa có tên") +
+            "\" chưa có đường dẫn văn bản gốc hợp lệ. Vui lòng bổ sung URL thật trong dữ liệu."
+        );
+        return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
+};
+
+
+
+window.bbb11NapDanhSachTrinhChieu = function () {
+    const select = document.getElementById("bbb11PdfSlideSelect");
+    const ds = window.layDuLieuNghiQuyetBBB11();
+
+    if (!select) {
+        console.warn("BBB11: Không tìm thấy danh sách Khung 2.");
+        return;
+    }
+
+    if (!Array.isArray(ds) || ds.length === 0) {
+        select.innerHTML =
+            '<option value="">Chưa có dữ liệu văn bản</option>';
+
+        const frame = document.getElementById("resolutionWebFrame");
+        const counter = document.getElementById("bbb11PdfSlideCounter");
+        const note = document.getElementById("resolutionWebNote");
+
+        if (frame) frame.src = "about:blank";
+        if (counter) counter.textContent = "Chưa có tài liệu";
+        if (note) note.textContent = "Không tìm thấy danh sách văn bản.";
+
+        return;
+    }
+
+    select.innerHTML = "";
+
+    ds.forEach(function (item, index) {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = item.title || ("Tài liệu " + (index + 1));
+        select.appendChild(option);
+    });
+
+    const viTri = Math.min(
+        Math.max(Number(window.bbb11ViTriTrinhChieu) || 0, 0),
+        ds.length - 1
+    );
+
+    window.bbb11ChonNghiQuyetTrinhChieu(viTri);
+};
+
+
 // 9. TẢI LẠI NGHỊ QUYẾT ĐANG XEM
 
 window.taiLaiNghiQuyet = function () {
@@ -14009,5 +14284,1833 @@ window.bbb11PlayHistoryVideo = function (videoId) {
         encodeURIComponent(videoId) +
         "?autoplay=1&rel=0";
 };
+    /* =====================================================
+       1. DANH SÁCH VĂN BẢN
+       Chỉ khai báo danh sách này một lần.
+       Thay URL example.com bằng đường dẫn thật khi có.
+       ===================================================== */
+
+    window.bbb11DanhSachNghiQuyet = [
+        {
+            title: "Chỉ thị số 676",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/676.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/676.pdf"
+        },
+        {
+            title: "Chỉ thị số 899",
+            
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/6%20CT899.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/6%20CT899.pdf"
+        },
+        {
+            title: "Nghị quyết số 18",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/NQ18-NQ.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/NQ18-NQ.pdf"
+        },
+        {
+            title: "Nghị quyết số 19",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/19-nqcp-2.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?docid=217975&orggroupid=2&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 20",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/20-nqcp.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?classid=509&docid=217976&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 21",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/21-nqcp.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?docid=217977&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 22",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/22-nqcp.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?classid=1&docid=217978&orggroupid=2&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 23",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/Chuyen%20de23.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/Chuyen%20de23.pdf"
+        },
+        {
+            title: "Nghị quyết số 24",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/chuyen%20de%2024.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/chuyen%20de%2024.pdf"
+        },
+        {
+            title: "Nghị quyết số 25",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1%20NQ%2025.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1%20NQ%2025.pdf"
+        },
+        {
+            title: "Nghị quyết số 26",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/26-nqcp.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?classid=1&docid=218026&orggroupid=2&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 27",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1.%2027.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1.%2027.pdf"
+        },
+        {
+            title: "Nghị quyết số 28",
+            pdfUrl: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/28-nqcp.signed.pdf",
+            originalUrl: "https://vanban.chinhphu.vn/?docid=218385&pageid=27160"
+        },
+        {
+            title: "Nghị quyết số 29",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/2.%20NQ%2029.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/2.%20NQ%2029.pdf"
+        },
+        {
+            title: "Nghị quyết số 30",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/3.%20NQ%2030.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/3.%20NQ%2030.pdf"
+        },
+        {
+            title: "Nghị quyết số 31",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1.%20NQ%2031.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/1.%20NQ%2031.pdf"
+        },
+        {
+            title: "Nghị quyết số 105",
+            pdfUrl: "",
+            originalUrl: "https://example.com/nghi-quyet-105"
+        },
+        {
+            title: "Nghị định số 244/2026",
+            pdfUrl: "",
+            originalUrl: "https://example.com/nghi-dinh-244-2026"
+        },
+        {
+            title: "Chỉ thị số 1161",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/ChiThi1161.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/ChiThi1161.pdf"
+        },
+        {
+            title: "Chỉ thị số 76/CT",
+            pdfUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/7.%2076.pdf",
+            originalUrl: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20nghi%20quyet%20trinh%20chieu/7.%2076.pdf"
+        },
+        {
+            title: "Nghị quyết số 847",
+            pdfUrl: "",
+            originalUrl: "https://example.com/nghi-quyet-847"
+        },
+        {
+            title: "Chỉ thị số 07-CT/TW",
+            pdfUrl: "",
+            originalUrl: "https://example.com/chi-thi-07-ct-tw"
+        },
+        {
+            title: "Thông tư số 177/2026",
+            pdfUrl: "",
+            originalUrl: "https://example.com/thong-tu-177-2026"
+        },
+        {
+            title: "Thông tư số 176",
+            pdfUrl: "",
+            originalUrl: "https://example.com/thong-tu-176"
+        },
+        {
+            title: "Thông tư số 173",
+            pdfUrl: "",
+            originalUrl: "https://example.com/thong-tu-173"
+        },
+        {
+            title: "Thông tư số 166",
+            pdfUrl: "",
+            originalUrl: "https://example.com/thong-tu-166"
+        },
+        {
+            title: "Chỉ thị số 3089",
+            pdfUrl: "",
+            originalUrl: "https://example.com/chi-thi-3089"
+        }
+    ];
+
+    /* =====================================================
+       2. BIẾN VỊ TRÍ VĂN BẢN ĐANG HIỂN THỊ
+       ===================================================== */
+
+    let viTriHienTai = 0;
+
+    /* =====================================================
+       3. HÀM LẤY DANH SÁCH VÀ CÁC THÀNH PHẦN HTML
+       ===================================================== */
+
+    function layDanhSach() {
+        return Array.isArray(window.bbb11DanhSachNghiQuyet)
+            ? window.bbb11DanhSachNghiQuyet
+            : [];
+    }
+
+    function layThanhPhan() {
+        return {
+            select: document.getElementById("bbb11PdfSlideSelect"),
+            frame: document.getElementById("resolutionWebFrame"),
+            counter: document.getElementById("bbb11PdfSlideCounter"),
+            note: document.getElementById("resolutionWebNote")
+        };
+    }
+
+    function laLinkHopLe(url) {
+        if (typeof url !== "string") {
+            return false;
+        }
+
+        const link = url.trim();
+
+        if (!/^https:\/\/\S+$/i.test(link)) {
+            return false;
+        }
+
+        if (/example\.com/i.test(link)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /* =====================================================
+       4. CẬP NHẬT SỐ THỨ TỰ
+       ===================================================== */
+
+    function capNhatBoDem(ds) {
+        const el = layThanhPhan();
+
+        if (!el.counter) {
+            return;
+        }
+
+        el.counter.textContent = ds.length > 0
+            ? "Văn bản " + (viTriHienTai + 1) + "/" + ds.length
+            : "Chưa có tài liệu";
+    }
+
+    /* =====================================================
+       5. HIỂN THỊ VĂN BẢN THEO VỊ TRÍ
+       ===================================================== */
+
+    function hienThi(index) {
+        const ds = layDanhSach();
+        const el = layThanhPhan();
+
+        if (!el.select || !el.frame) {
+            console.warn(
+                "BBB11 Khung 2: Chưa tìm thấy HTML Khung 2. " +
+                "Hãy gọi bbb11NapDanhSachTrinhChieu() sau khi tạo HTML."
+            );
+            return;
+        }
+
+        if (ds.length === 0) {
+            el.select.innerHTML =
+                '<option value="">Chưa có tài liệu</option>';
+
+            el.frame.src = "about:blank";
+
+            if (el.note) {
+                el.note.textContent = "Danh sách văn bản đang trống.";
+            }
+
+            capNhatBoDem(ds);
+            return;
+        }
+
+        const viTri = Number(index);
+
+        viTriHienTai = Number.isInteger(viTri)
+            ? Math.max(0, Math.min(viTri, ds.length - 1))
+            : 0;
+
+        const item = ds[viTriHienTai];
+        const pdfUrl = String(item.pdfUrl || "").trim();
+
+        el.select.value = String(viTriHienTai);
+
+        if (laLinkHopLe(pdfUrl)) {
+            el.frame.style.display = "block";
+            el.frame.style.width = "100%";
+            el.frame.style.height = "650px";
+            el.frame.src = pdfUrl + "#view=FitH";
+
+            if (el.note) {
+                el.note.textContent =
+                    "Đang trình chiếu: " +
+                    (item.title || "Văn bản");
+            }
+        } else {
+            el.frame.src = "about:blank";
+
+            if (el.note) {
+                el.note.textContent =
+                    (item.title || "Văn bản này") +
+                    " chưa có đường dẫn PDF hợp lệ. " +
+                    "Hãy cập nhật pdfUrl trong strip.js.";
+            }
+        }
+
+        capNhatBoDem(ds);
+    }
+
+    /* =====================================================
+       6. NẠP DANH SÁCH VÀO Ô CHỌN
+       ===================================================== */
+
+    window.bbb11NapDanhSachTrinhChieu = function () {
+        const ds = layDanhSach();
+        const el = layThanhPhan();
+
+        if (!el.select) {
+            console.warn(
+                "BBB11 Khung 2: Không tìm thấy bbb11PdfSlideSelect."
+            );
+            return;
+        }
+
+        el.select.innerHTML = "";
+
+        if (ds.length === 0) {
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = "Chưa có tài liệu";
+            el.select.appendChild(option);
+
+            hienThi(0);
+            return;
+        }
+
+        ds.forEach(function (item, index) {
+            const option = document.createElement("option");
+
+            option.value = String(index);
+            option.textContent =
+                item.title || ("Văn bản " + (index + 1));
+
+            el.select.appendChild(option);
+        });
+
+        hienThi(0);
+    };
+
+    /* =====================================================
+       7. CHỌN VĂN BẢN
+       ===================================================== */
+
+    window.bbb11ChonNghiQuyetTrinhChieu = function (index) {
+        hienThi(index);
+    };
+
+    /* =====================================================
+       8. CHUYỂN VĂN BẢN TRƯỚC / TIẾP
+       ===================================================== */
+
+    window.bbb11ChuyenPDF = function (buoc) {
+        const ds = layDanhSach();
+
+        if (ds.length === 0) {
+            return;
+        }
+
+        const soBuoc = Number(buoc) || 0;
+
+        viTriHienTai =
+            (viTriHienTai + soBuoc + ds.length) % ds.length;
+
+        hienThi(viTriHienTai);
+    };
+
+    /* =====================================================
+       9. MỞ VĂN BẢN GỐC TRONG TAB MỚI
+       ===================================================== */
+
+    window.bbb11MoVanBanGoc = function () {
+        const ds = layDanhSach();
+        const item = ds[viTriHienTai];
+
+        if (!item) {
+            alert("Không tìm thấy văn bản đang chọn.");
+            return;
+        }
+
+        const url = String(
+            item.originalUrl || item.sourceUrl || ""
+        ).trim();
+
+        if (!laLinkHopLe(url)) {
+            alert(
+                "Văn bản này chưa có link gốc hợp lệ. " +
+                "Hãy cập nhật originalUrl trong strip.js."
+            );
+            return;
+        }
+
+        window.open(url, "_blank", "noopener,noreferrer");
+    };
+
+    /* =====================================================
+       10. KHỞI TẠO
+       ===================================================== */
+function khoiTaoKhung2() {
+    const el = layThanhPhan();
+
+    if (el.select && el.frame) {
+        window.bbb11NapDanhSachTrinhChieu();
+    }
+}
+
+window.bbb11KhoiTaoKhung2 = khoiTaoKhung2;
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        khoiTaoKhung2,
+        { once: true }
+    );
+} else {
+    khoiTaoKhung2();
+}
+
+
+
+/* =====================================================
+   BBB11 - XÁC MINH TRUY CẬP SAU ĐĂNG NHẬP
+   - Mỗi lần đăng nhập đều xác minh
+   - Có ô "Tôi không phải người máy"
+   - Nhập đúng mã key mới được tiếp tục
+   ===================================================== */
+
+(function () {
+    "use strict";
+
+    const MA_KEY_DEMO = "VTI11-2026";
+
+    let daHienHop = false;
+    let daXacMinh = false;
+    let observer = null;
+
+    function dangOTrangDangNhap() {
+        const loginPage = document.getElementById("loginPage");
+        return loginPage && !loginPage.classList.contains("hidden");
+    }
+
+    function hienThongBaoBaoMat() {
+        const app = document.querySelector("body > .app");
+
+        if (!app) return;
+
+        // Khi đăng xuất, chuẩn bị xác minh cho lần đăng nhập tiếp theo
+        if (dangOTrangDangNhap() || app.classList.contains("hidden")) {
+            daHienHop = false;
+            daXacMinh = false;
+            return;
+        }
+
+        // Không tạo nhiều hộp xác minh
+        if (daHienHop || daXacMinh) return;
+
+        daHienHop = true;
+
+        // Xóa hộp cũ nếu còn tồn tại
+        document.getElementById("bbb11-security-overlay")?.remove();
+        document.getElementById("bbb11-security-style")?.remove();
+
+        const style = document.createElement("style");
+        style.id = "bbb11-security-style";
+
+        style.textContent = `
+            #bbb11-security-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 2147483000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 18px;
+                background: rgba(0, 0, 0, .80);
+                font-family: Arial, sans-serif;
+            }
+
+            #bbb11-security-box {
+                box-sizing: border-box;
+                width: 100%;
+                max-width: 550px;
+                padding: 28px 26px;
+                border: 2px solid #d9ad32;
+                border-radius: 18px;
+                background: #fffdf5;
+                color: #183b2a;
+                text-align: center;
+                box-shadow: 0 15px 50px rgba(0,0,0,.35);
+            }
+
+            #bbb11-security-box h2 {
+                margin: 10px 0;
+                font-size: 25px;
+            }
+
+            #bbb11-security-box p {
+                line-height: 1.6;
+            }
+
+            #bbb11-security-key {
+                box-sizing: border-box;
+                width: 100%;
+                padding: 14px;
+                margin: 10px 0;
+                border: 1px solid #aaa;
+                border-radius: 9px;
+                font-size: 16px;
+            }
+
+            #bbb11-security-captcha {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px;
+                margin: 16px 0;
+                border: 1px solid #ccc;
+                border-radius: 9px;
+                background: #fff;
+                color: #222;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            #bbb11-security-captcha input {
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
+                cursor: pointer;
+            }
+
+            #bbb11-security-submit {
+                width: 100%;
+                padding: 15px;
+                border: 0;
+                border-radius: 9px;
+                background: #174b32;
+                color: #ffe58a;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            #bbb11-security-submit:hover {
+                background: #216541;
+            }
+
+            #bbb11-security-error {
+                min-height: 20px;
+                color: #c62828;
+                font-size: 14px;
+            }
+
+            #bbb11-security-box .security-note {
+                color: #777;
+                font-size: 12px;
+            }
+
+            @media (max-width: 480px) {
+                #bbb11-security-box {
+                    padding: 22px 17px;
+                }
+
+                #bbb11-security-box h2 {
+                    font-size: 21px;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+
+        const overlay = document.createElement("div");
+        overlay.id = "bbb11-security-overlay";
+
+        overlay.innerHTML = `
+            <div id="bbb11-security-box"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="bbb11-security-title">
+
+                <div style="font-size:44px;">🛡️</div>
+
+                <p><strong>THÔNG BÁO BẢO MẬT</strong></p>
+
+                <h2 id="bbb11-security-title">
+                    XÁC MINH TRUY CẬP
+                </h2>
+
+                <p>
+                    Vui lòng hoàn thành bước xác minh
+                    để tiếp tục vào Hệ Thống.
+                </p>
+
+                <p>
+                    <strong>
+                        Giao diện được bảo mật bởi :Tường lửa Firewall
+                    </strong>
+                </p>
+
+                <label id="bbb11-security-captcha">
+                    <input type="checkbox" id="bbb11-not-robot">
+                    <span>Tôi không phải người máy</span>
+                    <span style="margin-left:auto;font-size:23px;">🛡️</span>
+                </label>
+
+                <label for="bbb11-security-key">
+                    Nhập mã key:
+                </label>
+
+                <input
+                    id="bbb11-security-key"
+                    type="password"
+                    placeholder="Nhập mã xác minh"
+                    autocomplete="off"
+                >
+
+                <p id="bbb11-security-error" aria-live="polite"></p>
+
+                <button id="bbb11-security-submit" type="button">
+                    XÁC MINH VÀ TIẾP TỤC
+                </button>
+
+                <p class="security-note">
+                    Đây là giao diện xác minh bảo mật của hệ thống .
+                </p>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        const input = overlay.querySelector("#bbb11-security-key");
+        const checkbox = overlay.querySelector("#bbb11-not-robot");
+        const error = overlay.querySelector("#bbb11-security-error");
+        const button = overlay.querySelector("#bbb11-security-submit");
+
+        function xacMinhKey() {
+            if (!checkbox.checked) {
+                error.textContent =
+                    "Vui lòng tích ô Tôi không phải người máy.";
+                checkbox.focus();
+                return;
+            }
+
+            if (input.value.trim() !== MA_KEY_DEMO) {
+                error.textContent =
+                    "Mã key không đúng. Vui lòng nhập lại!";
+                input.value = "";
+                input.focus();
+                return;
+            }
+
+            // Đánh dấu hoàn tất trước khi xóa hộp,
+            // tránh MutationObserver mở lại ngay lập tức
+            daXacMinh = true;
+            daHienHop = true;
+
+            overlay.remove();
+            style.remove();
+        }
+
+        button.addEventListener("click", xacMinhKey);
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                xacMinhKey();
+            }
+        });
+
+        input.focus();
+    }
+
+    function khoiDongXacMinh() {
+        if (!document.body) return;
+
+        hienThongBaoBaoMat();
+
+        if (observer) observer.disconnect();
+
+        observer = new MutationObserver(function () {
+            hienThongBaoBaoMat();
+        });
+
+        observer.observe(document.body, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            khoiDongXacMinh,
+            { once: true }
+        );
+    } else {
+        khoiDongXacMinh();
+    }
+})();
+
+
+/* =========================================================
+   BBB11 - HỌC TẬP VÀ CÁC NỘI DUNG GIÁO DỤC
+   4 danh mục | 5 bài học + 5 video mỗi danh mục
+   1 khung xem nội dung + 1 khung trình chiếu PDF
+   Không khai báo lại showPage()
+   ========================================================= */
+
+(function () {
+    "use strict";
+
+    const PDF_TRUYEN_THONG =
+        "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/3.%20csm.pdf";
+
+    const VIDEO_TRUYEN_THONG =
+        "https://www.youtube.com/watch?v=EdBCa_Okt0Q";
+
+    // =====================================================
+    // 1. DANH SÁCH BÀI HỌC VÀ VIDEO
+    // Điền link PDF vào documents; link YouTube vào videos.
+    // =====================================================
+
+    const taoMuc = (titles, urls = []) =>
+        titles.map((title, i) => ({
+            title: title,
+            url: urls[i] || ""
+        }));
+
+    
+
+window.BBB11_TAI_LIEU_HOC_TAP = [
+    // ==================================================
+    // 1. QUÂN SỰ
+    // ==================================================
+    {
+        id: "quan-su",
+        title: "QUÂN SỰ",
+        icon: "fa-crosshairs",
+        description: "Bài học, giáo án, PowerPoint và video huấn luyện quân sự.",
+
+        documents: taoMuc([
+            "Bài 1: Nội dung huấn luyện quân sự",
+            "Bài 2: Kỹ thuật cá nhân",
+            "Bài 3: Chiến thuật cơ bản",
+            "Bài 4: Sử dụng trang bị và bảo đảm an toàn",
+            "Bài 5: Ôn luyện và kiểm tra quân sự"
+        ], [
+            "", // PDF BÀI 1 - DÁN LINK TẠI ĐÂY
+            "", // PDF BÀI 2
+            "", // PDF BÀI 3
+            "", // PDF BÀI 4
+            ""  // PDF BÀI 5
+        ]),
+
+        videos: taoMuc([
+            "Video 1: Hướng dẫn huấn luyện quân sự",
+            "Video 2: Thực hành kỹ thuật cá nhân",
+            "Video 3: Minh họa chiến thuật cơ bản",
+            "Video 4: An toàn trong huấn luyện",
+            "Video 5: Ôn luyện quân sự"
+        ], [
+            "", // LINK VIDEO 1
+            "", // LINK VIDEO 2
+            "", // LINK VIDEO 3
+            "", // LINK VIDEO 4
+            ""  // LINK VIDEO 5
+        ]),
+
+        presentations: taoMuc([
+            "PowerPoint 1: Nội dung huấn luyện quân sự",
+            "PowerPoint 2: Kỹ thuật cá nhân",
+            "PowerPoint 3: Chiến thuật cơ bản",
+            "PowerPoint 4: Sử dụng trang bị và bảo đảm an toàn",
+            "PowerPoint 5: Ôn luyện và kiểm tra quân sự"
+        ], [
+            "", // POWERPOINT 1
+            "", // POWERPOINT 2
+            "", // POWERPOINT 3
+            "", // POWERPOINT 4
+            ""  // POWERPOINT 5
+        ])
+    },
+
+    // ==================================================
+    // 2. CHÍNH TRỊ
+    // ==================================================
+    {
+        id: "chinh-tri",
+        title: "CHÍNH TRỊ",
+        icon: "fa-landmark",
+        description: "Bài giảng, nghị quyết và giáo dục truyền thống.",
+
+        documents: taoMuc([
+            "Bài: Truyền thống QĐ-SĐ và đơn vị",
+            "Bài 1: PHÁT HUY TRUYỀN THỐNG VẺ VANG CỦA DÂN TỘC VÀ QDNDVN ANH HÙNG",
+            "Bài 2: ĐẢNG CỘNG SẢN VN, CTHCM TỔ CHỨC, LÃNH ĐẠO, GD VÀ RÈN LUYỆN QĐNDVN",
+            "Bài 3: BẢN CHẤT, MỤC TIÊU, LÝ TƯỞNG CĐ, CN, NV VÀ ĐỐI TƯỢNG TÁC CHIẾN CỦA QĐNDVN",
+            "Bài 4: XÂY DỰNG MQH ĐỒNG CHÍ ĐỒNG ĐỘI GIÁ TRỊ TRUYỀN THỐNG TỐT ĐẸP CỦA QDNDVN",
+            "Bài 5: PHÁT HUY DÂN CHỦ, GIỮ NGHIÊM KỸ LUẬT TRONG QDNDVM",
+             "Bài 6: TGXS,THTK,CHỐNG LÃNG PHÍ, QUẢN LÝ, KTVKTBKT,TỐT,BỀN, AN TOÀN,TIẾT KIỆM "
+        ], [
+            PDF_TRUYEN_THONG, // BÀI 1 - LINK ĐÃ CÓ
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/4.%20BAI%201%20CSM.pdf", // PDF BÀI 2
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/5.%20Bai2.pdf", // PDF BÀI 2
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/BAI%20%203.pdf", // PDF BÀI 3
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/BAI%204-CSM.pdf", // PDF BÀI 4
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/BAI%205.pdf" , // PDF BÀI 5
+             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20cac%20bai%20hoc%20CSM/BAI%206%20CSM.pdf"
+        ]),
+
+        videos: taoMuc([
+            "Video 1: Sư đoàn 9 anh hùng - Ra đời trong bão táp",
+            "Video 2: PHÁT HUY TRUYỀN THỐNG VẺ VANG CỦA DÂN TỘC VÀ QDNDVN ANH HÙNG",
+            "Video 3:ĐẢNG CỘNG SẢN VN, CTHCM TỔ CHỨC, LÃNH ĐẠO, GD VÀ RÈN LUYỆN QĐNDVN",
+            "Video 4:BẢN CHẤT, MỤC TIÊU, LÝ TƯỞNG CĐ, CN, NV VÀ ĐỐI TƯỢNG TÁC CHIẾN CỦA QĐNDVN",
+            "Video 5: XÂY DỰNG MQH ĐỒNG CHÍ ĐỒNG ĐỘI GIÁ TRỊ TRUYỀN THỐNG TỐT ĐẸP CỦA QDNDVN",
+            "Video 6:PHÁT HUY DÂN CHỦ, GIỮ NGHIÊM KỸ LUẬT TRONG QDNDVM ",
+             "Video 7: TGXS,THTK,CHỐNG LÃNG PHÍ, QUẢN LÝ, KTVKTBKT,TỐT,BỀN, AN TOÀN,TIẾT KIỆM"
+        ], [
+            VIDEO_TRUYEN_THONG, // VIDEO 1 - LINK ĐÃ CÓ
+            "https://www.youtube.com/watch?v=FJ6mra7vOd8&list=RDFJ6mra7vOd8&start_radio=1", // VIDEO 2
+            "https://www.youtube.com/watch?v=rJo2hOLmYPM", // VIDEO 3
+            "https://www.youtube.com/watch?v=CBdY4D7GmQA", // VIDEO 4
+            "https://www.youtube.com/watch?v=fXabX85vIvM", // VIDEO 5
+            "https://www.youtube.com/watch?v=roK_tlIZ_HU",  // VIDEO 6
+             "https://www.youtube.com/watch?v=7wRDNWM62qI"  // VIDEO 
+        ]),
+
+        presentations: taoMuc([
+            "PowerPoint 1: Truyền thống QĐ-SĐ và đơn vị",
+            "PowerPoint 2: PHÁT HUY TRUYỀN THỐNG VẺ VANG CỦA DÂN TỘC VÀ QDNDVN ANH HÙNG",
+            "PowerPoint 3: ĐẢNG CỘNG SẢN VN, CTHCM TỔ CHỨC, LÃNH ĐẠO, GD VÀ RÈN LUYỆN QĐNDVN",
+            "PowerPoint 4: BẢN CHẤT, MỤC TIÊU, LÝ TƯỞNG CĐ, CN, NV VÀ ĐỐI TƯỢNG TÁC CHIẾN CỦA QĐNDVN",
+            "PowerPoint 5: XÂY DỰNG MQH ĐỒNG CHÍ ĐỒNG ĐỘI GIÁ TRỊ TRUYỀN THỐNG TỐT ĐẸP CỦA QDNDVN",
+            "PowerPoint 6: PHÁT HUY DÂN CHỦ, GIỮ NGHIÊM KỸ LUẬT TRONG QDNDVM",
+            "PowerPoint 7:TGXS,THTK,CHỐNG LÃNG PHÍ, QUẢN LÝ, KTVKTBKT,TỐT,BỀN, AN TOÀN,TIẾT KIỆM"
+        ], [
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/PP%20TT.pdf",
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%201%201%20%20.pdf", 
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20%20BaI%202%20CSM.pdf", // POWERPOINT 3
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20bai%203.pdf", // POWERPOINT 4
+             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%204.pdf", // POWERPOINT 5
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20bai%205.pdf",  // POWERPOINT 
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20bai%206%20TGSX%20.pdf", // POWERPOINT 
+        ])
+    },
+
+    // ==================================================
+    // 3. ĐIỀU LỆNH ĐỘI NGŨ
+    // ==================================================
+    {
+        id: "dieu-lenh",
+        title: "ĐIỀU LỆNH ĐỘI NGŨ",
+        icon: "fa-people-group",
+        description: "Giáo án, PowerPoint và video thực hành điều lệnh.",
+
+        documents: taoMuc([
+            "Bài 1: Đội ngũ từng người không có súng",
+            "Bài 2: Đội ngũ từng người có súng",
+            "Bài 3: Đội ngũ tiểu đội",
+            "Bài 4: Đội ngũ trung đội",
+            "Bài 5: Ôn luyện điều lệnh đội ngũ"
+        ], [
+            "", // PDF BÀI 1
+            "", // PDF BÀI 2
+            "", // PDF BÀI 3
+            "", // PDF BÀI 4
+            ""  // PDF BÀI 5
+        ]),
+
+        videos: taoMuc([
+            "Video 1: Động tác nghiêm, nghỉ, chào",
+            "Video 2: Động tác quay tại chỗ",
+            "Video 3: Đi đều, đứng lại, đổi chân",
+            "Video 4: Đội ngũ tiểu đội, trung đội",
+            "Video 5: Thực hành điều lệnh đội ngũ"
+        ], [
+            "", // LINK VIDEO 1
+            "", // LINK VIDEO 2
+            "", // LINK VIDEO 3
+            "", // LINK VIDEO 4
+            ""  // LINK VIDEO 5
+        ]),
+
+        presentations: taoMuc([
+            "PowerPoint 1: Đội ngũ từng người không có súng",
+            "PowerPoint 2: Đội ngũ từng người có súng",
+            "PowerPoint 3: Đội ngũ tiểu đội",
+            "PowerPoint 4: Đội ngũ trung đội",
+            "PowerPoint 5: Ôn luyện điều lệnh đội ngũ"
+        ], [
+            "", // POWERPOINT 1
+            "", // POWERPOINT 2
+            "", // POWERPOINT 3
+            "", // POWERPOINT 4
+            ""  // POWERPOINT 5
+        ])
+    },
+
+    // ==================================================
+    // 4. KỶ LUẬT, NỀ NẾP CHÍNH QUY
+    // ==================================================
+    {
+        id: "ky-luat",
+        title: " Pháp Luật KỶ LUẬT, NỀ NẾP CHÍNH QUY",
+        icon: "fa-shield-halved",
+        description: "Tài liệu xây dựng chính quy, chấp hành kỷ luật.",
+
+        documents: taoMuc([
+            "Bài 1: Chuyên Đề 1 Đánh Bạc Ma túy",
+            "Bài 2: Chuyên Đề 2 Tác Hại Của Rựu Bia TNGT khi sử dụng rựu bia ",
+            "Bài 3: Chuyên Đề 3 Thực Trạng Tội Phạm Hành Hung Làm Nhục Đồng Đội "
+           
+        ], [
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/Cd%201.pdf", // PDF BÀI 1
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/cd%202.pdf", // PDF BÀI 2
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/CD%203.pdf", // PDF BÀI 3
+            "", // PDF BÀI 4
+            ""  // PDF BÀI 5
+        ]),
+
+        videos: taoMuc([
+            "Video 1:  Chuyên Đề 1 Đánh Bạc Ma túy",
+            "Video 2: Chuyên Đề 2 Tác Hại Của Rựu Bia TNGT khi sử dụng rựu bia",
+            "Video 3: Chuyên Đề 3 Thực Trạng Tội Phạm Hành Hung Làm Nhục Đồng Đội"
+           
+        ], [
+            "https://www.youtube.com/watch?v=mp4ZLAP1Q9s", // LINK VIDEO 1
+            "https://www.youtube.com/watch?v=JIoz4rtyoiw", // LINK VIDEO 2
+            "https://www.youtube.com/watch?v=j82s50rMXDI", // LINK VIDEO 3
+            "", // LINK VIDEO 4
+            ""  // LINK VIDEO 5
+        ]),
+
+        presentations: taoMuc([
+            "PowerPoint 1: Chấp hành pháp luật, kỷ luật",
+            "PowerPoint 2: Nền nếp chế độ ngày, tuần",
+            "PowerPoint 3: Lễ tiết, tác phong quân nhân",
+            "PowerPoint 4: Quản lý quân số và bảo quản trang bị",
+            "PowerPoint 5: Phòng ngừa vi phạm kỷ luật"
+        ], [
+            "", // POWERPOINT 1
+            "", // POWERPOINT 2
+            "", // POWERPOINT 3
+            "", // POWERPOINT 4
+            ""  // POWERPOINT 5
+        ])
+    }
+];
+
+
+
+    // =====================================================
+    // 2. HÀM HỖ TRỢ
+    // =====================================================
+
+    function escapeHTML(value) {
+        return String(value == null ? "" : value).replace(
+            /[&<>"']/g,
+            function (ch) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[ch];
+            }
+        );
+    }
+
+    function safeHttps(value) {
+        try {
+            const url = new URL(value, window.location.href);
+            return url.protocol === "https:" ? url.href : "";
+        } catch (error) {
+            return "";
+        }
+    }
+
+    function youtubeId(value) {
+        try {
+            const url = new URL(value);
+
+            if (url.hostname === "youtu.be") {
+                return url.pathname.split("/").filter(Boolean)[0] || "";
+            }
+
+            if (
+                url.hostname === "youtube.com" ||
+                url.hostname.endsWith(".youtube.com") ||
+                url.hostname === "youtube-nocookie.com" ||
+                url.hostname.endsWith(".youtube-nocookie.com")
+            ) {
+                if (url.pathname === "/watch") {
+                    return url.searchParams.get("v") || "";
+                }
+
+                const match = url.pathname.match(
+                    /^\/(?:embed|shorts|live)\/([^/?]+)/
+                );
+
+                return match ? match[1] : "";
+            }
+        } catch (error) {}
+
+        return "";
+    }
+
+    function layDanhMuc(id) {
+        return window.BBB11_TAI_LIEU_HOC_TAP.find(function (item) {
+            return item.id === id;
+        });
+    }
+
+   
+    // =====================================================
+    // 3. KHUNG XEM NỘI DUNG PDF / VIDEO
+    // =====================================================
+
+    // Tạo URL PDF có thanh công cụ mà không làm mất
+    // các tham số hoặc dấu # đã có trong đường dẫn.
+    function taoLinkPDF(url) {
+        const link = String(url || "").trim();
+
+        if (!link) return "";
+
+        const viTriHash = link.indexOf("#");
+        const phanChinh = viTriHash >= 0
+            ? link.slice(0, viTriHash)
+            : link;
+
+        const phanHash = viTriHash >= 0
+            ? link.slice(viTriHash + 1)
+            : "";
+
+        const thamSoPDF =
+            "toolbar=1&navpanes=0&view=FitH";
+
+        const hashMoi = phanHash
+            ? phanHash + "&" + thamSoPDF
+            : thamSoPDF;
+
+        return phanChinh + "#" + hashMoi;
+    }
+
+    function xemNoiDung(title, url, type) {
+        const frame = document.getElementById("bbb11-study-frame");
+        const heading = document.getElementById("bbb11-study-title");
+        const open = document.getElementById("bbb11-study-open");
+        const note = document.getElementById("bbb11-study-note");
+        const panel = document.getElementById("bbb11-study-viewer");
+
+        if (!frame || !heading || !open || !note || !panel) {
+            console.error(
+                "BBB11: Thiếu phần tử HTML của khung đọc bài học."
+            );
+            return;
+        }
+
+        const link = safeHttps(url);
+
+        heading.textContent = title || "NỘI DUNG BÀI HỌC";
+        frame.src = "about:blank";
+        open.href = link || "#";
+        open.hidden = !link;
+        note.textContent = "";
+
+        if (!link) {
+            note.textContent =
+                "Bài này chưa có đường dẫn. Hãy bổ sung link PDF hoặc video trong dữ liệu bài học.";
+        } else if (type === "video") {
+            const id = youtubeId(link);
+
+            if (id) {
+                frame.src =
+                    "https://www.youtube-nocookie.com/embed/" +
+                    encodeURIComponent(id) +
+                    "?rel=0";
+
+                note.textContent =
+                    "Video đang được mở trực tiếp trong trang BBB11.";
+            } else {
+                note.textContent =
+                    "Link video không hợp lệ. Hãy kiểm tra đường dẫn YouTube.";
+                open.hidden = false;
+            }
+        } else {
+            frame.src = taoLinkPDF(link);
+
+            note.textContent =
+                "Đang mở tài liệu PDF. Nếu không hiển thị, hãy bấm Mở tài liệu gốc.";
+        }
+
+        panel.hidden = false;
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // =====================================================
+    // 4. KHUNG TRÌNH CHIẾU PDF RIÊNG
+    // =====================================================
+
+    function trinhChieuPDF(title, url) {
+        const frame = document.getElementById(
+            "bbb11-presentation-frame"
+        );
+
+        const heading = document.getElementById(
+            "bbb11-presentation-title"
+        );
+
+        const open = document.getElementById(
+            "bbb11-presentation-open"
+        );
+
+        const note = document.getElementById(
+            "bbb11-presentation-note"
+        );
+
+        const panel = document.getElementById(
+            "bbb11-study-presentation"
+        );
+
+        if (!frame || !heading || !open || !note || !panel) {
+            console.error(
+                "BBB11: Thiếu HTML của khung trình chiếu PDF."
+            );
+            return;
+        }
+
+        const link = safeHttps(url);
+
+        heading.textContent = title || "TRÌNH CHIẾU BÀI HỌC";
+        frame.src = link ? taoLinkPDF(link) : "about:blank";
+
+        open.href = link || "#";
+        open.hidden = !link;
+
+        note.textContent = link
+            ? "Khung trình chiếu PDF. Nếu máy chủ không cho phép nhúng, hãy mở tài liệu gốc."
+            : "Bài học chưa có đường dẫn PDF.";
+
+        panel.hidden = false;
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // =====================================================
+    // 5. KHUNG XEM POWERPOINT / PDF
+    // Hỗ trợ file PDF, PPT và PPTX có URL HTTPS công khai
+    // =====================================================
+
+    window.xemPowerPoint = function (title, url) {
+        const panel = document.getElementById(
+            "bbb11-powerpoint-viewer"
+        );
+
+        const frame = document.getElementById(
+            "bbb11-powerpoint-frame"
+        );
+
+        if (!panel || !frame) {
+            console.error(
+                "BBB11: Không tìm thấy khung xem PowerPoint. Kiểm tra ID HTML."
+            );
+            return;
+        }
+
+        const link = safeHttps(url);
+
+        if (!link) {
+            alert(
+                "Đường dẫn không hợp lệ. Vui lòng sử dụng link HTTPS công khai."
+            );
+            return;
+        }
+
+        const heading = document.getElementById(
+            "bbb11-powerpoint-title"
+        );
+
+        if (heading) {
+            heading.textContent = title || "TRÌNH CHIẾU BÀI HỌC";
+        }
+
+        const isPDF = /\.pdf(?:$|[?#])/i.test(link);
+
+        if (isPDF) {
+            frame.src = taoLinkPDF(link);
+        } else {
+            frame.src =
+                "https://view.officeapps.live.com/op/embed.aspx?src=" +
+                encodeURIComponent(link);
+        }
+
+        panel.hidden = false;
+        panel.style.display = "block";
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    };
+
+    // =====================================================
+    // 5. HIỂN THỊ DANH SÁCH CỦA TỪNG DANH MỤC
+    // =====================================================
+
+    function hienThiDanhMuc(group) {
+        const categories = document.getElementById(
+            "bbb11-study-categories"
+        );
+
+        const detail = document.getElementById(
+            "bbb11-study-detail"
+        );
+
+        const content = document.getElementById(
+            "bbb11-study-detail-content"
+        );
+
+        if (!categories || !detail || !content) return;
+
+        function taoDanhSach(items, type) {
+            return items.map(function (item, index) {
+                const hasUrl = !!safeHttps(item.url);
+
+                return `
+                    <div class="bbb11-study-item">
+                        <span class="bbb11-study-item-icon">
+                            ${type === "video" ? "▶️" : "📄"}
+                        </span>
+
+                        <span class="bbb11-study-item-name">
+                            <strong>${escapeHTML(item.title)}</strong>
+                            <small>
+                                ${hasUrl ? "Đã gắn đường dẫn" : "Chưa gắn link"}
+                            </small>
+                        </span>
+
+                        <button type="button"
+                            class="bbb11-study-action"
+                            data-study-action="${type}"
+                            data-study-group="${escapeHTML(group.id)}"
+                            data-study-index="${index}">
+                           ${
+    type === "video"
+        ? "Xem video"
+        : type === "powerpoint"
+            ? "Xem PowerPoint"
+            : "Xem nội dung"
+}
+                        </button>
+
+                        ${
+                            type === "document"
+                                ? `
+                            <button type="button"
+                                class="bbb11-study-action secondary"
+                                data-study-action="present"
+                                data-study-group="${escapeHTML(group.id)}"
+                                data-study-index="${index}">
+                                Trình chiếu
+                            </button>`
+                                : ""
+                        }
+                    </div>
+                `;
+            }).join("");
+        }
+
+        content.innerHTML = `
+            <div class="bbb11-study-detail-head">
+                <div>
+                    <h3>
+                        <i class="fa-solid ${escapeHTML(group.icon)}"></i>
+                        ${escapeHTML(group.title)}
+                    </h3>
+                    <p>${escapeHTML(group.description)}</p>
+                </div>
+
+                <button type="button"
+                    class="bbb11-study-back"
+                    data-study-action="back">
+                    ← Danh mục
+                </button>
+            </div>
+
+            <div class="bbb11-study-columns">
+                <section class="bbb11-study-card">
+                    <h4>📚 BÀI HỌC / TÀI LIỆU PDF</h4>
+                    ${taoDanhSach(group.documents, "document")}
+                </section>
+
+                <section class="bbb11-study-card">
+                    <h4>🎬 DANH SÁCH VIDEO</h4>
+                    ${taoDanhSach(group.videos, "video")}
+                </section>
+
+<section class="bbb11-study-card">
+    <h4>📊 DANH SÁCH POWERPOINT</h4>
+    ${taoDanhSach(group.presentations || [], "powerpoint")}
+</section>
+
+            </div>
+        `;
+
+        categories.hidden = true;
+        detail.hidden = false;
+
+        detail.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+    // =====================================================
+    // 6. GIAO DIỆN CHÍNH
+    // showPage('education') có thể gọi window.educationPage()
+    // =====================================================
+
+    window.educationPage = function () {
+        return `
+        <section class="bbb11-study-page">
+
+            <style>
+                .bbb11-study-page {
+                    font-family: Arial, sans-serif;
+                    color: #26352b;
+                    padding: 14px;
+                    max-width: 1450px;
+                    margin: auto;
+                }
+
+                .bbb11-study-page * {
+                    box-sizing: border-box;
+                }
+
+                .bbb11-study-header {
+                    padding: 20px;
+                    text-align: center;
+                    color: #fff0ad;
+                    background: linear-gradient(135deg, #124a32, #06281b);
+                    border: 2px solid #d6b54e;
+                    border-radius: 12px;
+                }
+
+                .bbb11-study-header h2 {
+                    font-size: clamp(19px, 3vw, 27px);
+                    margin: 8px 0;
+                }
+
+                .bbb11-study-header p {
+                    margin: 0;
+                    line-height: 1.6;
+                }
+
+                .bbb11-study-categories {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 12px;
+                    margin: 16px 0;
+                }
+
+                .bbb11-study-category {
+                    display: flex;
+                    align-items: center;
+                    gap: 13px;
+                    text-align: left;
+                    padding: 18px;
+                    background: #fffdf6;
+                    border: 1px solid #d9bd60;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    color: #174b32;
+                }
+
+                .bbb11-study-category:hover {
+                    background: #f2f6e9;
+                }
+
+                .bbb11-study-category-icon {
+                    display: grid;
+                    place-items: center;
+                    width: 48px;
+                    height: 48px;
+                    flex-shrink: 0;
+                    border-radius: 9px;
+                    background: #174b32;
+                    color: #ffe58a;
+                    font-size: 21px;
+                }
+
+                .bbb11-study-category-text {
+                    flex: 1;
+                    min-width: 0;
+                }
+
+                .bbb11-study-category-text strong,
+                .bbb11-study-category-text small {
+                    display: block;
+                    line-height: 1.5;
+                }
+
+                .bbb11-study-category-text small {
+                    color: #66736a;
+                    margin-top: 5px;
+                }
+
+                .bbb11-study-detail-head,
+                .bbb11-study-viewer-head {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                }
+
+                .bbb11-study-detail-head {
+                    margin: 18px 0;
+                }
+
+                .bbb11-study-detail-head h3,
+                .bbb11-study-viewer-head h3 {
+                    margin: 0;
+                    color: #174b32;
+                }
+
+                .bbb11-study-detail-head p {
+                    margin: 6px 0;
+                    color: #68736a;
+                }
+
+                .bbb11-study-back,
+                .bbb11-study-action {
+                    border: 0;
+                    border-radius: 6px;
+                    padding: 9px 11px;
+                    background: #174b32;
+                    color: #fff1ae;
+                    cursor: pointer;
+                    font-weight: bold;
+                }
+
+                .bbb11-study-columns {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 14px;
+                }
+
+                .bbb11-study-card {
+                    min-width: 0;
+                    padding: 13px;
+                    border: 1px solid #e0d5a9;
+                    border-radius: 10px;
+                    background: #fffdf6;
+                }
+
+                .bbb11-study-card h4 {
+                    margin: 2px 0 12px;
+                    color: #174b32;
+                }
+
+                .bbb11-study-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                    padding: 10px 0;
+                    border-bottom: 1px solid #e8e5d8;
+                }
+
+                .bbb11-study-item-icon {
+                    font-size: 20px;
+                }
+
+                .bbb11-study-item-name {
+                    flex: 1;
+                    min-width: 120px;
+                    overflow-wrap: anywhere;
+                    line-height: 1.45;
+                }
+
+                .bbb11-study-item-name strong,
+                .bbb11-study-item-name small {
+                    display: block;
+                }
+
+                .bbb11-study-item-name small {
+                    font-size: 11px;
+                    color: #8a6d22;
+                    margin-top: 4px;
+                }
+
+                .bbb11-study-action {
+                    font-size: 12px;
+                    padding: 8px 9px;
+                }
+
+                .bbb11-study-action.secondary {
+                    background: #8a1919;
+                }
+
+                .bbb11-study-viewer {
+                    margin: 18px 0;
+                    padding: 14px;
+                    border: 2px solid #c8aa43;
+                    border-radius: 10px;
+                    background: #f7f5eb;
+                    scroll-margin-top: 18px;
+                }
+
+                .bbb11-study-viewer[hidden],
+                .bbb11-study-detail[hidden],
+                .bbb11-study-categories[hidden] {
+                    display: none !important;
+                }
+
+                .bbb11-study-frame {
+                    display: block;
+                    width: 100%;
+                    height: min(70vh, 760px);
+                    min-height: 390px;
+                    margin-top: 12px;
+                    border: 1px solid #ccc;
+                    border-radius: 6px;
+                    background: #fff;
+                }
+
+                .bbb11-study-open {
+                    display: inline-block;
+                    margin-top: 10px;
+                    color: #174b32;
+                    font-weight: bold;
+                }
+
+                .bbb11-study-note {
+                    font-size: 13px;
+                    line-height: 1.6;
+                    color: #665f4a;
+                    margin-top: 8px;
+                }
+
+                @media (max-width: 760px) {
+                    .bbb11-study-categories,
+                    .bbb11-study-columns {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .bbb11-study-category {
+                        padding: 14px;
+                    }
+
+                    .bbb11-study-frame {
+                        height: 60vh;
+                        min-height: 330px;
+                    }
+                }
+            </style>
+
+            <header class="bbb11-study-header">
+                <div style="font-size:32px">🎓</div>
+                <h2>HỌC TẬP VÀ CÁC NỘI DUNG GIÁO DỤC</h2>
+                <p>
+                    QUÂN SỰ · CHÍNH TRỊ · ĐIỀU LỆNH ĐỘI NGŨ ·
+                    KỶ LUẬT, NỀ NẾP CHÍNH QUY
+                </p>
+            </header>
+
+            <div class="bbb11-study-categories"
+                id="bbb11-study-categories">
+
+                ${window.BBB11_TAI_LIEU_HOC_TAP.map(function (group) {
+                    return `
+                    <button type="button"
+                        class="bbb11-study-category"
+                        data-study-action="category"
+                        data-study-group="${escapeHTML(group.id)}">
+
+                        <span class="bbb11-study-category-icon">
+                            <i class="fa-solid ${escapeHTML(group.icon)}"></i>
+                        </span>
+
+                        <span class="bbb11-study-category-text">
+                            <strong>${escapeHTML(group.title)}</strong>
+                            <small>${escapeHTML(group.description)}</small>
+                            <small>5 bài học · 5 video · Bấm để mở</small>
+                        </span>
+
+                        <span>›</span>
+                    </button>
+                    `;
+                }).join("")}
+
+            </div>
+
+            <section class="bbb11-study-detail"
+                id="bbb11-study-detail" hidden>
+                <div id="bbb11-study-detail-content"></div>
+            </section>
+
+            <section class="bbb11-study-viewer"
+                id="bbb11-study-viewer" hidden>
+
+                <div class="bbb11-study-viewer-head">
+                    <h3 id="bbb11-study-title">
+                        KHUNG XEM NỘI DUNG HỌC TẬP
+                    </h3>
+
+                    <button type="button"
+                        class="bbb11-study-back"
+                        data-study-action="close-viewer">
+                        Đóng khung
+                    </button>
+                </div>
+
+                <iframe
+                    id="bbb11-study-frame"
+                    class="bbb11-study-frame"
+                    title="Khung xem nội dung học tập"
+                    src="about:blank"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+                <a id="bbb11-study-open"
+                    class="bbb11-study-open"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden>
+                    Mở tài liệu/video gốc ↗
+                </a>
+
+                <div class="bbb11-study-note"
+                    id="bbb11-study-note">
+                    Chọn bài học hoặc video trong danh sách.
+                </div>
+            </section>
+
+     
+            <!-- KHUNG 2: TRÌNH CHIẾU PDF -->
+            <section class="bbb11-study-viewer"
+                id="bbb11-study-presentation" hidden>
+
+                <div class="bbb11-study-viewer-head">
+                    <h3 id="bbb11-presentation-title">
+                        KHUNG TRÌNH CHIẾU PDF
+                    </h3>
+
+                    <button type="button"
+                        class="bbb11-study-back"
+                        data-study-action="close-presentation">
+                        Đóng trình chiếu PDF
+                    </button>
+                </div>
+
+                <iframe
+                    id="bbb11-presentation-frame"
+                    class="bbb11-study-frame"
+                    title="Khung trình chiếu PDF"
+                    src="about:blank"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+                <a id="bbb11-presentation-open"
+                    class="bbb11-study-open"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden>
+                    Mở PDF gốc ↗
+                </a>
+
+                <div class="bbb11-study-note"
+                    id="bbb11-presentation-note">
+                    Chọn Trình chiếu ở một bài học PDF.
+                </div>
+            </section>
+
+
+            <!-- KHUNG 3: XEM VÀ TRÌNH CHIẾU POWERPOINT -->
+            <section class="bbb11-study-viewer"
+                id="bbb11-powerpoint-viewer" hidden>
+
+                <div class="bbb11-study-viewer-head">
+                    <h3 id="bbb11-powerpoint-title">
+                        KHUNG XEM VÀ TRÌNH CHIẾU POWERPOINT
+                    </h3>
+
+                    <button type="button"
+                        class="bbb11-study-back"
+                        data-study-action="close-powerpoint">
+                        Đóng PowerPoint
+                    </button>
+                </div>
+
+                <iframe
+                    id="bbb11-powerpoint-frame"
+                    class="bbb11-study-frame"
+                    title="Khung xem và trình chiếu PowerPoint"
+                    src="about:blank"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+                <a id="bbb11-powerpoint-open"
+                    class="bbb11-study-open"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden>
+                    Mở PowerPoint gốc ↗
+                </a>
+
+                <div class="bbb11-study-note"
+                    id="bbb11-powerpoint-note">
+                    Chọn PowerPoint trong danh sách bài học để xem tại đây.
+                </div>
+            </section>
+
+        </section>
+        `;
+    };
+
+
+    // =====================================================
+    // 7. XỬ LÝ NÚT BẤM
+    // Cài một lần, không ghi đè các sự kiện khác của hệ thống
+    // =====================================================
+
+    if (!window.bbb11StudyEventsInstalled) {
+        window.bbb11StudyEventsInstalled = true;
+
+        document.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-study-action]");
+            if (!button) return;
+
+            const action = button.dataset.studyAction;
+
+if (action === "close-powerpoint") {
+    const panel = document.getElementById(
+        "bbb11-powerpoint-viewer"
+    );
+    const frame = document.getElementById(
+        "bbb11-powerpoint-frame"
+    );
+
+    if (frame) frame.src = "about:blank";
+    if (panel) panel.hidden = true;
+    return;
+}
+
+if (action === "powerpoint") {
+    const group = layDanhMuc(
+        button.dataset.studyGroup
+    );
+
+    if (!group) return;
+
+    const index = Number(button.dataset.studyIndex);
+    const item = (group.presentations || [])[index];
+
+    if (!item) return;
+
+    xemPowerPoint(item.title, item.url);
+    return;
+}
+
+
+            if (action === "category") {
+                const group = layDanhMuc(button.dataset.studyGroup);
+                if (group) hienThiDanhMuc(group);
+                return;
+            }
+
+            if (action === "back") {
+                const detail = document.getElementById(
+                    "bbb11-study-detail"
+                );
+
+                const categories = document.getElementById(
+                    "bbb11-study-categories"
+                );
+
+                if (detail) detail.hidden = true;
+                if (categories) categories.hidden = false;
+                return;
+            }
+
+            if (action === "close-viewer") {
+                const panel = document.getElementById(
+                    "bbb11-study-viewer"
+                );
+
+                const frame = document.getElementById(
+                    "bbb11-study-frame"
+                );
+
+                if (frame) frame.src = "about:blank";
+                if (panel) panel.hidden = true;
+                return;
+            }
+
+            if (action === "close-presentation") {
+                const panel = document.getElementById(
+                    "bbb11-study-presentation"
+                );
+
+                const frame = document.getElementById(
+                    "bbb11-presentation-frame"
+                );
+
+                if (frame) frame.src = "about:blank";
+                if (panel) panel.hidden = true;
+                return;
+            }
+
+            if (
+                action === "document" ||
+                action === "video" ||
+                action === "present"
+            ) {
+                const group = layDanhMuc(
+                    button.dataset.studyGroup
+                );
+
+                if (!group) return;
+
+                const index = Number(button.dataset.studyIndex);
+                const type = action === "video" ? "video" : "document";
+
+                const item = (
+                    type === "video"
+                        ? group.videos
+                        : group.documents
+                )[index];
+
+                if (!item) return;
+
+                if (action === "present") {
+                    trinhChieuPDF(item.title, item.url);
+                } else {
+                    xemNoiDung(item.title, item.url, type);
+                }
+            }
+        });
+    }
+})();
 
 })();
+
+
