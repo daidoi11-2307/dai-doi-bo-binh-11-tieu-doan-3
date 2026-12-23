@@ -2143,5 +2143,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 })();
 
-});
-
+});          
