@@ -15388,9 +15388,11 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
         });
     }
 
+    
     // =====================================================
-    // 5. KHUNG XEM POWERPOINT / PDF
-    // Hỗ trợ file PDF, PPT và PPTX có URL HTTPS công khai
+    // 5. KHUNG XEM POWERPOINT / PDF - BBB11
+    // PDF: xem trực tiếp trong khung
+    // PPT/PPTX: dùng Office Viewer và có nút mở tệp gốc
     // =====================================================
 
     window.xemPowerPoint = function (title, url) {
@@ -15402,9 +15404,21 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
             "bbb11-powerpoint-frame"
         );
 
+        const heading = document.getElementById(
+            "bbb11-powerpoint-title"
+        );
+
+        const open = document.getElementById(
+            "bbb11-powerpoint-open"
+        );
+
+        const note = document.getElementById(
+            "bbb11-powerpoint-note"
+        );
+
         if (!panel || !frame) {
             console.error(
-                "BBB11: Không tìm thấy khung xem PowerPoint. Kiểm tra ID HTML."
+                "BBB11: Không tìm thấy khung xem PowerPoint/PDF."
             );
             return;
         }
@@ -15412,28 +15426,76 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
         const link = safeHttps(url);
 
         if (!link) {
+            alert("Đường dẫn không hợp lệ. Hãy dùng URL HTTPS.");
+            return;
+        }
+
+        let parsed;
+
+        try {
+            parsed = new URL(link);
+        } catch (error) {
+            alert("Không thể đọc đường dẫn tài liệu.");
+            return;
+        }
+
+        if (parsed.hostname === "view.officeapps.live.com") {
             alert(
-                "Đường dẫn không hợp lệ. Vui lòng sử dụng link HTTPS công khai."
+                "Hãy cung cấp URL gốc của tệp trong Supabase Storage, " +
+                "không dùng URL của Office Viewer làm URL tài liệu."
             );
             return;
         }
 
-        const heading = document.getElementById(
-            "bbb11-powerpoint-title"
-        );
+        const path = parsed.pathname;
+        const isPDF = /\.pdf$/i.test(path);
+        const isPowerPoint = /\.(ppt|pptx)$/i.test(path);
+
+        if (!isPDF && !isPowerPoint) {
+            alert(
+                "Không nhận diện được định dạng tệp. " +
+                "Hãy kiểm tra phần mở rộng .pdf, .ppt hoặc .pptx."
+            );
+            return;
+        }
 
         if (heading) {
             heading.textContent = title || "TRÌNH CHIẾU BÀI HỌC";
         }
 
-        const isPDF = /\.pdf(?:$|[?#])/i.test(link);
+        // Luôn đặt liên kết mở tệp gốc
+        if (open) {
+            open.href = link;
+            open.target = "_blank";
+            open.rel = "noopener noreferrer";
+            open.hidden = false;
+            open.style.display = "inline-block";
+            open.textContent = isPDF
+                ? "MỞ PDF GỐC"
+                : "MỞ POWERPOINT GỐC";
+        }
 
         if (isPDF) {
+            // PDF được xem trực tiếp từ URL Supabase
             frame.src = taoLinkPDF(link);
+
+            if (note) {
+                note.textContent =
+                    "Đang mở PDF trực tiếp. Nếu không hiển thị, " +
+                    "hãy kiểm tra quyền truy cập tệp Supabase.";
+            }
         } else {
+            // PPT/PPTX phải cho Office Viewer truy cập được URL
             frame.src =
                 "https://view.officeapps.live.com/op/embed.aspx?src=" +
                 encodeURIComponent(link);
+
+            if (note) {
+                note.textContent =
+                    "Đang tải PowerPoint qua Office Viewer. " +
+                    "Nếu không tải được, hãy kiểm tra URL công khai " +
+                    "hoặc bấm MỞ POWERPOINT GỐC.";
+            }
         }
 
         panel.hidden = false;
@@ -15948,14 +16010,19 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
                     allowfullscreen>
                 </iframe>
 
-                <a id="bbb11-powerpoint-open"
-                    class="bbb11-study-open"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    hidden>
-                    Mở PowerPoint gốc ↗
-                </a>
+               
+
+<a id="bbb11-powerpoint-open"
+   class="bbb11-study-open"
+   href="#"
+   target="_blank"
+   rel="noopener noreferrer"
+   referrerpolicy="no-referrer"
+   hidden>
+   Mở PowerPoint gốc ↗
+</a>
+
+
 
                 <div class="bbb11-study-note"
                     id="bbb11-powerpoint-note">
@@ -16090,6 +16157,42 @@ if (action === "powerpoint") {
             }
         });
     }
+})();
+
+/* BBB11 - CHẶN NÚT POWERPOINT ĐIỀU HƯỚNG TAB HIỆN TẠI */
+(function () {
+    "use strict";
+
+    document.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const link = target.closest("#bbb11-powerpoint-open");
+        if (!link || link.hidden) return;
+
+        const url = link.href;
+
+        // Không cho sự kiện click lan tới các trình xử lý khác
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        if (!url || url === "#" || !/^https:\/\//i.test(url)) {
+            alert("Đường dẫn PowerPoint không hợp lệ.");
+            return;
+        }
+
+        // Mở tab mới ngay trong thao tác bấm của người dùng
+        const newTab = window.open(
+            url,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        if (!newTab) {
+            alert("Trình duyệt đã chặn tab mới. Hãy cho phép cửa sổ bật lên.");
+        }
+    }, true);
 })();
 
 })();
