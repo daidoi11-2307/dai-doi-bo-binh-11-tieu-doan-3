@@ -1828,5 +1828,320 @@ document.addEventListener("DOMContentLoaded", () => {
     khoiTaoDangNhapBBB11().catch(error => {
         console.error("BBB11 INIT ERROR:", error);
     });
+
+/* =====================================================
+   BBB11 - TẠO TÀI KHOẢN MỚI
+   TIỂU ĐOÀN 3 - ĐẠI ĐỘI 11
+   ===================================================== */
+
+(function () {
+    "use strict";
+
+    function khoiTaoDangKyBBB11() {
+        const loginPage = document.getElementById("loginPage");
+
+        if (!loginPage) return;
+
+        const form = loginPage.querySelector(
+            'form[onsubmit*="dangNhap"]'
+        );
+
+        if (!form) {
+            console.warn("BBB11: Không tìm thấy form đăng nhập.");
+            return;
+        }
+
+        // Không tạo giao diện trùng lặp
+        if (document.getElementById("bbb11RegisterButton")) return;
+
+        // Tạo nút đăng ký
+        const registerButton = document.createElement("button");
+        registerButton.id = "bbb11RegisterButton";
+        registerButton.type = "button";
+        registerButton.textContent = "TẠO TÀI KHOẢN MỚI";
+
+        registerButton.style.cssText = `
+            display:block;
+            width:100%;
+            margin-top:12px;
+            padding:12px;
+            border:2px solid #b8860b;
+            border-radius:8px;
+            background:#fff8dc;
+            color:#713f12;
+            font-size:15px;
+            font-weight:bold;
+            cursor:pointer;
+        `;
+
+        form.appendChild(registerButton);
+
+        // Tạo khu vực đăng ký
+        const panel = document.createElement("div");
+        panel.id = "bbb11RegisterPanel";
+        panel.hidden = true;
+
+        panel.style.cssText = `
+            margin-top:18px;
+            padding:20px;
+            background:#ffffff;
+            border:1px solid #ddd;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,.12);
+        `;
+
+        panel.innerHTML = `
+            <h3 style="text-align:center;color:#9b1c1c">
+                ĐĂNG KÝ TÀI KHOẢN ĐẠI ĐỘI 11
+            </h3>
+
+            <p style="font-size:13px;color:#555">
+                Vui lòng nhập đúng thông tin cá nhân.
+            </p>
+
+            <form id="bbb11RegisterForm">
+                <label>Họ và tên</label>
+                <input id="bbb11RegName"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    maxlength="100"
+                    placeholder="Nhập họ và tên"
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+
+                <label>Số quân nhân</label>
+                <input id="bbb11RegService"
+                    type="text"
+                    required
+                    maxlength="50"
+                    placeholder="Nhập số quân nhân"
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+
+                <label>Trung đội</label>
+                <select id="bbb11RegPlatoon"
+                    required
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+                    <option value="">-- Chọn trung đội --</option>
+                    <option value="Trung đội 7">Trung đội 7</option>
+                    <option value="Trung đội 8">Trung đội 8</option>
+                    <option value="Trung đội 9">Trung đội 9</option>
+                     <option value="Trung đội Co60">Trung đội Co60 </option>
+                       <option value="Trung đội HL">Trung đội HL </option>
+
+                </select>
+
+                <label>Email đăng nhập</label>
+                <input id="bbb11RegEmail"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    maxlength="254"
+                    placeholder="Nhập địa chỉ email"
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+
+                <label>Mật khẩu</label>
+                <input id="bbb11RegPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                    minlength="8"
+                    placeholder="Ít nhất 8 ký tự"
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+
+                <label>Nhập lại mật khẩu</label>
+                <input id="bbb11RegConfirm"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                    minlength="8"
+                    placeholder="Nhập lại mật khẩu"
+                    style="box-sizing:border-box;width:100%;padding:11px;margin:6px 0 12px">
+
+                <div id="bbb11RegMessage"
+                    role="status"
+                    style="margin:10px 0;font-size:14px;white-space:pre-wrap">
+                </div>
+
+                <button type="submit"
+                    id="bbb11RegSubmit"
+                    style="width:100%;padding:12px;background:#176b45;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer">
+                    ĐĂNG KÝ TÀI KHOẢN
+                </button>
+
+                <button type="button"
+                    id="bbb11RegBack"
+                    style="width:100%;padding:11px;margin-top:9px;border:0;border-radius:8px;cursor:pointer">
+                    QUAY LẠI ĐĂNG NHẬP
+                </button>
+            </form>
+        `;
+
+        form.insertAdjacentElement("afterend", panel);
+
+        // Mở giao diện đăng ký
+        registerButton.addEventListener("click", function () {
+            panel.hidden = false;
+            registerButton.hidden = true;
+        });
+
+        // Quay lại đăng nhập
+        panel.querySelector("#bbb11RegBack")
+            .addEventListener("click", function () {
+                panel.hidden = true;
+                registerButton.hidden = false;
+            });
+
+        // Xử lý đăng ký
+        panel.querySelector("#bbb11RegisterForm")
+            .addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const message = document.getElementById(
+                    "bbb11RegMessage"
+                );
+
+                const submit = document.getElementById(
+                    "bbb11RegSubmit"
+                );
+
+                const fullName = document.getElementById(
+                    "bbb11RegName"
+                ).value.trim();
+
+                const serviceNumber = document.getElementById(
+                    "bbb11RegService"
+                ).value.trim();
+
+                const platoon = document.getElementById(
+                    "bbb11RegPlatoon"
+                ).value;
+
+                const email = document.getElementById(
+                    "bbb11RegEmail"
+                ).value.trim().toLowerCase();
+
+                const password = document.getElementById(
+                    "bbb11RegPassword"
+                ).value;
+
+                const confirmPassword = document.getElementById(
+                    "bbb11RegConfirm"
+                ).value;
+
+                message.style.color = "#b91c1c";
+                message.textContent = "";
+
+                if (!fullName || !serviceNumber || !platoon || !email) {
+                    message.textContent =
+                        "Vui lòng nhập đầy đủ thông tin.";
+                    return;
+                }
+
+                if (password.length < 8) {
+                    message.textContent =
+                        "Mật khẩu phải có ít nhất 8 ký tự.";
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    message.textContent =
+                        "Hai mật khẩu không khớp.";
+                    return;
+                }
+
+                let client;
+
+                try {
+                    client = window.supabaseClient;
+
+                    if (!client) {
+                        throw new Error(
+                            "Chưa kết nối Supabase. Kiểm tra supabase.js."
+                        );
+                    }
+
+                    submit.disabled = true;
+                    submit.textContent = "ĐANG TẠO TÀI KHOẢN...";
+                    message.style.color = "#555";
+                    message.textContent = "Đang xử lý đăng ký...";
+
+                    const { data, error } = await client.auth.signUp({
+                        email: email,
+                        password: password,
+                        options: {
+                            data: {
+                                full_name: fullName,
+                                service_number: serviceNumber,
+                                platoon: platoon
+                            }
+                        }
+                    });
+
+                    if (error) throw error;
+
+                    // Xóa mật khẩu khỏi các ô nhập sau đăng ký
+                    document.getElementById(
+                        "bbb11RegPassword"
+                    ).value = "";
+
+                    document.getElementById(
+                        "bbb11RegConfirm"
+                    ).value = "";
+
+                    message.style.color = "#166534";
+
+                    if (data.session) {
+                        // Không giữ phiên đăng nhập vừa đăng ký
+                        const { error: signOutError } =
+                            await client.auth.signOut();
+
+                        if (signOutError) {
+                            console.warn(
+                                "Không đăng xuất được phiên đăng ký:",
+                                signOutError.message
+                            );
+                        }
+
+                        message.textContent =
+                            "Đăng ký thành công. " +
+                            "Hãy đăng nhập bằng email và mật khẩu vừa tạo.";
+                    } else {
+                        message.textContent =
+                            "Đã gửi yêu cầu đăng ký. " +
+                            "Nếu hệ thống yêu cầu xác nhận email, " +
+                            "hãy mở email để xác nhận trước khi đăng nhập.";
+                    }
+
+                    document.getElementById(
+                        "bbb11RegisterForm"
+                    ).reset();
+
+                } catch (error) {
+                    console.error("BBB11 REGISTER ERROR:", error);
+
+                    message.style.color = "#b91c1c";
+                    message.textContent =
+                        "Đăng ký thất bại: " +
+                        (error.message || "Lỗi không xác định.");
+
+                } finally {
+                    submit.disabled = false;
+                    submit.textContent = "ĐĂNG KÝ TÀI KHOẢN";
+                }
+            });
+    }
+
+    window.doiManHinhDangKyBBB11 = khoiTaoDangKyBBB11;
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            khoiTaoDangKyBBB11
+        );
+    } else {
+        khoiTaoDangKyBBB11();
+    }
+})();
+
 });
 
