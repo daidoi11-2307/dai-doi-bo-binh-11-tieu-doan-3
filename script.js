@@ -15107,51 +15107,46 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
     // ==================================================
     {
         id: "dieu-lenh",
-        title: "ĐIỀU LỆNH ĐỘI NGŨ",
+        title: "ĐIỀU LỆNH ĐỘI NGŨ CSM",
         icon: "fa-people-group",
         description: "Giáo án, PowerPoint và video thực hành điều lệnh.",
 
         documents: taoMuc([
-            "Bài 1: Đội ngũ từng người không có súng",
-            "Bài 2: Đội ngũ từng người có súng",
-            "Bài 3: Đội ngũ tiểu đội",
-            "Bài 4: Đội ngũ trung đội",
-            "Bài 5: Ôn luyện điều lệnh đội ngũ"
+            "Bài 1:ĐLĐN ĐỘNG TÁC KHÁM SÚNG CỦA SÚNG TIỂU LIÊN STV VÀ SÚNG M79.",
+            "Bài 2:ĐLĐN Nghiêm, nghỉ, quay tại chỗ (Có súng) 2026",
+            "Bài 3:ĐLĐN Đặt súng, trao súng 2026",
+            "Bài 4:ĐLĐN Động tác ngồi xuống, đứng dậy",
+            "Bài 5:ĐLĐN Chào tại chổ có súng 2026",
+             "Bài 6:ĐLĐN KHÔNG CÓ SÚNG ĐỘNG TÁC Nghiêm Nghỉ Quay Tại Chỗ .",
+            "Bài 7:ĐLĐN KHÔNG CÓ SÚNG ĐỘNG TÁC tiến lùi, qua phải, qua trái; ngồi xuống, đứng dậy",
+            "Bài 8:ĐLĐN KHÔNG CÓ SÚNG ĐỘNG TÁC chào có hình",
+            "Bài 9:ĐLĐN KHÔNG CÓ SÚNG ĐỘNG TÁC đi đều, đứng lại, đổi chân, giậm chân"
+            
         ], [
-            "", // PDF BÀI 1
-            "", // PDF BÀI 2
-            "", // PDF BÀI 3
-            "", // PDF BÀI 4
-            ""  // PDF BÀI 5
-        ]),
+             
+        
 
-        videos: taoMuc([
-            "Video 1: Động tác nghiêm, nghỉ, chào",
-            "Video 2: Động tác quay tại chỗ",
-            "Video 3: Đi đều, đứng lại, đổi chân",
-            "Video 4: Đội ngũ tiểu đội, trung đội",
-            "Video 5: Thực hành điều lệnh đội ngũ"
-        ], [
-            "", // LINK VIDEO 1
-            "", // LINK VIDEO 2
-            "", // LINK VIDEO 3
-            "", // LINK VIDEO 4
-            ""  // LINK VIDEO 5
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/Khamsung.pdf", // PDF BÀI 1
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/ngiem,nghi,tai,cho,cosung.pdf", // PDF BÀI 2
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/dat%20sung,trao%20sung.pdf", // PDF BÀI 3
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/NGOI%20XUONG,DUNG%20DAY.pdf", // PDF BÀI 4
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/chaotaichocosung.pdf",  // PDF BÀI 5
+             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/NGHIEMNGHITAICHO.pdf", // PDF BÀI 6
+              "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/TIEN,LUI,QUAPHAI,QUATRAI.pdf", // PDF BÀI 7 
+               "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/DONG%20TAC%20CHAO%20.pdf", // PDF BÀI 8
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20dieu%20lenh%20doi%20ngu/DI%20DIUE%20DUNG%20LAI%20DOI%20CHAN%20DAM%20CHAN.pdf" // PDF BÀI 9
+                
         ]),
-
-        presentations: taoMuc([
-            "PowerPoint 1: Đội ngũ từng người không có súng",
-            "PowerPoint 2: Đội ngũ từng người có súng",
-            "PowerPoint 3: Đội ngũ tiểu đội",
-            "PowerPoint 4: Đội ngũ trung đội",
-            "PowerPoint 5: Ôn luyện điều lệnh đội ngũ"
-        ], [
-            "", // POWERPOINT 1
-            "", // POWERPOINT 2
-            "", // POWERPOINT 3
-            "", // POWERPOINT 4
-            ""  // POWERPOINT 5
-        ])
+         videos: taoMuc([
+            "Video 1: Động tác nghiêm, nghỉ, chào"
+               ], [
+                  ""  // LINK VIDEO 5
+                      ]),
+                        presentations: taoMuc([
+            "PowerPoint 1: Đội ngũ từng người không có súng"
+    ], [
+         ""  // POWERPOINT 5
+           ])
     },
 
     // ==================================================
@@ -15171,9 +15166,8 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
         ], [
             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/Cd%201.pdf", // PDF BÀI 1
             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/cd%202.pdf", // PDF BÀI 2
-            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/CD%203.pdf", // PDF BÀI 3
-            "", // PDF BÀI 4
-            ""  // PDF BÀI 5
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20ky%20luat%20ne%20nep%20chinh%20quy/CD%203.pdf" // PDF BÀI 3
+         
         ]),
 
         videos: taoMuc([
@@ -15184,24 +15178,11 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
         ], [
             "https://www.youtube.com/watch?v=mp4ZLAP1Q9s", // LINK VIDEO 1
             "https://www.youtube.com/watch?v=JIoz4rtyoiw", // LINK VIDEO 2
-            "https://www.youtube.com/watch?v=j82s50rMXDI", // LINK VIDEO 3
-            "", // LINK VIDEO 4
-            ""  // LINK VIDEO 5
+            "https://www.youtube.com/watch?v=j82s50rMXDI" // LINK VIDEO 3
+            
         ]),
 
-        presentations: taoMuc([
-            "PowerPoint 1: Chấp hành pháp luật, kỷ luật",
-            "PowerPoint 2: Nền nếp chế độ ngày, tuần",
-            "PowerPoint 3: Lễ tiết, tác phong quân nhân",
-            "PowerPoint 4: Quản lý quân số và bảo quản trang bị",
-            "PowerPoint 5: Phòng ngừa vi phạm kỷ luật"
-        ], [
-            "", // POWERPOINT 1
-            "", // POWERPOINT 2
-            "", // POWERPOINT 3
-            "", // POWERPOINT 4
-            ""  // POWERPOINT 5
-        ])
+    
     }
 ];
 
@@ -16112,5 +16093,6 @@ if (action === "powerpoint") {
 })();
 
 })();
+
 
 
