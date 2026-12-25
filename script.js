@@ -14684,7 +14684,7 @@ if (document.readyState === "loading") {
 (function () {
     "use strict";
 
-    const MA_KEY_DEMO = "ĐẠI ĐỘI 11-2026";
+    const MA_KEY_DEMO = "ĐẠI ĐỘI 11-2027";
 
     let daHienHop = false;
     let daXacMinh = false;
