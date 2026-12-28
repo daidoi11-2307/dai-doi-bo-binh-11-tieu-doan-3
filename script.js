@@ -16177,8 +16177,3 @@ if (action === "powerpoint") {
 
 })();
 
-
-
-
-
-
