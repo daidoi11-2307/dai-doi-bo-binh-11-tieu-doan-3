@@ -11,7 +11,8 @@
   const SUPABASE_URL = "https://etbczslniaqsivyogdpw.supabase.co";
   const SUPABASE_KEY = "sb_publishable_dWdnGOcGfzXYTzGzl2AATA_tvHpg8aH";
 
-  const db = window.supabasewindow.supabaseclient(
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     SUPABASE_URL,
     SUPABASE_KEY
   );
