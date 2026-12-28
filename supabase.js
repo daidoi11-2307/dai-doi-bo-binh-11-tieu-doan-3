@@ -11,17 +11,20 @@ if (!SUPABASE_URL.startsWith("https://") || !SUPABASE_ANON_KEY) {
     throw new Error("BBB11: Vui lòng kiểm tra URL và Key!");
 }
 
-window.supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY,
-    {
-        auth: {
-            autoRefreshToken: true,
-            persistSession: true,
-            detectSessionInUrl: true,
-            storage: window.localStorage
+if (!window.supabaseClient) {
+    window.supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY,
+        {
+            auth: {
+                autoRefreshToken: true,
+                persistSession: true,
+                detectSessionInUrl: true,
+                storage: window.localStorage
+            }
         }
-    }
-);
+    );
+}
 
 console.log("BBB11: Supabase Client sẵn sàng:", !!window.supabaseClient);
+
