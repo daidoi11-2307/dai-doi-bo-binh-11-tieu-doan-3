@@ -1906,11 +1906,12 @@ function adminPage() {
                         </div>
                         <div>
                             <span>NỀN TẢNG</span>
-                            <h3>BBB11 DIGITAL</h3>
+                            <h3>HỌC TẬP</h3>
                             <p>Quản lý và học tập trực tuyến</p>
                         </div>
                     </div>
 
+                    
                 </div>
             </section>
 
@@ -1930,17 +1931,7 @@ function adminPage() {
 
                 <div class="admin-hub-grid">
 
-                    <button type="button"
-                        class="admin-hub-card hub-red"
-                        onclick="showPage('manual')">
-                        <i class="fa-solid fa-star"></i>
-                        <h3>TRUYỀN THỐNG QUÂN ĐỘI NHÂN DÂN VIỆT NAM</h3>
-                        <p>TỰ HÀO TRUYỀN THỐNG • VỮNG BƯỚC TƯƠNG LAI</p>
-                        <span class="hub-open">KHÁM PHÁ
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </button>
-
+                
                     <button type="button"
                         class="admin-hub-card hub-orange"
                         onclick="showPage('resolution')">
@@ -2004,7 +1995,7 @@ function adminPage() {
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
                 <div>
-                    <strong>BBB11 DIGITAL</strong>
+                    <strong>ĐẠI ĐỘI 11 DIGITAL</strong>
                     <p>ĐOÀN KẾT - KỶ LUẬT - TRÁCH NHIỆM - TIẾN BỘ</p>
                 </div>
             </footer>
@@ -2059,7 +2050,7 @@ function capNhatBangDieuKhien() {
 function accountsPage() {
     return `
         <div class="page-box">
-            <h2>QUẢN LÝ TÀI KHOẢN BBB11</h2>
+            <h2>QUẢN LÝ TÀI KHOẢN ĐẠI ĐỘI 11</h2>
 
             <p>Danh sách tài khoản thành viên Đại đội 11.</p>
             <h3>📚 TÀI LIỆU TÀI KHOẢN</h3>
@@ -11361,7 +11352,7 @@ function hienThiLinkTaiLieuBBB11(loai, idPhanTu) {
 
 
 
-            <h2>🖼️ THƯ VIỆN ẢNH BBB11</h2>
+            <h2>🖼️ THƯ VIỆN ẢNH ĐẠI ĐỘI 11 </h2>
             <p>Hình ảnh hoạt động, huấn luyện và sinh hoạt Đại đội 11.</p>
 
             <div class="gallery-toolbar">
@@ -14996,46 +14987,35 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
         description: "Bài học, giáo án, PowerPoint và video huấn luyện quân sự.",
 
         documents: taoMuc([
-            "Bài 1: Nội dung huấn luyện quân sự",
-            "Bài 2: Kỹ thuật cá nhân",
-            "Bài 3: Chiến thuật cơ bản",
-            "Bài 4: Sử dụng trang bị và bảo đảm an toàn",
-            "Bài 5: Ôn luyện và kiểm tra quân sự"
+            "Bài : Bài: Quy đinh chung của điều lệnh QĐNDVN",
+            "Bài 1: BÀI 1. CHẾ ĐỘ HỌC TẬP CÔNG TÁC",
+            "Bài 2: BÀI 2. GIỚI THIỆU QUÂN HIỆU, CẤP HIỆU, PHÙ HIỆU, TRANG PHỤC QDNDVN",
+            "Bài 3: BÀI 3 CHỨC TRÁCH QN, CHỨC TRÁCH CS",
+            "Bài 4: BÀI 4. LỄ TIẾT TÁC PHONG QUÂN NHÂN, XƯNG HÔ CHÀO HỎI, 10 LỜI THỀ, 12 ĐIỀU KỈ LUẬT",
+            "Bài 5: HC-KT Bài .cách sắp xếp balo, quy định quản lý"
         ], [
-            "", // PDF BÀI 1 - DÁN LINK TẠI ĐÂY
-            "", // PDF BÀI 2
-            "", // PDF BÀI 3
-            "", // PDF BÀI 4
-            ""  // PDF BÀI 5
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/dieu%20lenh%20quan%20lys%20bo%20doi.pdf", // PDF BÀI  - DÁN LINK TẠI ĐÂY
+             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/che%20do%20hoc%20tap%20cong%20tac.pdf", // PDF BÀI 1 - DÁN LINK TẠI ĐÂY
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/QUAN%20HIEU%20PHU%20HIEU%20TRONG%20QDNDVN.pdf", // PDF BÀI 2
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/CHUC%20TRACH%20QUAN%20NHAN%20CHUA%20TRACH%20CHIEN%20SI.pdf", // PDF BÀI 3
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/SUNG%20HO%20CHAO%20HOI.pdf", // PDF BÀI 4
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20quan%20su/CACH%20SAP%20XEP%20BALO.pdf"  // PDF BÀI 5
         ]),
 
         videos: taoMuc([
-            "Video 1: Hướng dẫn huấn luyện quân sự",
-            "Video 2: Thực hành kỹ thuật cá nhân",
-            "Video 3: Minh họa chiến thuật cơ bản",
-            "Video 4: An toàn trong huấn luyện",
-            "Video 5: Ôn luyện quân sự"
+            "Video 1:  Động tác Điều lệnh đội ngũ sửa đổi năm 2026 ",
+            "Video 2: 11 Chế độ trong ngày của Quân đội nhân dân Việt Nam",
+            "Video 3: GIỚI THIỆU QUÂN HIỆU, CẤP HIỆU, PHÙ HIỆU, TRANG PHỤC QDNDVN",
+            "Video 4: Mười lời thề danh dự của quân nhân Quân đội Nhân dân Việt Nam",
+            "Video 5: 12 ĐIỀU KỶ LUẬT KHI TIẾP XÚC VỚI ND, QDNDVN"
         ], [
-            "", // LINK VIDEO 1
-            "", // LINK VIDEO 2
-            "", // LINK VIDEO 3
-            "", // LINK VIDEO 4
-            ""  // LINK VIDEO 5
+            "https://www.youtube.com/watch?v=jH5Vgz8_EF8", // LINK VIDEO 1
+            "https://www.youtube.com/watch?v=6apt7ne2PPw", // LINK VIDEO 2
+            "https://www.youtube.com/watch?v=3YdkW1LSRc4", // LINK VIDEO 3
+            "https://www.youtube.com/watch?v=I0PaHFVRKuA", // LINK VIDEO 4
+            "https://www.youtube.com/watch?v=VGo26c1rSKI"  // LINK VIDEO 5
         ]),
 
-        presentations: taoMuc([
-            "PowerPoint 1: Nội dung huấn luyện quân sự",
-            "PowerPoint 2: Kỹ thuật cá nhân",
-            "PowerPoint 3: Chiến thuật cơ bản",
-            "PowerPoint 4: Sử dụng trang bị và bảo đảm an toàn",
-            "PowerPoint 5: Ôn luyện và kiểm tra quân sự"
-        ], [
-            "", // POWERPOINT 1
-            "", // POWERPOINT 2
-            "", // POWERPOINT 3
-            "", // POWERPOINT 4
-            ""  // POWERPOINT 5
-        ])
     },
 
     // ==================================================
@@ -15865,7 +15845,7 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
 
             <header class="bbb11-study-header">
                 <div style="font-size:32px">🎓</div>
-                <h2>HỌC TẬP VÀ CÁC NỘI DUNG GIÁO DỤC</h2>
+                <h2>HỌC TẬP</h2>
                 <p>
                     QUÂN SỰ · CHÍNH TRỊ · ĐIỀU LỆNH ĐỘI NGŨ ·
                     KỶ LUẬT, NỀ NẾP CHÍNH QUY
@@ -16196,6 +16176,9 @@ if (action === "powerpoint") {
 })();
 
 })();
+
+
+
 
 
 
