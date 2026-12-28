@@ -15016,8 +15016,13 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
             "https://www.youtube.com/watch?v=VGo26c1rSKI"  // LINK VIDEO 5
         ]),
 
-    },
 
+                        presentations: taoMuc([
+            "PowerPoint 1: "
+    ], [
+         ""  // POWERPOINT 5
+           ])
+    },
     // ==================================================
     // 2. CHÍNH TRỊ
     // ==================================================
@@ -16176,6 +16181,9 @@ if (action === "powerpoint") {
 })();
 
 })();
+
+
+
 
 
 
