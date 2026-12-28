@@ -20327,7 +20327,7 @@ html { scroll-behavior: smooth; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e9b928; outline-offset: 2px; }
 @media (max-width: 850px) { .app { flex-direction: column; } .sidebar { width: 100%; min-width: 0; min-height: auto; max-height: 45vh; } .main-content { width: 100%; } }
 
-/* QUẢN LÝ TÀI KHOẢN BBB11 */
+/* QUẢN LÝ TÀI KHOẢN ĐẠI ĐỘI 11 */
 .bbb11-accounts {
     color: #20352b;
     padding: 20px;
@@ -20715,5 +20715,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         justify-content: center;
     }
 }
+
 
 
