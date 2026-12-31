@@ -16245,10 +16245,7 @@ if (action === "powerpoint") {
             anh: [
                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%205.jpg",
                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%206.jpg",
-                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
-                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
-                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
-                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+            
                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%208.jpg"
             ],
