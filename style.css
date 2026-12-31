@@ -1,7 +1,7 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box;                     
 }
 
 /* HEADER */
@@ -20713,6 +20713,438 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
     .bbb11-pdf-slide-toolbar {
         justify-content: center;
+    }
+}
+
+/* =========================================
+   BBB11 - TIN ĐƠN VỊ
+========================================= */
+
+#bbb11TinDonVi {
+    color: #ffffff;
+    background: linear-gradient(145deg, #063e2b, #002d20);
+    padding: 20px;
+    border: 2px solid #d9b744;
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    min-height: 500px;
+}
+
+#bbb11TinDonVi * {
+    box-sizing: border-box;
+}
+
+#bbb11TinDonVi .tdv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#bbb11TinDonVi .tdv-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffdc55;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+#bbb11TinDonVi .tdv-heading i {
+    background: linear-gradient(135deg, #fff0a0, #f5bf27);
+    color: #06432c;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+#bbb11TinDonVi .tdv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ffcf32;
+    color: #173b22;
+    border: 2px solid #ffe47b;
+    border-radius: 30px;
+    padding: 11px 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#bbb11TinDonVi .tdv-button:hover {
+    background: #ffe783;
+    transform: translateY(-2px);
+}
+
+#bbb11TinDonVi .tdv-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 0.68fr 1fr;
+    gap: 12px;
+    border: 1px solid #a18a38;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+#bbb11TinDonVi .tdv-image-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    background: #06402c;
+    color: #ffffff;
+    border: 1px solid #b5a55b;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+#bbb11TinDonVi .tdv-image-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+#bbb11TinDonVi .tdv-image-card:hover img {
+    transform: scale(1.04);
+}
+
+#bbb11TinDonVi .tdv-main-image img {
+    height: 320px;
+}
+
+#bbb11TinDonVi .tdv-image-caption {
+    display: block;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.5;
+    background: rgba(0, 42, 27, 0.88);
+}
+
+#bbb11TinDonVi .tdv-small-images {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+}
+
+#bbb11TinDonVi .tdv-small-images img {
+    height: 120px;
+    min-height: 120px;
+}
+
+#bbb11TinDonVi .tdv-news-list {
+    padding: 0 4px 0 12px;
+    border-left: 2px solid #9e8a40;
+}
+
+#bbb11TinDonVi .tdv-news-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(235, 207, 98, 0.6);
+}
+
+#bbb11TinDonVi .tdv-news-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 5px;
+    background: #ffcf32;
+    color: #183b20;
+    border-radius: 8px;
+    font-weight: 900;
+}
+
+#bbb11TinDonVi .tdv-news-date strong {
+    font-size: 21px;
+}
+
+#bbb11TinDonVi .tdv-news-date span {
+    font-size: 13px;
+}
+
+#bbb11TinDonVi .tdv-news-title {
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    color: white;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+#bbb11TinDonVi .tdv-news-title:hover {
+    color: #ffdc55;
+}
+
+#bbb11TinDonVi .tdv-list-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 12px;
+}
+
+#bbb11TinDonVi .tdv-all-news {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+#bbb11TinDonVi .tdv-news-card {
+    overflow: hidden;
+    border: 1px solid #a18a38;
+    border-radius: 12px;
+    background: rgba(0, 20, 13, 0.35);
+}
+
+#bbb11TinDonVi .tdv-news-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+#bbb11TinDonVi .tdv-news-card-body {
+    padding: 14px;
+}
+
+#bbb11TinDonVi .tdv-news-card h3 {
+    color: #ffdc55;
+    line-height: 1.5;
+}
+
+#bbb11TinDonVi .tdv-news-card p {
+    line-height: 1.7;
+}
+
+#bbb11TinDonVi .tdv-detail {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #bca54e;
+    border-radius: 12px;
+    background: rgba(0, 20, 13, 0.45);
+}
+
+#bbb11TinDonVi .tdv-detail h2 {
+    color: #ffdc55;
+    line-height: 1.5;
+}
+
+#bbb11TinDonVi .tdv-detail img {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    margin: 14px auto;
+    border-radius: 10px;
+}
+
+#bbb11TinDonVi .tdv-detail p {
+    white-space: pre-line;
+    line-height: 1.9;
+}
+
+#bbb11TinDonVi .tdv-empty {
+    padding: 24px;
+    text-align: center;
+    color: #ffe38a;
+}
+
+#bbb11TinDonVi .tdv-hidden {
+    display: none !important;
+}
+
+@media (max-width: 1000px) {
+    #bbb11TinDonVi .tdv-feature {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #bbb11TinDonVi .tdv-news-list {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 2px solid #9e8a40;
+        padding: 10px 0 0;
+    }
+}
+
+@media (max-width: 600px) {
+    #bbb11TinDonVi {
+        padding: 10px;
+    }
+
+    #bbb11TinDonVi .tdv-feature,
+    #bbb11TinDonVi .tdv-all-news {
+        grid-template-columns: 1fr;
+    }
+
+    #bbb11TinDonVi .tdv-main-image img {
+        height: 230px;
+    }
+
+    #bbb11TinDonVi .tdv-small-images {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    #bbb11TinDonVi .tdv-small-images img {
+        height: 110px;
+        min-height: 110px;
+    }
+}
+
+/* ==========================================
+   BBB11 - LƯỚI ẢNH TIN ĐƠN VỊ
+   Máy tính: 3 cột
+   Điện thoại: 2 cột
+========================================== */
+
+/* Lưới ảnh trong trang chi tiết tin */
+#bbb11TinDonVi .tdv-detail .tdv-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+    align-items: start;
+}
+
+/* Từng ảnh */
+#bbb11TinDonVi .tdv-detail .tdv-gallery img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    border: 1px solid #c9ae45;
+    border-radius: 10px;
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hiệu ứng khi rê chuột */
+#bbb11TinDonVi .tdv-detail .tdv-gallery img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Máy tính bảng và điện thoại */
+@media (max-width: 700px) {
+    #bbb11TinDonVi .tdv-detail .tdv-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #bbb11TinDonVi .tdv-detail .tdv-gallery img {
+        height: 160px;
+    }
+}
+
+/* Điện thoại màn hình nhỏ */
+@media (max-width: 380px) {
+    #bbb11TinDonVi .tdv-detail .tdv-gallery img {
+        height: 125px;
+    }
+}
+
+
+/* HỘP XEM ẢNH PHÓNG TO BBB11 */
+#bbb11TinDonVi .tdv-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 70px;
+}
+
+#bbb11TinDonVi .tdv-lightbox[hidden] {
+    display: none !important;
+}
+
+#bbb11TinDonVi .tdv-lightbox img {
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#bbb11TinDonVi .tdv-lb-btn {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #e3c34d;
+    border-radius: 50%;
+    background: #06432c;
+    color: #ffe071;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+#bbb11TinDonVi .tdv-lb-close {
+    top: 16px;
+    right: 20px;
+}
+
+#bbb11TinDonVi .tdv-lb-prev {
+    left: 12px;
+    top: 50%;
+}
+
+#bbb11TinDonVi .tdv-lb-next {
+    right: 12px;
+    top: 50%;
+}
+
+#bbb11TinDonVi .tdv-lb-count {
+    position: absolute;
+    bottom: 18px;
+    color: white;
+    font-size: 16px;
+}
+
+#bbb11TinDonVi .tdv-gallery img {
+    cursor: zoom-in;
+}
+
+@media (max-width: 600px) {
+    #bbb11TinDonVi .tdv-lightbox {
+        padding: 50px 42px;
+    }
+
+    #bbb11TinDonVi .tdv-lb-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    #bbb11TinDonVi .tdv-lb-prev {
+        left: 3px;
+    }
+
+    #bbb11TinDonVi .tdv-lb-next {
+        right: 3px;
     }
 }
 
