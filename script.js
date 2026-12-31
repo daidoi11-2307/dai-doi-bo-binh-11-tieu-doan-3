@@ -15060,7 +15060,7 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
 
 
                         presentations: taoMuc([
-            "PowerPoint 1: "
+            " "
     ], [
          ""  // POWERPOINT 5
            ])
@@ -15165,12 +15165,12 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
                 
         ]),
          videos: taoMuc([
-            "Video 1: Động tác nghiêm, nghỉ, chào"
+            ""
                ], [
                   ""  // LINK VIDEO 5
                       ]),
                         presentations: taoMuc([
-            "PowerPoint 1: Đội ngũ từng người không có súng"
+            ""
     ], [
          ""  // POWERPOINT 5
            ])
