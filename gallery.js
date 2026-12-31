@@ -67,7 +67,7 @@
                                                  { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bbb11-gallery/Untitled%20folder/Untitled%20folder/IMG_0300.JPG", title: "Ảnh 01", description: "" },
                                                       { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bbb11-gallery/Untitled%20folder/Untitled%20folder/IMG_0301.JPG", title: "Ảnh 01", description: "" },
                                                            { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bbb11-gallery/Untitled%20folder/Untitled%20folder/IMG_0302.JPG", title: "Ảnh 01", description: "" },
-     { src: "", title: "Ảnh 01", description: "" },
+     { src: "", title: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bucket:%20videos/anh.jpg", description: "" },
           { src: "", title: "Ảnh 01", description: "" },
                { src: "", title: "Ảnh 01", description: "" },
 
@@ -144,6 +144,11 @@
                 { src: "anh-57.jpg", title: "Ảnh 03", description: "" },
                 { src: "anh-60.jpg", title: "Ảnh 04", description: "" },
                 { src: "anh-61.jpg", title: "Ảnh 05", description: "" },
+                { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/kdfd.jpg", title: "", description: "" },
+                  { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/phat%20dong.jpg", title: "", description: "" },
+                    { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/kiem%20tra.jpg", title: "", description: "" },
+                         { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/phaty.jpg", title: "", description: "" },
+                              { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/jghfdf.jpg", title: "", description: "" },
                 { src: "anh-62.jpg", title: "Ảnh 06", description: "" }
             ]
         },
@@ -188,6 +193,9 @@
                 { src: "anh-53.jpg", title: "Ảnh 03", description: "" },
                 { src: "anh-54.jpg", title: "Ảnh 04", description: "" },
                 { src: "anh-55.jpg", title: "Ảnh 05", description: "" },
+                  { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0153%20(1).JPG", title: "", description: "" },
+                    
+
                 { src: "anh-56.jpg", title: "Ảnh 06", description: "" }
             ]
         },
@@ -200,6 +208,10 @@
                 { src: "anh-12.jpg", title: "Ảnh 01", description: "" },
                 { src: "anh-13.jpg", title: "Ảnh 02", description: "" },
                 { src: "anh-14.jpg", title: "Ảnh 03", description: "" },
+                 { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0490.JPG", title: "", description: "" },
+                     { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0132.JPG", title: "", description: "" },
+                         { src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0153.JPG", title: "", description: "" },
+                             
                 { src: "anh-15.jpg", title: "Ảnh 04", description: "" }
             ]
         }
@@ -222,12 +234,12 @@
         },
         {
             id: "vid-02",
-            album: "DẤU ẤN THAO TRƯỜNG",
-            title: "Nhịp bước thao trường Đại đội 11",
-            description: "Không khí huấn luyện, rèn luyện thể lực và kỹ thuật.",
+            album: "Trung đoàn 1 tổ chức Tuyên thệ CSM năm 2026",
+            title: "Trung đoàn 1 tổ chức Tuyên thệ CSM năm 2026",
+            description: "Toàn cảnh Trung đoàn 1 tổ chức Tuyên thệ CSM năm 2026 tại Trung đoàn 1.",
             duration: "03:40",
-            poster: "anh-18.jpg",
-            src: ""
+            poster: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bbb11-gallery/anh-01.jpg.jpg",
+            src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bucket:%20videos/k.mp4"
         },
         {
             id: "vid-03",
@@ -236,7 +248,7 @@
             description: " SINH NHẬT ĐỒNG ĐỘI",
             duration: "06:10",
             poster: "anh-03.jpg.jpg",
-            src: "https://www.youtube.com/watch?v=bmLQgPzim1Q"
+            src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bucket:%20videos/sinh%20nhat%20dong%20doi.mp4"
         },
         {
             id: "vid-04",
@@ -245,7 +257,7 @@
             description: "Tổng hợp thước phim kỷ niệm .",
             duration: "05:05",
             poster: "anh-52.jpg",
-            src: "https://www.youtube.com/watch?v=avZPHj-CqsM"
+            src: "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/bucket:%20videos/m.mp4"
         }
     ];
 
