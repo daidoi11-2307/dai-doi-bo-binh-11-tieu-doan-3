@@ -109,6 +109,47 @@ const TAI_LIEU_BBB11 = {
 };
 function showPage(page) {
 
+/* XEM ẢNH PHÓNG TO VÀ CHUYỂN ẢNH BBB11 */
+let tdvAnhDangXem = [];
+let tdvViTriAnh = 0;
+
+function tdvTaoKhungXemAnh() {
+    const root = document.getElementById("bbb11TinDonVi");
+    if (!root || root.querySelector(".tdv-lightbox")) return;
+
+    root.insertAdjacentHTML("beforeend", `
+        <div class="tdv-lightbox" hidden
+             role="dialog" aria-modal="true"
+             aria-label="Xem ảnh Tin đơn vị">
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-close"
+                    data-lb="close"
+                    aria-label="Đóng">×</button>
+
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-prev"
+                    data-lb="prev"
+                    aria-label="Ảnh trước">‹</button>
+
+            <img class="tdv-lb-image" src="" alt="Ảnh đơn vị">
+
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-next"
+                    data-lb="next"
+                    aria-label="Ảnh tiếp theo">›</button>
+
+            <div class="tdv-lb-count"></div>
+        </div>
+    `);
+}
+
+
+    // Mở trang Tin đơn vị
+    if (page === "tin-don-vi") {
+        window.tinDonViPage();
+        return;
+    }
+
     // KIỂM TRA QUYỀN
     if (!bbb11CurrentUser || !bbb11CurrentRole) {
         alert("Vui lòng đăng nhập trước!");
@@ -11445,6 +11486,7 @@ function hienThiLinkTaiLieuBBB11(loai, idPhanTu) {
 
         grid.querySelectorAll("[data-gallery-index]").forEach(img => {
             img.onerror = function () {
+                
                 this.alt = "Không tải được ảnh. Hãy kiểm tra đường dẫn.";
                 this.style.opacity = "0.45";
             };
@@ -16181,5 +16223,511 @@ if (action === "powerpoint") {
 })();
 
 })();
+
+/* =========================================
+   BBB11 - MODULE TIN ĐƠN VỊ
+========================================= */
+
+(function () {
+    "use strict";
+
+    // Thay URL ảnh mẫu bằng URL công khai từ Supabase Storage.
+    const TIN_DON_VI = [
+        {
+            id: 1,
+            ngay: "27",
+            thang: "Th12",
+            nam: "2026",
+            tieuDe: "Chiều ngày 30/12, đồng chí Đại tá Hồ Viết Quảng - Phó Chính uỷ Sư đoàn kiểm tra công tác chuẩn bị tập huấn cán bộ huấn luyện giai đoạn 1 năm 2027",
+            tomTat: "Chủ động chuẩn bị tốt mọi mặt, bảo đảm cho nhiệm vụ huấn luyện năm 2027 đạt kết quả cao.",
+            noiDung:
+                "Chiều ngày 30/12, đồng chí Đại tá Hồ Viết Quảng - Phó Chính uỷ Sư đoàn kiểm tra công tác chuẩn bị tập huấn cán bộ huấn luyện giai đoạn 1 năm 2027 và chăm sóc hoa Tết.\n\nCán bộ, chiến sĩ phát huy tinh thần trách nhiệm, chủ động khắc phục khó khăn, quyết tâm hoàn thành tốt nhiệm vụ được giao.",
+            anh: [
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%205.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%206.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+                 "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%207.jpg",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%208.jpg"
+            ],
+            anhDaiDien: 0
+        },
+        {
+            id: 2,
+            ngay: "28",
+            thang: "Th12",
+            nam: "2026",
+            tieuDe: "Tích cực chuẩn bị đón Tết Nguyên đán Đinh Mùi 2027",
+            tomTat: "Đơn vị tích cực chăm sóc hoa Tết, củng cố cảnh quan doanh trại xanh, sạch, đẹp.",
+            noiDung:
+                "Cán bộ, chiến sĩ Đại đội 11 tích cực chăm sóc hoa, cây cảnh, củng cố cảnh quan môi trường và chuẩn bị các hoạt động đón Tết Nguyên đán năm 2027.",
+            anh: ["https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0135.JPG", "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0490.JPG",
+                "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0153.JPG" ],
+            anhDaiDien: 0
+        },
+        {
+            id: 3,
+            ngay: "30",
+            thang: "Th12",
+            nam: "2026",
+            tieuDe: "Tối ngày 30/12, Sư đoàn tổ chức Hội nghị thông báo chính trị, thời sự tháng 12 năm 2026",
+            tomTat: "Đồng chí Đại tá Phan Nguyên Anh Dũng - Chủ nhiệm Chính trị Sư đoàn thông tin các chuyên đề..",
+            noiDung:
+                "Tối ngày 30/12, Sư đoàn tổ chức Hội nghị thông báo chính trị, thời sự tháng 12 năm 2026 đối với SQ, QNCN .",
+            anh: ["https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh1.jpg","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh2.jpg","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%203.jpg","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/anh%204.jpg"],
+            anhDaiDien: 0
+        },
+        {
+            id: 4,
+            ngay: "29",
+            thang: "Th12",
+            nam: "2026",
+            tieuDe: "Tổ chức các hoạt động tăng gia sản xuất tại đơn vị, chăm lo đời sống bộ đội",
+            tomTat: "Quan tâm đời sống vật chất, tinh thần, tạo động lực để cán bộ, chiến sĩ an tâm công tác.",
+            noiDung:
+                "Cán bộ, chiến sĩ Đại đội tăng gia sản xuất, chăm sóc vườn rau cải vườn tăng gia chăm lo đời sống bộ đội, xây dựng môi trường văn hóa lành mạnh và nâng cao chất lượng.",
+            anh: ["https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0459.JPG","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0449.JPG","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0463.JPG","https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20tin%20don%20vi/IMG_0473.JPG"],
+            anhDaiDien: 0
+        }
+    ];
+
+    let dangXemTatCa = false;
+    let tinDangMo = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (c) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c];
+        });
+    }
+
+    function layAnh(tin, viTri) {
+        const url = tin.anh && tin.anh[viTri];
+        if (!url || url.startsWith("THAY_URL_")) return "";
+        return url;
+    }
+
+    function taoTheAnh(tin, viTri, lop) {
+        const url = layAnh(tin, viTri);
+
+        if (!url) {
+            return `
+                <div class="tdv-empty">
+                    Chưa thêm ảnh cho tin này
+                </div>`;
+        }
+
+        return `
+            <button class="tdv-image-card ${lop || ""}"
+                    type="button"
+                    data-tin-id="${tin.id}"
+                    aria-label="Xem tin: ${escapeHTML(tin.tieuDe)}">
+                <img src="${escapeHTML(url)}"
+                     alt="${escapeHTML(tin.tieuDe)}"
+                     loading="lazy"
+                     
+onerror="this.style.display='none'">
+
+                <span class="tdv-image-caption">
+                    ${escapeHTML(tin.tieuDe)}
+                </span>
+            </button>`;
+    }
+
+    function taoTinNgan(tin) {
+        return `
+            <div class="tdv-news-item">
+                <div class="tdv-news-date">
+                    <strong>${escapeHTML(tin.ngay)}</strong>
+                    <span>${escapeHTML(tin.thang)}</span>
+                </div>
+                <button class="tdv-news-title"
+                        type="button"
+                        data-tin-id="${tin.id}">
+                    ${escapeHTML(tin.tieuDe)}
+                </button>
+            </div>`;
+    }
+
+    function taoTheTin(tin) {
+        const anh = layAnh(tin, tin.anhDaiDien || 0);
+
+        return `
+            <article class="tdv-news-card">
+                ${
+                    anh
+                        ? `<img src="${escapeHTML(anh)}"
+                                alt="${escapeHTML(tin.tieuDe)}"
+                                loading="lazy">`
+                        : `<div class="tdv-empty">Chưa thêm ảnh</div>`
+                }
+                <div class="tdv-news-card-body">
+                    <small>${escapeHTML(tin.ngay)}/${escapeHTML(tin.thang)}/${escapeHTML(tin.nam)}</small>
+                    <h3>${escapeHTML(tin.tieuDe)}</h3>
+                    <p>${escapeHTML(tin.tomTat)}</p>
+                    <button class="tdv-button"
+                            type="button"
+                            data-tin-id="${tin.id}">
+                        Đọc tin <span>→</span>
+                    </button>
+                </div>
+            </article>`;
+    }
+// Tạo lại khung xem ảnh sau mỗi lần hiển thị tin
+tdvTaoKhungXemAnh();
+    function hienThiTrangTin() {
+        const root = document.getElementById("bbb11TinDonVi");
+        if (!root) return;
+
+        const danhSach = TIN_DON_VI.slice().reverse();
+
+        root.innerHTML = `
+            <div class="tdv-header">
+                <div class="tdv-heading">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Tin đơn vị</span>
+                </div>
+                <button class="tdv-button"
+                        type="button"
+                        data-action="all">
+                    Xem thêm <span>→</span>
+                </button>
+            </div>
+
+            <div class="${dangXemTatCa ? "tdv-hidden" : ""}">
+                <div class="tdv-feature">
+                    <div>
+                        ${
+                            danhSach[0]
+                                ? taoTheAnh(danhSach[0], 0, "tdv-main-image")
+                                : ""
+                        }
+                    </div>
+
+                    <div class="tdv-small-images">
+                        ${
+                            danhSach[0]
+                                ? danhSach[0].anh
+                                    .slice(1, 3)
+                                    .map((_, i) =>
+                                        taoTheAnh(danhSach[0], i + 1, "")
+                                    ).join("")
+                                : ""
+                        }
+                    </div>
+
+                    <div class="tdv-news-list">
+                        ${
+                            danhSach.length
+                                ? danhSach.slice(0, 5).map(taoTinNgan).join("")
+                                : `<div class="tdv-empty">Chưa có tin đơn vị.</div>`
+                        }
+                        <div class="tdv-list-footer">
+                            <button class="tdv-button"
+                                    type="button"
+                                    data-action="all">
+                                Xem tất cả →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="${dangXemTatCa ? "" : "tdv-hidden"}">
+                <button class="tdv-button"
+                        type="button"
+                        data-action="home">
+                    ← Quay lại tin nổi bật
+                </button>
+                <div class="tdv-all-news">
+                    ${danhSach.map(taoTheTin).join("")}
+                </div>
+            </div>
+
+            <div id="bbb11TinChiTiet"
+                 class="${tinDangMo ? "" : "tdv-hidden"}">
+                ${taoChiTiet()}
+            </div>
+        `;
+    }
+
+    
+function taoChiTiet() {
+    const tin = TIN_DON_VI.find(
+        item => item.id === tinDangMo
+    );
+
+    if (!tin) return "";
+
+    return `
+        <div class="tdv-detail">
+            <button class="tdv-button"
+                    type="button"
+                    data-action="close-detail">
+                ← Quay lại
+            </button>
+
+            <h2>${escapeHTML(tin.tieuDe)}</h2>
+
+            <small>
+                ${escapeHTML(tin.ngay)}/${escapeHTML(tin.thang)}/${escapeHTML(tin.nam)}
+            </small>
+
+            <p>${escapeHTML(tin.noiDung)}</p>
+
+            <div class="tdv-gallery">
+                ${(tin.anh || []).map(url => {
+                    if (!url || url.startsWith("THAY_URL_")) {
+                        return "";
+                    }
+
+                    return `
+                        <img
+                            src="${escapeHTML(url)}"
+                            alt="${escapeHTML(tin.tieuDe)}"
+                            loading="lazy"
+                            onerror="this.style.display='none'"
+                        >
+                    `;
+                }).join("")}
+            </div>
+        </div>
+    `;
+}
+
+
+    function moTin(id) {
+        tinDangMo = Number(id);
+        hienThiTrangTin();
+
+        const detail = document.getElementById("bbb11TinChiTiet");
+        if (detail) {
+            detail.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+    function ganSuKien() {
+        const root = document.getElementById("bbb11TinDonVi");
+        if (!root || root.dataset.bound === "true") return;
+
+        root.dataset.bound = "true";
+
+        root.addEventListener("click", function (event) {
+            const button = event.target.closest("button");
+            if (!button || !root.contains(button)) return;
+
+            if (button.dataset.tinId) {
+                moTin(button.dataset.tinId);
+                return;
+            }
+
+            switch (button.dataset.action) {
+                case "all":
+                    dangXemTatCa = true;
+                    tinDangMo = null;
+                    hienThiTrangTin();
+                    break;
+
+                case "home":
+                    dangXemTatCa = false;
+                    tinDangMo = null;
+                    hienThiTrangTin();
+                    break;
+
+                case "close-detail":
+                    tinDangMo = null;
+                    hienThiTrangTin();
+                    break;
+            }
+        });
+    }
+
+/* XEM ẢNH PHÓNG TO VÀ CHUYỂN ẢNH BBB11 */
+let tdvAnhDangXem = [];
+let tdvViTriAnh = 0;
+
+function tdvTaoKhungXemAnh() {
+    const root = document.getElementById("bbb11TinDonVi");
+    if (!root || root.querySelector(".tdv-lightbox")) return;
+
+    root.insertAdjacentHTML("beforeend", `
+        <div class="tdv-lightbox" hidden
+             role="dialog" aria-modal="true"
+             aria-label="Xem ảnh Tin đơn vị">
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-close"
+                    data-lb="close"
+                    aria-label="Đóng">×</button>
+
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-prev"
+                    data-lb="prev"
+                    aria-label="Ảnh trước">‹</button>
+
+            <img class="tdv-lb-image" src="" alt="Ảnh đơn vị">
+
+            <button type="button"
+                    class="tdv-lb-btn tdv-lb-next"
+                    data-lb="next"
+                    aria-label="Ảnh tiếp theo">›</button>
+
+            <div class="tdv-lb-count"></div>
+        </div>
+    `);
+}
+
+function tdvCapNhatAnhPhongTo() {
+    const root = document.getElementById("bbb11TinDonVi");
+    const box = root?.querySelector(".tdv-lightbox");
+    if (!box || !tdvAnhDangXem.length) return;
+
+    const img = box.querySelector(".tdv-lb-image");
+    img.src = tdvAnhDangXem[tdvViTriAnh];
+    box.querySelector(".tdv-lb-count").textContent =
+        `${tdvViTriAnh + 1} / ${tdvAnhDangXem.length}`;
+
+    const nhieuAnh = tdvAnhDangXem.length > 1;
+    box.querySelector(".tdv-lb-prev").hidden = !nhieuAnh;
+    box.querySelector(".tdv-lb-next").hidden = !nhieuAnh;
+}
+
+function tdvMoAnh(url, danhSach) {
+    tdvAnhDangXem = danhSach;
+    tdvViTriAnh = Math.max(0, danhSach.indexOf(url));
+
+    tdvTaoKhungXemAnh();
+
+    const root = document.getElementById("bbb11TinDonVi");
+    const box = root?.querySelector(".tdv-lightbox");
+    if (!box) return;
+
+    box.hidden = false;
+    tdvCapNhatAnhPhongTo();
+}
+
+function tdvDongAnh() {
+    const root = document.getElementById("bbb11TinDonVi");
+    const box = root?.querySelector(".tdv-lightbox");
+    if (box) {
+        box.hidden = true;
+        box.querySelector(".tdv-lb-image").src = "";
+    }
+}
+
+function tdvChuyenAnh(buoc) {
+    if (!tdvAnhDangXem.length) return;
+
+    tdvViTriAnh =
+        (tdvViTriAnh + buoc + tdvAnhDangXem.length) %
+        tdvAnhDangXem.length;
+
+    tdvCapNhatAnhPhongTo();
+}
+
+function tdvGanSuKienXemAnh() {
+    const root = document.getElementById("bbb11TinDonVi");
+    if (!root || root.dataset.lightboxBound === "true") return;
+
+    root.dataset.lightboxBound = "true";
+
+    root.addEventListener("click", function (event) {
+        const img = event.target.closest(".tdv-gallery img");
+
+        if (img && root.contains(img)) {
+            const danhSach = Array.from(
+                img.closest(".tdv-gallery").querySelectorAll("img")
+            )
+                .filter(item =>
+                    item.src &&
+                    item.style.display !== "none" &&
+                    item.complete &&
+                    item.naturalWidth > 0
+                )
+                .map(item => item.src);
+
+            if (danhSach.length) {
+                tdvMoAnh(img.src, danhSach);
+            }
+            return;
+        }
+
+        const button = event.target.closest("[data-lb]");
+        if (!button) return;
+
+        if (button.dataset.lb === "close") tdvDongAnh();
+        if (button.dataset.lb === "prev") tdvChuyenAnh(-1);
+        if (button.dataset.lb === "next") tdvChuyenAnh(1);
+
+        if (event.target.classList.contains("tdv-lightbox")) {
+            tdvDongAnh();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        const box = root.querySelector(".tdv-lightbox");
+        if (!box || box.hidden) return;
+
+        if (event.key === "Escape") tdvDongAnh();
+        if (event.key === "ArrowLeft") tdvChuyenAnh(-1);
+        if (event.key === "ArrowRight") tdvChuyenAnh(1);
+    });
+}
+
+    window.tinDonViPage = function () {
+        const content = document.getElementById("pageContent");
+
+        if (!content) {
+            console.error("BBB11: Không tìm thấy #pageContent");
+            return;
+        }
+
+        content.innerHTML = `
+            <section id="bbb11TinDonVi">
+                <div class="tdv-empty">Đang tải tin đơn vị...</div>
+            </section>`;
+
+ganSuKien();
+hienThiTrangTin();
+tdvTaoKhungXemAnh();
+tdvGanSuKienXemAnh();
+    };
+
+    // Hàm cho phép bổ sung tin mới từ code khác.
+    window.themTinDonVi = function (tinMoi) {
+        if (!tinMoi || !tinMoi.tieuDe) {
+            console.error("Tin mới phải có tiêu đề.");
+            return;
+        }
+
+        tinMoi.id = Date.now();
+        tinMoi.ngay = tinMoi.ngay || "";
+        tinMoi.thang = tinMoi.thang || "";
+        tinMoi.nam = tinMoi.nam || String(new Date().getFullYear());
+        tinMoi.tomTat = tinMoi.tomTat || "";
+        tinMoi.noiDung = tinMoi.noiDung || "";
+        tinMoi.anh = Array.isArray(tinMoi.anh) ? tinMoi.anh : [];
+        tinMoi.anhDaiDien = 0;
+
+        TIN_DON_VI.push(tinMoi);
+
+        if (document.getElementById("bbb11TinDonVi")) {
+            hienThiTrangTin();
+        }
+    };
+
+    window.taiLaiTinDonVi = hienThiTrangTin;
+})();
+
+
 
 
