@@ -15119,7 +15119,7 @@ window.BBB11_TAI_LIEU_HOC_TAP = [
             "PowerPoint 6: PHÁT HUY DÂN CHỦ, GIỮ NGHIÊM KỸ LUẬT TRONG QDNDVM",
             "PowerPoint 7:TGXS,THTK,CHỐNG LÃNG PHÍ, QUẢN LÝ, KTVKTBKT,TỐT,BỀN, AN TOÀN,TIẾT KIỆM"
         ], [
-            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/PP%20TT.pdf",
+            "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/4.%20Bai%20%20q.pdf",
             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%201%201%20%20.pdf", 
             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20%20BaI%202%20CSM.pdf", // POWERPOINT 3
             "https://etbczslniaqsivyogdpw.supabase.co/storage/v1/object/public/documents%20PowerPoint/pp%20bai%203.pdf", // POWERPOINT 4
